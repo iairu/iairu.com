@@ -2,7 +2,7 @@
 import DocsLayout from '../../../layouts/DocsLayout.astro';
 import { LANGS, ui } from '../../../data/i18n.js';
 import { docsFor, sidebarFor, neighborsFor } from '../../../data/docs.js';
-import { lhref } from '../../../data/util.js';
+import { lhref, seoDesc } from '../../../data/util.js';
 
 export const getStaticPaths = () => LANGS.flatMap((lang) => docsFor(lang).map((d) => ({ params: { lang, slug: d.slug }, props: { d } })));
 const { lang } = Astro.params;
@@ -10,7 +10,7 @@ const { d } = Astro.props;
 const T = (en, sk) => (lang === 'sk' ? sk : en);
 const { prev, next } = neighborsFor(lang, d.slug);
 ---
-<DocsLayout lang={lang} path={`docs/${d.slug}/`} title={d.title} description={d.desc || d.title} type="article"
+<DocsLayout lang={lang} path={`docs/${d.slug}/`} title={d.title} description={seoDesc(d.desc || d.title, T('Write-up by Ondrej "iairu" Špánik.', 'Článok od Ondreja „iairu“ Špánika.'))} type="article" modified={d.date || undefined}
   crumbs={[{ label: ui[lang].nav.docs, href: lhref(lang, 'docs/') }, { label: d.title }]}
   sidebar={sidebarFor(lang, { category: d.category, activeSlug: d.slug })} toc={d.toc ?? []} prev={prev} next={next}>
   {d.translated && <p class="note" role="note">{T('Translated into English from the original Slovak text.', 'Preložené do slovenčiny z pôvodného anglického textu.')}</p>}

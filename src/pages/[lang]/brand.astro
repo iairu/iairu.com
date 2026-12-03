@@ -1,0 +1,437 @@
+---
+// Brand book for iairu: logo, construction, colour, type, voice and assets. Bilingual like every page.
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import { LANGS, ui } from '../../data/i18n.js';
+import { person, fields } from '../../data/site.js';
+import { tr, lhref } from '../../data/util.js';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const T = (en, sk) => (lang === 'sk' ? sk : en);
+
+// WCAG contrast ratio between two hex colours
+const lum = (hex) => {
+  const [r, g, b] = hex.replace('#', '').match(/../g).map((x) => parseInt(x, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const grade = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : '—');
+
+const BG = { dark: '#161616', paper: '#ffffff' };
+const signature = [
+  { id: 'blue', name: 'Air Blue', role: T('The brand colour: logo arms, the i stems, links, primary buttons, focus.', 'Farba značky: ramená loga, nožičky písmen i, odkazy, hlavné tlačidlá, fokus.'), dark: '#78a9ff', paper: '#0f62fe', carbon: 'Blue 40 / Blue 60' },
+  { id: 'cobalt', name: 'Eye Cobalt', role: T('The eye of the maelstrom and the i dots. Never used for text on dark.', 'Oko víru a bodky nad i. Na tmavom pozadí sa nepoužíva na text.'), dark: '#4589ff', paper: '#0043ce', carbon: 'Blue 50 / Blue 70' },
+];
+const neutrals = [
+  { id: 'bg', name: T('Bench', 'Stôl'), role: T('Page background', 'Pozadie stránky'), dark: '#161616', paper: '#ffffff' },
+  { id: 'bg2', name: T('Raised', 'Vyvýšená plocha'), role: T('Cards, bands, footer', 'Karty, pásy, pätička'), dark: '#262626', paper: '#f4f4f4' },
+  { id: 'bg3', name: T('Well', 'Priehlbina'), role: T('Media placeholders, code', 'Miesta pre médiá, kód'), dark: '#393939', paper: '#e0e0e0' },
+  { id: 'soft', name: T('Soft ink', 'Jemný atrament'), role: T('Secondary text, meta lines', 'Sekundárny text, meta riadky'), dark: '#c6c6c6', paper: '#525252' },
+  { id: 'ink', name: T('Ink', 'Atrament'), role: T('Headings, body text, the wordmark', 'Nadpisy, text, slovné logo'), dark: '#f4f4f4', paper: '#161616' },
+];
+const pencilHex = {
+  cyan: ['#33b1ff', '#0072c3'], blue: ['#78a9ff', '#0f62fe'], cobalt: ['#4589ff', '#0043ce'],
+  magenta: ['#ff7eb6', '#d02670'], teal: ['#3ddbd9', '#005d5d'], yellow: ['#f1c21b', '#8a6a00'],
+};
+const pencils = Object.entries(fields).map(([k, f]) => ({ k, label: tr(f.label, lang), color: f.color, dark: pencilHex[f.color][0], paper: pencilHex[f.color][1] }));
+
+const sections = [
+  ['story', T('Story', 'Príbeh')], ['logo', 'Logo'], ['construction', T('Construction', 'Konštrukcia')],
+  ['refinement', T('2026 refinement', 'Úprava 2026')], ['variants', T('Variants', 'Varianty')], ['misuse', T('Misuse', 'Nesprávne použitie')],
+  ['colour', T('Colour', 'Farby')], ['type', T('Typography', 'Písmo')], ['elements', T('Elements', 'Prvky')],
+  ['voice', T('Voice', 'Hlas')], ['applications', T('Applications', 'Aplikácie')], ['downloads', T('Downloads', 'Na stiahnutie')],
+];
+
+const downloads = [
+  ['logo.svg', T('Lockup, colour, for light backgrounds', 'Logo, farebné, na svetlé pozadie')],
+  ['logo-w.svg', T('Lockup, colour, for dark backgrounds', 'Logo, farebné, na tmavé pozadie')],
+  ['logo-black.svg', T('Lockup, one colour, black', 'Logo, jednofarebné, čierne')],
+  ['logo-white.svg', T('Lockup, one colour, white', 'Logo, jednofarebné, biele')],
+  ['mark.svg', T('Mark, colour, for light backgrounds', 'Symbol, farebný, na svetlé pozadie')],
+  ['mark-w.svg', T('Mark, colour, for dark backgrounds', 'Symbol, farebný, na tmavé pozadie')],
+  ['app-icon.svg', T('App icon, square, on Bench', 'Ikona aplikácie, štvorec na pozadí Stôl')],
+  ['og-en.jpg', T('Share image 1200 × 630, English', 'Obrázok na zdieľanie 1200 × 630, anglicky')],
+  ['og-sk.jpg', T('Share image 1200 × 630, Slovak', 'Obrázok na zdieľanie 1200 × 630, slovensky')],
+];
+---
+<Base lang={lang} path="brand/" title={T('Brand book', 'Brand manuál')}
+  description={T(
+    'The iairu brand book: a maelstrom mark that pulls air into one eye, IBM Carbon blue, IBM Plex type and a plain, first-person voice. Logo files included.',
+    'Brand manuál iairu: symbol víru, ktorý sťahuje vzduch do jedného oka, modrá IBM Carbon, písmo IBM Plex a priamy hlas v prvej osobe. Vrátane súborov loga.'
+  )}
+  image={`/img/brand/og-${lang}.jpg`}
+  crumbs={[{ label: T('Brand book', 'Brand manuál') }]}>
+
+  <section class="block intro">
+    <div class="wrap">
+      <p class="eyebrow">{T('Brand book · v3 · 2026', 'Brand manuál · v3 · 2026')}</p>
+      <h1>{T('iairu, drawn in one hand', 'iairu, nakreslené jednou rukou')}</h1>
+      <p class="lead">{T(
+        'How the name, the mark, the colours and the voice of this site fit together, and how to use them without breaking them. Written for me first, and for anyone who needs to put the logo somewhere.',
+        'Ako do seba zapadá meno, symbol, farby a hlas tohto webu a ako ich používať bez toho, aby sa rozbili. Napísané najprv pre mňa a potom pre každého, kto potrebuje logo niekam umiestniť.'
+      )}</p>
+      <div class="hero-logo" aria-hidden="true"><Logo height={96} /></div>
+      <nav class="toc" aria-label={T('Brand book sections', 'Časti brand manuálu')}>
+        <ol>{sections.map(([id, l], i) => <li><a href={`#${id}`}><span>{String(i + 1).padStart(2, '0')}</span>{l}</a></li>)}</ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="block band" id="story" aria-labelledby="h-story">
+    <div class="wrap split2">
+      <div>
+        <p class="eyebrow">01</p>
+        <h2 id="h-story">{T('“i air you”', '„i air you“')}</h2>
+        <p>{T(
+          '“iairu” is read as “i air you” and has been my handle since school. The mark takes the sentence literally: air pulled into a whirlwind, three arms drawing the eye to one still point in the middle. That still point is the brand promise: one challenge at a time, followed until it works.',
+          '„iairu“ sa číta ako „i air you“ a je to moja prezývka od školy. Symbol berie tú vetu doslova: vzduch vtiahnutý do víru, tri ramená, ktoré vedú pohľad k jednému pokojnému bodu v strede. Ten bod je sľub značky: jedna výzva naraz, dotiahnutá, kým nefunguje.'
+        )}</p>
+        <p>{T('Positioning:', 'Pozícia:')} <strong>{T('“The challenge picks the craft. I finish it.”', '„Výzva si vyberie remeslo. Ja ju dokončím.“')}</strong></p>
+        <p>{T('Role line:', 'Rola:')} <span class="mono">{tr(person.role, lang)}</span></p>
+      </div>
+      <div>
+        <h3>{T('Direction over time', 'Smerovanie v čase')}</h3>
+        <ol class="timeline">
+          <li class="c-teal"><span class="when">2016–2019</span><strong>{T('Art & graphic design', 'Umenie a grafický dizajn')}</strong><span>{T('Graphic design school, logos, comics, animation. The craft that taught me how an identity holds up.', 'Škola grafického dizajnu, logá, komiksy, animácia. Remeslo, ktoré ma naučilo, ako identita obstojí.')}</span></li>
+          <li class="c-blue"><span class="when">{T('2019–now', '2019–dnes')}</span><strong>{T('IT, AI & cybersecurity', 'IT, AI a kybernetická bezpečnosť')}</strong><span>{T('Computer science, systems, prompt engineering, security research. The current chapter, and the one the site leads with.', 'Informatika, systémy, prompt engineering, bezpečnostný výskum. Súčasná kapitola, ktorou web otvára.')}</span></li>
+          <li class="c-magenta"><span class="when">{T('next', 'ďalej')}</span><strong>{T('Art, once more', 'Opäť umenie')}</strong><span>{T('The identity is built so the art can come back without a rebrand: the same mark, drawn in a different hand.', 'Identita je postavená tak, aby sa umenie mohlo vrátiť bez rebrandingu: ten istý symbol, nakreslený inou rukou.')}</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="logo" aria-labelledby="h-logo">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">02</p><h2 id="h-logo">Logo</h2>
+        <p>{T('The lockup is the mark followed by the wordmark. Use the lockup wherever there is room; use the mark alone only where the name is already present or the space is square (favicon, avatar, app icon).', 'Logo tvorí symbol a za ním slovné logo. Kde je miesto, používaj celé logo; samotný symbol len tam, kde je meno už uvedené alebo je priestor štvorcový (favicon, avatar, ikona aplikácie).')}</p></div>
+      <div class="plates">
+        <figure class="plate dark-plate"><div class="th-dark"><Logo height={64} label="iairu" /></div><figcaption>{T('Primary lockup on Bench', 'Hlavné logo na pozadí Stôl')}</figcaption></figure>
+        <figure class="plate paper-plate"><div class="th-paper"><Logo height={64} label="iairu" /></div><figcaption>{T('Primary lockup on paper', 'Hlavné logo na papieri')}</figcaption></figure>
+        <figure class="plate dark-plate sq"><div class="th-dark"><Logo height={96} mark label={T('iairu mark', 'symbol iairu')} /></div><figcaption>{T('Mark', 'Symbol')}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="construction" aria-labelledby="h-construction">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">03</p><h2 id="h-construction">{T('Construction', 'Konštrukcia')}</h2>
+        <p>{T('Everything is drawn on a grid of whole units: the logo is 27 units tall and 98 wide, so at 27 px tall one unit is exactly one pixel.', 'Všetko je nakreslené na mriežke celých jednotiek: logo je 27 jednotiek vysoké a 98 široké, takže pri výške 27 px je jedna jednotka presne jeden pixel.')}</p></div>
+      <figure class="construct">
+        <svg viewBox="-3 -6 104 36" role="img" aria-labelledby="construct-t">
+          <title id="construct-t">{T('Construction diagram of the iairu logo with grid, x-height, baseline and the mark’s circle', 'Konštrukčný nákres loga iairu s mriežkou, výškou x, účiarím a kruhom symbolu')}</title>
+          <defs><pattern id="u" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="var(--line)" stroke-width=".05"/></pattern></defs>
+          <rect x="-3" y="-6" width="104" height="36" fill="url(#u)"/>
+          <g class="guides" fill="none" stroke-width=".18">
+            <path d="M-3 8H101M-3 24H101" stroke="var(--magenta)"/>
+            <path d="M-3 .3H101" stroke="var(--yellow)" stroke-dasharray=".6 .6"/>
+            <circle cx="12.5" cy="12.5" r="12" stroke="var(--cyan)" stroke-dasharray=".6 .6"/>
+            <circle cx="12.5" cy="12.5" r="3.4" stroke="var(--cyan)" stroke-dasharray=".4 .4"/>
+            <path d="M12.5 12.5V.5M12.5 12.5L22.9 18.5M12.5 12.5L2.1 18.5" stroke="var(--cyan)" stroke-dasharray=".4 .4"/>
+          </g>
+          <g transform="translate(-1 -1)"><Logo height={27} label="" /></g>
+          <g class="lbl" font-size="1.6" fill="var(--soft)">
+            <text x="101" y="7.4" text-anchor="end">{T('x-height 8', 'výška x 8')}</text>
+            <text x="101" y="26.2" text-anchor="end">{T('baseline 24', 'účiarie 24')}</text>
+            <text x="101" y="-.4" text-anchor="end">{T('dot 0.3–4.9', 'bodka 0,3–4,9')}</text>
+            <text x="-2.5" y="-3.2">{T('R 12 (arm centre line) · 3 arms · 120° · 216° sweep', 'R 12 (os ramena) · 3 ramená · 120° · 216° záber')}</text>
+            <text x="33" y="29">{T('monoline 3 units · gaps 4 units', 'jednotná linka 3 jednotky · medzery 4 jednotky')}</text>
+          </g>
+        </svg>
+      </figure>
+      <div class="specs">
+        <div><h3>{T('Mark', 'Symbol')}</h3><ul>
+          <li>{T('Three arms, 120° apart, each sweeping 216° from radius 3.4 out to 12.', 'Tri ramená po 120°, každé so záberom 216° od polomeru 3,4 po 12.')}</li>
+          <li>{T('Arms taper from 0 at the eye to 3.6 units at the rim: air speeding up as it falls in.', 'Ramená sa zužujú z 3,6 jednotky na okraji na 0 pri oku: vzduch, ktorý pri páde zrýchľuje.')}</li>
+          <li>{T('The eye is a 4.6-unit disc, the same size as the i dots.', 'Oko je kruh s priemerom 4,6 jednotky, rovnako veľký ako bodky nad i.')}</li></ul></div>
+        <div><h3>{T('Wordmark', 'Slovné logo')}</h3><ul>
+          <li>{T('Hand-built, not typeset: one 3-unit monoline with flat terminals.', 'Ručne konštruované, nie vysádzané: jedna linka hrúbky 3 jednotky s rovnými koncami.')}</li>
+          <li>{T('x-height 16 units (8 to 24); the a is a full circle, the u a mirrored arch.', 'Výška x 16 jednotiek (8 až 24); a je celý kruh, u je obrátený oblúk.')}</li>
+          <li>{T('Both i’s carry the brand colour, so “ai” in the middle of the name is never lost.', 'Obe i nesú farbu značky, takže „ai“ v strede mena sa nikdy nestratí.')}</li></ul></div>
+        <div><h3>{T('Clear space & size', 'Ochranná zóna a veľkosť')}</h3><ul>
+          <li>{T('Clear space on every side: 8 units, one third of the logo height (the height of an i dot plus its gap).', 'Ochranná zóna na každej strane: 8 jednotiek, tretina výšky loga (výška bodky nad i aj s medzerou).')}</li>
+          <li>{T('Minimum size: lockup 20 px / 6 mm tall, mark 16 px / 5 mm.', 'Minimálna veľkosť: logo 20 px / 6 mm na výšku, symbol 16 px / 5 mm.')}</li></ul></div>
+      </div>
+      <figure class="clear">
+        <svg viewBox="-12 -12 122 51" role="img" aria-labelledby="clear-t"><title id="clear-t">{T('Clear space: 8 units around the logo on every side', 'Ochranná zóna: 8 jednotiek okolo loga na každej strane')}</title>
+          <rect x="-9" y="-9" width="114" height="45" fill="none" stroke="var(--magenta)" stroke-width=".25" stroke-dasharray="1 1"/>
+          <rect x="-1" y="-1" width="98" height="27" fill="none" stroke="var(--line2)" stroke-width=".2"/>
+          <g fill="color-mix(in srgb, var(--magenta) 18%, transparent)"><rect x="-9" y="-9" width="8" height="45"/><rect x="97" y="-9" width="8" height="45"/><rect x="-1" y="-9" width="98" height="8"/><rect x="-1" y="26" width="98" height="8"/></g>
+          <g transform="translate(-1 -1)"><Logo height={27} label="" /></g>
+          <text x="-5" y="13.8" font-size="2.4" text-anchor="middle" fill="var(--soft)">8</text><text x="48" y="-3.6" font-size="2.4" text-anchor="middle" fill="var(--soft)">8</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="refinement" aria-labelledby="h-refinement">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">04</p><h2 id="h-refinement">{T('The 2026 refinement', 'Úprava z roku 2026')}</h2>
+        <p>{T('Same idea, fewer parts. The 2025 mark was ten overlapping spiral arms under a gradient. It looked like a whirlwind at 100 px and like a smudge at 16 px. The refinement keeps the concept and the wordmark, and fixes what did not scale.', 'Rovnaká myšlienka, menej dielov. Symbol z roku 2025 tvorilo desať prekrývajúcich sa špirálových ramien pod prechodom. Pri 100 px vyzeral ako vír, pri 16 px ako šmuha. Úprava zachováva koncept aj slovné logo a opravuje to, čo sa nedalo zmenšiť.')}</p></div>
+      <div class="ba">
+        <figure class="plate dark-plate"><img src="/img/brand/legacy/logo-2025.svg" alt={T('The 2025 iairu logo with ten gradient spiral arms', 'Logo iairu z roku 2025 s desiatimi špirálovými ramenami s prechodom')} width="392" height="108" /><figcaption>2025</figcaption></figure>
+        <figure class="plate dark-plate"><div class="th-dark"><Logo height={108} /></div><figcaption>2026</figcaption></figure>
+      </div>
+      <ul class="changes">
+        <li><strong>{T('10 blended arms → 3 solid arms.', '10 prelínajúcich sa ramien → 3 plné ramená.')}</strong> {T('Reads at favicon size, prints in one colour, cuts on a vinyl plotter or CNC.', 'Čitateľné vo veľkosti faviconu, tlačiteľné jednou farbou, vyrezateľné na plotri alebo CNC.')}</li>
+        <li><strong>{T('Gradient → flat Air Blue with a Cobalt eye.', 'Prechod → plná modrá Air Blue s kobaltovým okom.')}</strong> {T('The eye now matches the i dots, so mark and wordmark share one rhythm.', 'Oko sa teraz zhoduje s bodkami nad i, symbol a slovné logo majú spoločný rytmus.')}</li>
+        <li><strong>{T('Endless spin → a turn on hover.', 'Nekonečné točenie → otočenie pri prechode myšou.')}</strong> {T('Motion that never stops pulls attention from the work and ignores reduced-motion settings. The arms now turn a third of a circle when the logo is hovered or focused.', 'Pohyb, ktorý sa nezastaví, odvádza pozornosť od práce a ignoruje nastavenie obmedzeného pohybu. Ramená sa teraz otočia o tretinu kruhu, keď je logo pod kurzorom alebo vo fokuse.')}</li>
+        <li><strong>{T('One palette everywhere.', 'Jedna paleta všade.')}</strong> {T('The old favicon and SVG files still used an earlier teal and copper palette; every asset now uses Carbon blue.', 'Starý favicon a SVG súbory ešte používali staršiu tyrkysovo-medenú paletu; všetky súbory teraz používajú modrú Carbon.')}</li>
+        <li><strong>{T('9.4 kB → 2.6 kB inline.', '9,4 kB → 2,6 kB priamo v stránke.')}</strong> {T('The logo is drawn twice on every page, so this is a real saving.', 'Logo je na každej stránke dvakrát, takže úspora je skutočná.')}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block band" id="variants" aria-labelledby="h-variants">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">05</p><h2 id="h-variants">{T('Variants', 'Varianty')}</h2>
+        <p>{T('Colour on dark is the default, because dark is the site’s native theme. Use one-colour versions for print, engraving, embroidery and anything cut or burned into material.', 'Farebné logo na tmavom je predvolené, lebo tmavá je pôvodná téma webu. Jednofarebné verzie používaj na tlač, gravírovanie, výšivku a všetko, čo sa reže alebo vypaľuje do materiálu.')}</p></div>
+      <div class="variants">
+        <figure class="plate" style="background:#161616"><img src="/img/brand/logo-w.svg" alt="" width="240" height="66" loading="lazy" /><figcaption>{T('Colour · dark', 'Farebné · tmavé')}</figcaption></figure>
+        <figure class="plate" style="background:#fff"><img src="/img/brand/logo.svg" alt="" width="240" height="66" loading="lazy" /><figcaption>{T('Colour · light', 'Farebné · svetlé')}</figcaption></figure>
+        <figure class="plate" style="background:#fff"><img src="/img/brand/logo-black.svg" alt="" width="240" height="66" loading="lazy" /><figcaption>{T('One colour · black', 'Jednofarebné · čierne')}</figcaption></figure>
+        <figure class="plate" style="background:#0f62fe"><img src="/img/brand/logo-white.svg" alt="" width="240" height="66" loading="lazy" /><figcaption>{T('One colour · white (on Air Blue)', 'Jednofarebné · biele (na Air Blue)')}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="misuse" aria-labelledby="h-misuse">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">06</p><h2 id="h-misuse">{T('Misuse', 'Nesprávne použitie')}</h2>
+        <p>{T('The logo is a drawing with fixed proportions. If a layout needs one of these, the layout is wrong, not the logo.', 'Logo je kresba s pevnými proporciami. Ak rozloženie potrebuje niečo z tohto, chyba je v rozložení, nie v logu.')}</p></div>
+      <ul class="donts">
+        <li><div class="plate dark-plate"><div class="th-dark" style="transform:scaleX(1.45)"><Logo height={40} label="" /></div></div><p>{T('Don’t stretch or squash it.', 'Nenaťahuj ho ani nestláčaj.')}</p></li>
+        <li><div class="plate dark-plate"><div class="th-dark" style="--blue:#ff7eb6;--cobalt:#f1c21b"><Logo height={40} label="" /></div></div><p>{T('Don’t recolour it in field colours.', 'Neprefarbuj ho farbami oblastí.')}</p></li>
+        <li><div class="plate dark-plate"><div class="th-dark" style="filter:drop-shadow(3px 4px 2px #000) drop-shadow(0 0 8px #78a9ff)"><Logo height={40} label="" /></div></div><p>{T('Don’t add shadows, glows or bevels.', 'Nepridávaj tiene, žiaru ani skosenie.')}</p></li>
+        <li><div class="plate dark-plate"><div class="th-dark" style="transform:rotate(-12deg)"><Logo height={40} label="" /></div></div><p>{T('Don’t rotate the lockup. Only the arms turn.', 'Neotáčaj celé logo. Otáčajú sa len ramená.')}</p></li>
+        <li><div class="plate busy"><div class="th-paper"><Logo height={40} label="" /></div></div><p>{T('Don’t place it on busy images without a plate.', 'Neumiestňuj ho na rušné obrázky bez podkladu.')}</p></li>
+        <li><div class="plate dark-plate"><div class="th-dark spaced"><Logo height={40} mark label="" /><span class="fake">iairu</span></div></div><p>{T('Don’t retype the wordmark in a font.', 'Neprepisuj slovné logo bežným písmom.')}</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block band" id="colour" aria-labelledby="h-colour">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">07</p><h2 id="h-colour">{T('Colour', 'Farby')}</h2>
+        <p>{T('The palette is IBM Carbon, the system behind IBM and Qiskit. Blue is the one signature colour; neutral grays carry every surface. Each colour has a dark value and a deeper “paper” value tuned for contrast on white. Contrast is measured against the matching background.', 'Paleta je IBM Carbon, systém za IBM a Qiskit. Modrá je jediná podpisová farba; neutrálne sivé nesú všetky plochy. Každá farba má tmavú hodnotu a hlbšiu „papierovú“ hodnotu vyladenú na kontrast na bielej. Kontrast je meraný voči príslušnému pozadiu.')}</p></div>
+      <h3>{T('Signature', 'Podpisové')}</h3>
+      <div class="swatches big">
+        {signature.map((c) => (
+          <div class="sw">
+            <div class="chips"><span style={`background:${c.dark}`}></span><span style={`background:${c.paper}`}></span></div>
+            <p class="nm">{c.name} <span class="mono">--{c.id}</span></p><p class="rl">{c.role}</p>
+            <p class="mono hex">{c.dark} · {T('on dark', 'na tmavom')} {ratio(c.dark, BG.dark).toFixed(1)}:1 {grade(ratio(c.dark, BG.dark))}</p>
+            <p class="mono hex">{c.paper} · {T('on paper', 'na papieri')} {ratio(c.paper, BG.paper).toFixed(1)}:1 {grade(ratio(c.paper, BG.paper))}</p>
+            <p class="mono hex soft">Carbon {c.carbon}</p>
+          </div>
+        ))}
+      </div>
+      <h3>{T('Neutrals', 'Neutrálne')}</h3>
+      <div class="swatches">
+        {neutrals.map((c) => (
+          <div class="sw">
+            <div class="chips"><span style={`background:${c.dark}`}></span><span style={`background:${c.paper}`}></span></div>
+            <p class="nm">{c.name} <span class="mono">--{c.id}</span></p><p class="rl">{c.role}</p>
+            <p class="mono hex">{c.dark} / {c.paper}</p>
+          </div>
+        ))}
+      </div>
+      <h3>{T('Field pencils', 'Farbičky oblastí')}</h3>
+      <p class="note">{T('Six Carbon colours tag which discipline a project belongs to: card bars, tag outlines, chip selection. They never fill a page and never touch the logo. In the art chapter to come, magenta and teal take the lead the way blue does now, while the logo stays blue.', 'Šesť farieb Carbon označuje, do ktorej disciplíny projekt patrí: pásiky kariet, obrysy štítkov, výber filtrov. Nikdy nevypĺňajú stránku a nikdy sa nedotýkajú loga. V nadchádzajúcej umeleckej kapitole prevezme vedenie magenta a tyrkysová tak, ako teraz modrá, ale logo zostane modré.')}</p>
+      <div class="swatches pencils">
+        {pencils.map((c) => (
+          <div class={`sw c-${c.color}`}>
+            <div class="chips"><span style={`background:${c.dark}`}></span><span style={`background:${c.paper}`}></span></div>
+            <p class="nm">{c.label}</p><p class="mono hex">{c.dark} / {c.paper}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="type" aria-labelledby="h-type">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">08</p><h2 id="h-type">{T('Typography', 'Písmo')}</h2>
+        <p>{T('IBM Plex, open source (SIL OFL), in two cuts. Sans speaks; Mono labels. Both cover Slovak diacritics in full.', 'IBM Plex, open source (SIL OFL), v dvoch rezoch. Sans hovorí, Mono popisuje. Oba plne pokrývajú slovenskú diakritiku.')}</p></div>
+      <div class="specimen">
+        <div class="row"><span class="mono k">Display · Plex Sans 700 · −3.5%</span><p class="s-display">{T('Total geek.', 'Totálny geek.')}</p></div>
+        <div class="row"><span class="mono k">Headline · 640 · −2%</span><p class="s-head">{T('One challenge at a time', 'Jedna výzva naraz')}</p></div>
+        <div class="row"><span class="mono k">Body · 400 · 1.6</span><p class="s-body">{T('I take one problem, learn whatever it needs and keep going until it works: a prompt, a circuit, a 3D model or all three.', 'Vezmem jeden problém, naučím sa všetko, čo potrebuje, a pokračujem, kým nefunguje: prompt, obvod, 3D model alebo všetko naraz.')}</p></div>
+        <div class="row"><span class="mono k">Label · Plex Mono 500 · +16%</span><p class="s-label">{T('Systems · network · security', 'Systémy · siete · bezpečnosť')}</p></div>
+        <div class="row"><span class="mono k">Glyphs</span><p class="s-glyph">Aa Ďď Ľľ Ňň Ťť Žž Ôô Ää ŕ 0123456789 → · ★</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="elements" aria-labelledby="h-elements">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">09</p><h2 id="h-elements">{T('Elements', 'Prvky')}</h2>
+        <p>{T('The site is a night workbench: everything is drawn on one ruled sheet, in one squared, labelled hand.', 'Web je nočný pracovný stôl: všetko je nakreslené na jednom linajkovom hárku jednou hranatou, popísanou rukou.')}</p></div>
+      <div class="elements">
+        <figure class="el grid48"><div></div><figcaption><strong>{T('Drafting grid', 'Rysovacia mriežka')}</strong> {T('48 px, 7% opacity. The bench under every page.', '48 px, 7 % nepriehľadnosť. Stôl pod každou stránkou.')}</figcaption></figure>
+        <figure class="el"><div class="demo"><a class="btn primary" href="#elements">{T('Hover me', 'Prejdi myšou')}</a></div><figcaption><strong>{T('Hard offset shadow', 'Tvrdý posunutý tieň')}</strong> {T('Buttons jump up-left and leave a blue shadow. No soft blur.', 'Tlačidlá vyskočia hore doľava a nechajú modrý tieň. Žiadne rozmazanie.')}</figcaption></figure>
+        <figure class="el"><div class="demo"><div class="bar-card c-magenta"><span class="mono">2026 ★ 4</span><strong>{T('Project card', 'Karta projektu')}</strong></div></div><figcaption><strong>{T('Accent bar', 'Farebný pásik')}</strong> {T('A field pencil runs along the top edge and grows on hover.', 'Farbička oblasti beží po hornom okraji a pri prechode rastie.')}</figcaption></figure>
+        <figure class="el"><div class="demo"><div class="brackets"><Logo height={44} mark label="" /></div></div><figcaption><strong>{T('Corner brackets', 'Rohové zátvorky')}</strong> {T('Frame a viewer or a featured object, like crop marks on a sheet.', 'Rámujú prehliadač alebo vybraný objekt ako orezové značky na hárku.')}</figcaption></figure>
+        <figure class="el"><div class="demo corners"><span class="r0">0 px</span><span class="r2">2 px</span></div><figcaption><strong>{T('Squared parts', 'Hranaté diely')}</strong> {T('Cards and panels 0 px, controls 2 px. Nothing pill-shaped.', 'Karty a panely 0 px, ovládacie prvky 2 px. Nič oblé ako pilulka.')}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="voice" aria-labelledby="h-voice">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">10</p><h2 id="h-voice">{T('Voice', 'Hlas')}</h2>
+        <p>{T('First person, plain and direct, slightly wry. Say what works and why; let the project prove it. Slovak is never a lesser translation and uses informal “ty”.', 'Prvá osoba, jednoducho a priamo, s trochou irónie. Povedz, čo funguje a prečo; nech to dokáže projekt. Slovenčina nikdy nie je horší preklad a používa neformálne „ty“.')}</p></div>
+      <div class="voice">
+        <div class="do"><h3>{T('Write', 'Píš')}</h3><ul>
+          <li>{T('“A wooden nightjar with a button on its back: hold it and the bird sings.”', '„Drevený lelek s tlačidlom na chrbte: podrž ho a vták zaspieva.“')}</li>
+          <li>{T('“They never called back, but the logo is still good.”', '„Neozvali sa naspäť, ale logo je stále dobré.“')}</li>
+          <li>{T('“Recovers files encrypted by ransomware from a memory dump.”', '„Obnoví súbory zašifrované ransomvérom z výpisu pamäte.“')}</li></ul></div>
+        <div class="dont"><h3>{T('Avoid', 'Vyhni sa')}</h3><ul>
+          <li>{T('“Passionate innovator delivering cutting-edge solutions.”', '„Vášnivý inovátor prinášajúci špičkové riešenia.“')}</li>
+          <li>{T('Testimonials, client counts or availability that do not exist.', 'Referencie, počty klientov či dostupnosť, ktoré neexistujú.')}</li>
+          <li>{T('Security buzzwords without a project to open.', 'Bezpečnostné módne slová bez projektu, ktorý sa dá otvoriť.')}</li></ul></div>
+        <div class="name"><h3>{T('The name', 'Meno')}</h3><ul>
+          <li>{T('Always lowercase: iairu, even at the start of a sentence.', 'Vždy malými písmenami: iairu, aj na začiatku vety.')}</li>
+          <li>{T('Full form: Ondrej “iairu” Špánik. Pronounced “Andrei”.', 'Plný tvar: Ondrej „iairu“ Špánik. Vyslovuje sa „Andrej“.')}</li>
+          <li>{T('Read as “i air you”, never spelled out letter by letter.', 'Číta sa „i air you“, nikdy nie po písmenách.')}</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band" id="applications" aria-labelledby="h-applications">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">11</p><h2 id="h-applications">{T('Applications', 'Aplikácie')}</h2>
+        <p>{T('Where the identity shows up outside the page itself.', 'Kde sa identita objavuje mimo samotnej stránky.')}</p></div>
+      <div class="apps">
+        <figure><div class="tab-mock"><img src="/favicon.svg" alt="" width="16" height="16" /><span>iairu · Ondrej Špánik</span></div><figcaption>{T('Favicon: the mark alone; switches to paper colours on light systems.', 'Favicon: samotný symbol; na svetlých systémoch sa prepne na papierové farby.')}</figcaption></figure>
+        <figure><img class="appicon" src="/android-chrome-192x192.png" alt={T('iairu app icon', 'Ikona aplikácie iairu')} width="96" height="96" loading="lazy" /><figcaption>{T('App icon: mark on Bench, 11% padding; maskable version has 20%.', 'Ikona aplikácie: symbol na pozadí Stôl, 11 % okraj; maskovateľná verzia 20 %.')}</figcaption></figure>
+        <figure class="wide"><img src={`/img/brand/og-${lang}.jpg`} alt={T('Share image: iairu logo, “Prompt engineer & maker.” and the list of fields', 'Obrázok na zdieľanie: logo iairu, „Prompt inžinier a maker.“ a zoznam oblastí')} width="1200" height="630" loading="lazy" /><figcaption>{T('Share image: shown when a page is linked on social networks and in chats.', 'Obrázok na zdieľanie: zobrazí sa, keď niekto pošle odkaz na sociálnej sieti alebo v chate.')}</figcaption></figure>
+      </div>
+      <h3 class="art-h">{T('When the art comes back', 'Keď sa umenie vráti')}</h3>
+      <p class="note">{T('The mark is a construction, not a picture: three arms, 120° apart, tapering into one eye. Drawn with a brush, cut from paper, embroidered or modelled in Blender, it stays recognisable as long as those rules hold. That is how the identity moves from security back to art without being replaced.', 'Symbol je konštrukcia, nie obrázok: tri ramená po 120°, ktoré sa zužujú do jedného oka. Nakreslený štetcom, vystrihnutý z papiera, vyšitý alebo vymodelovaný v Blenderi zostane rozpoznateľný, kým platia tieto pravidlá. Tak sa identita presunie od bezpečnosti späť k umeniu bez toho, aby ju bolo treba nahradiť.')}</p>
+    </div>
+  </section>
+
+  <section class="block" id="downloads" aria-labelledby="h-downloads">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">12</p><h2 id="h-downloads">{T('Downloads', 'Na stiahnutie')}</h2>
+        <p>{T('Vector files are the master; use PNG only where SVG is not accepted. For anything else, write to', 'Vektorové súbory sú originál; PNG používaj len tam, kde SVG nejde. Pre všetko ostatné napíš na')} <a href={`mailto:${person.email}`}>{person.email}</a>.</p></div>
+      <ul class="dl">
+        {downloads.map(([f, d]) => <li><a href={`/img/brand/${f}`} download><span class="mono">{f}</span><span>{d}</span></a></li>)}
+        <li><a href="/android-chrome-512x512.png" download><span class="mono">android-chrome-512x512.png</span><span>{T('App icon, 512 px PNG', 'Ikona aplikácie, 512 px PNG')}</span></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eyebrow { font: 500 .74rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--blue); margin: 0 0 .8rem; }
+  .intro h1 { max-width: 16ch; }
+  .hero-logo { margin: clamp(2rem, 5vw, 3.5rem) 0; max-width: 100%; }
+  .hero-logo :global(.logo) { max-width: 100%; height: auto; }
+  .toc ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .toc a { display: inline-flex; gap: .5em; align-items: center; min-height: 40px; padding: .4em .8em; border: 1px solid var(--line2); border-radius: 2px; font: 500 .82rem var(--mono); color: var(--ink); text-decoration: none; }
+  .toc a:hover { border-color: var(--blue); background: var(--bg3); }
+  .toc a span { color: var(--blue); }
+  .split2 { display: grid; gap: 2.5rem 4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+  .mono { font-family: var(--mono); }
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .timeline li { border-left: 4px solid var(--c); padding: .2rem 0 .2rem 1rem; display: grid; gap: .15rem; }
+  .timeline .when { font: 500 .78rem var(--mono); color: var(--soft); letter-spacing: .06em; }
+  .timeline li > span:last-child { color: var(--soft); font-size: .95rem; }
+
+  .plates, .ba, .variants { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .plate { margin: 0; min-height: 200px; display: grid; place-items: center; position: relative; padding: 2.5rem 1.5rem 3rem; border: 1px solid var(--line); overflow: hidden; }
+  .plate img, .plate :global(.logo) { max-width: 100%; height: auto; }
+  .plate figcaption { position: absolute; left: .9rem; bottom: .7rem; font: 500 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a8a8a8; }
+  .plate[style*="#fff"] figcaption { color: #525252; }
+  .plate[style*="#0f62fe"] figcaption { color: #fff; }
+  .dark-plate { background: #161616; }
+  .paper-plate { background: #fff; }
+  .th-dark { --ink: #f4f4f4; --blue: #78a9ff; --cobalt: #4589ff; color: #f4f4f4; }
+  .th-paper { --ink: #161616; --blue: #0f62fe; --cobalt: #0043ce; color: #161616; }
+  .th-dark, .th-paper { --line: #393939; }
+  .paper-plate figcaption { color: #6f6f6f; }
+
+  .construct, .clear { margin: 1.5rem 0; border: 1px solid var(--line); background: var(--bg); padding: clamp(.5rem, 2vw, 1.5rem); }
+  .construct svg, .clear svg { display: block; width: 100%; height: auto; font-family: var(--mono); }
+  .clear { max-width: 620px; }
+  .specs { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .specs ul, .changes, .voice ul { padding-left: 1.1rem; margin: 0; display: grid; gap: .45rem; }
+  .specs h3, .voice h3 { font-size: 1.05rem; }
+  .changes { margin-top: 2rem; max-width: 72ch; }
+
+  .donts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .donts .plate { min-height: 150px; padding: 1.5rem; }
+  .donts .plate::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), #da1e28 calc(50% - 1.5px), #da1e28 calc(50% + 1.5px), transparent calc(50% + 1.5px)); opacity: .85; }
+  .donts p { margin: .6rem 0 0; font-size: .95rem; }
+  .donts p::before { content: '✕ '; color: var(--magenta); font-weight: 700; }
+  .busy { background: url(/img/sky/dark-3.jpg) center/cover, repeating-linear-gradient(45deg, #ff7eb6 0 12px, #33b1ff 12px 24px); }
+  .spaced { display: flex; align-items: center; gap: .6rem; }
+  .fake { font: italic 400 2.4rem Georgia, serif; color: #f4f4f4; }
+
+  .swatches { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); margin: .8rem 0 2rem; }
+  .swatches.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .sw { background: var(--bg); border: 1px solid var(--line); padding: 0 0 .9rem; }
+  .sw > p { margin: .25rem .9rem 0; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; height: 72px; margin-bottom: .7rem; border-bottom: 1px solid var(--line); }
+  .big .chips { height: 110px; }
+  .nm { font-weight: 640; }
+  .nm .mono { font-weight: 400; font-size: .8rem; color: var(--soft); }
+  .rl { color: var(--soft); font-size: .9rem; }
+  .hex { font-size: .78rem; }
+  .soft { color: var(--soft); }
+  .pencils .sw { border-top: 4px solid var(--c); }
+  .note { color: var(--soft); max-width: 72ch; }
+
+  .specimen { display: grid; border-top: 1px solid var(--line); }
+  .specimen .row { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 1rem 2rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .specimen .k { font-size: .74rem; color: var(--soft); letter-spacing: .04em; }
+  .specimen p { margin: 0; }
+  .s-display { font-size: clamp(2.5rem, 1.4rem + 5vw, 5.2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; }
+  .s-head { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.8rem); font-weight: 640; letter-spacing: -.02em; line-height: 1.1; }
+  .s-body { max-width: 60ch; }
+  .s-label { font: 500 .8rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  .s-glyph { font-size: 1.6rem; letter-spacing: .02em; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .specimen .row { grid-template-columns: 1fr; gap: .3rem; } }
+
+  .elements { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .el { margin: 0; background: var(--bg); border: 1px solid var(--line); display: grid; grid-template-rows: 150px auto; }
+  .el figcaption { padding: .9rem 1rem 1rem; font-size: .92rem; color: var(--soft); border-top: 1px solid var(--line); }
+  .el figcaption strong { color: var(--ink); display: block; }
+  .grid48 > div { background-image: linear-gradient(rgb(120 190 220 / .18) 1px, transparent 1px), linear-gradient(90deg, rgb(120 190 220 / .18) 1px, transparent 1px); background-size: 48px 48px; }
+  .demo { display: grid; place-items: center; padding: 1rem; }
+  .bar-card { width: 170px; background: var(--bg2); border: 1px solid var(--line); border-top: 4px solid var(--c); padding: .7rem .8rem; display: grid; gap: .2rem; transition: border-top-width .2s; }
+  .bar-card:hover { border-top-width: 10px; }
+  .bar-card .mono { font-size: .75rem; color: var(--soft); }
+  .brackets { position: relative; padding: 1.1rem; }
+  .brackets::before, .brackets::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--blue); clip-path: polygon(0 0, 14px 0, 14px 2px, 2px 2px, 2px 14px, 0 14px, 0 100%, 14px 100%, 14px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 14px), 0 calc(100% - 14px)); }
+  .brackets::after { transform: scaleX(-1); }
+  .corners { grid-auto-flow: column; gap: 1rem; }
+  .corners span { width: 78px; height: 56px; display: grid; place-items: center; border: 2px solid var(--line2); font: 500 .75rem var(--mono); }
+  .corners .r2 { border-radius: 2px; border-color: var(--blue); }
+
+  .voice { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .voice > div { border-top: 4px solid var(--line2); padding-top: 1rem; }
+  .voice .do { border-color: var(--teal); }
+  .voice .dont { border-color: var(--magenta); }
+  .voice .name { border-color: var(--blue); }
+
+  .apps { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr 2fr; align-items: start; }
+  .apps figure { margin: 0; background: var(--bg); border: 1px solid var(--line); padding: 1.2rem; display: grid; gap: .9rem; justify-items: start; }
+  .apps figcaption { color: var(--soft); font-size: .9rem; }
+  .apps .wide img { width: 100%; height: auto; }
+  .appicon { border-radius: 22%; }
+  .tab-mock { display: flex; align-items: center; gap: .55rem; background: var(--bg2); border: 1px solid var(--line2); border-bottom: 0; border-radius: 8px 8px 0 0; padding: .55rem .9rem; font-size: .85rem; max-width: 100%; }
+  .tab-mock span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .art-h { margin-top: 2.5rem; }
+  @media (max-width: 900px) { .apps { grid-template-columns: 1fr 1fr; } .apps .wide { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .apps { grid-template-columns: 1fr; } }
+
+  .dl { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 860px; }
+  .dl a { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: .2rem 1.5rem; padding: .85rem .4rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .dl a:hover { background: var(--bg2); }
+  .dl a .mono { color: var(--blue); font-size: .88rem; }
+  .dl a span:last-child { color: var(--soft); }
+  @media (max-width: 600px) { .dl a { grid-template-columns: 1fr; } }
+</style>

@@ -23,8 +23,8 @@ export const links = {
 };
 
 export const SITE_DESCRIPTION = {
-  en: 'Portfolio of Ondrej "iairu" Špánik: prompt engineer and maker who takes on one challenge at a time and learns whatever it needs, from code and circuits to 3D and illustration.',
-  sk: 'Portfólio Ondreja „iairu“ Špánika: prompt inžiniera a makera, ktorý rieši jednu výzvu naraz a naučí sa všetko, čo si vyžaduje: od kódu a obvodov po 3D a ilustráciu.',
+  en: 'Ondrej "iairu" Špánik, prompt engineer and maker: one challenge at a time, from prompts and code to security, circuits, 3D and illustration.',
+  sk: 'Ondrej „iairu“ Špánik, prompt inžinier a maker: jedna výzva naraz, od promptov a kódu po bezpečnosť, obvody, 3D a ilustráciu.',
 };
 
 // Fields of expertise: which discipline a project belongs to.

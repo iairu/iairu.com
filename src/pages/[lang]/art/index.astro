@@ -16,10 +16,11 @@ const groups = [
 ].map((g) => ({ ...g, items: g.items.map((i) => byId[i]) }));
 ---
 <Base lang={lang} path="art/" title={ui[lang].nav.art}
-  description={T('3D animation, illustration, branding and web design by Ondrej "iairu" Špánik: form treated as a problem to solve.', '3D animácia, ilustrácia, branding a webdizajn Ondreja „iairu“ Špánika: tvar ako problém na vyriešenie.')}
+  description={T('Art & 3D by iairu: Blender animation, comics, illustration, painting and competition logos from graphic design school, the craft that shaped how I build.', 'Umenie a 3D od iairu: animácia v Blenderi, komiksy, ilustrácia, maľba a súťažné logá zo školy grafického dizajnu, remeslo, ktoré formuje, ako staviam.')}
   crumbs={[{ label: ui[lang].nav.art }]}>
   <section class="block head">
     <div class="wrap">
+      <h1 class="sr-only">{T('Art, 3D and branding by iairu', 'Umenie, 3D a branding od iairu')}</h1>
       <ul class="jump" aria-label={T('Sections', 'Sekcie')}>
         <li><a href="#branding">{T('Branding', 'Branding')}</a></li>
         {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}

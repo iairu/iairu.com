@@ -14,12 +14,12 @@ const docs = docsFor(lang).filter((d) => d.category === CAT);
 const label = CATEGORIES[CAT][lang];
 ---
 <DocsLayout lang={lang} path={`docs/${CAT}/`} title={label}
-  description={T('Recipes kept apart from the main documentation.', 'Recepty oddelené od hlavnej dokumentácie.')}
+  description={T('Home recipes written like build logs: cornflake schnitzel, veal-neck ramen, Sachertorte, fried noodles and a one-minute microwave pizza toast.', 'Domáce recepty písané ako pracovné záznamy: rezeň v cornflakes, ramen z teľacieho krku, Sacherova torta, smažené rezance a pizza toast za minútu.')}
   crumbs={[{ label: ui[lang].nav.docs, href: lhref(lang, 'docs/') }, { label }]}
   sidebar={sidebarFor(lang, { category: CAT })} toc={[]}>
       <h1>{label}</h1>
       <p class="lead">{T('Food I cook and the recipes I keep coming back to: the lighter side of the site, kept off the main documentation page.', 'Jedlá, ktoré varím, a recepty, ku ktorým sa vraciam: odľahčenejšia časť stránky, mimo hlavnej dokumentácie.')}</p>
-      <DocList docs={docs} lang={lang} />
+      <DocList docs={docs} lang={lang} level={2} />
       <p class="back"><a class="btn ghost" href={lhref(lang, 'docs/')}><Icon name="prev" /> {ui[lang].nav.docs}</a></p>
 </DocsLayout>
 <style>

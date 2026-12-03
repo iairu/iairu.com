@@ -5,10 +5,10 @@ export const LANG_NAMES = { en: 'English', sk: 'Slovenčina' };
 export const ui = {
   en: {
     skip: 'Skip to content', menu: 'Menu', theme: 'Switch theme', language: 'Language',
-    nav: { home: 'Home', projects: 'Projects', art: 'Art & 3D', docs: 'Docs', about: 'About', contact: 'Contact', sitemap: 'Sitemap' },
+    nav: { home: 'Home', projects: 'Projects', art: 'Art & 3D', docs: 'Docs', about: 'About', contact: 'Contact', sitemap: 'Sitemap', brand: 'Brand book' },
     breadcrumbs: 'Breadcrumbs',
     footer: {
-      blurb: 'Prompt engineer and 3D artist turning code, electronics and 3D models into objects that really work.',
+      blurb: 'Prompt engineer and maker turning code, electronics and 3D models into things that really work.',
       sitemap: 'Sitemap', elsewhere: 'Elsewhere', contact: 'Contact', explore: 'Explore',
       rights: 'Text and images © Ondrej Špánik unless stated otherwise. Source code of projects stays under the licence of its own repository.',
       top: 'Back to top', repoSnap: 'GitHub numbers snapshot',
@@ -19,10 +19,10 @@ export const ui = {
   },
   sk: {
     skip: 'Preskočiť na obsah', menu: 'Menu', theme: 'Prepnúť tému', language: 'Jazyk',
-    nav: { home: 'Domov', projects: 'Projekty', art: 'Umenie a 3D', docs: 'Dokumentácia', about: 'O mne', contact: 'Kontakt', sitemap: 'Mapa stránok' },
+    nav: { home: 'Domov', projects: 'Projekty', art: 'Umenie a 3D', docs: 'Dokumentácia', about: 'O mne', contact: 'Kontakt', sitemap: 'Mapa stránok', brand: 'Brand manuál' },
     breadcrumbs: 'Omrvinková navigácia',
     footer: {
-      blurb: 'Prompt inžinier a 3D umelec, ktorý mení kód, elektroniku a 3D modely na objekty, ktoré naozaj fungujú.',
+      blurb: 'Prompt inžinier a maker, ktorý mení kód, elektroniku a 3D modely na veci, ktoré naozaj fungujú.',
       sitemap: 'Mapa stránok', elsewhere: 'Inde', contact: 'Kontakt', explore: 'Prehľadávať',
       rights: 'Texty a obrázky © Ondrej Špánik, ak nie je uvedené inak. Zdrojové kódy projektov podliehajú licencii ich vlastného repozitára.',
       top: 'Späť hore', repoSnap: 'Stav GitHubu k dátumu',

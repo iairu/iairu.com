@@ -4,10 +4,10 @@
 // gallery: arrows, keyboard and swipe move between them. Without JS the links still open the file.
 const { lang = 'en' } = Astro.props;
 const L = lang === 'sk'
-  ? { close: 'Zavrieť', prev: 'Predchádzajúci obrázok', next: 'Ďalší obrázok', loading: 'Načítavam…', open: 'Obrázok v plnej veľkosti', full: 'Otvoriť originál' }
-  : { close: 'Close', prev: 'Previous image', next: 'Next image', loading: 'Loading…', open: 'Full-size image', full: 'Open original' };
+  ? { close: 'Zavrieť', prev: 'Predchádzajúci obrázok', next: 'Ďalší obrázok', loading: 'Načítavam…', open: 'Obrázok v plnej veľkosti', full: 'Otvoriť originál', zoom: 'Zväčšiť obrázok' }
+  : { close: 'Close', prev: 'Previous image', next: 'Next image', loading: 'Loading…', open: 'Full-size image', full: 'Open original', zoom: 'Enlarge image' };
 ---
-<dialog class="lb" id="lightbox" aria-label={L.open} data-loading={L.loading}>
+<dialog class="lb" id="lightbox" aria-label={L.open} data-loading={L.loading} data-zoom-label={L.zoom}>
   <div class="stage">
     <img alt="" decoding="async" draggable="false" />
     <p class="wait" role="status">{L.loading}</p>
@@ -15,7 +15,7 @@ const L = lang === 'sk'
   <button type="button" class="b close" data-lb-close aria-label={L.close}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <button type="button" class="b prev" data-lb-prev aria-label={L.prev}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
   <button type="button" class="b next" data-lb-next aria-label={L.next}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-  <div class="bar"><p class="cap" id="lb-cap"></p><span class="n" aria-hidden="true"></span><a class="orig" target="_blank" rel="noopener">{L.full}</a></div>
+  <div class="bar"><p class="cap" id="lb-cap"></p><span class="n" aria-hidden="true"></span><a class="orig" href="#lightbox" target="_blank" rel="noopener">{L.full}</a></div>
 </dialog>
 
 <script>
@@ -28,7 +28,7 @@ const L = lang === 'sk'
     const orig = dlg.querySelector<HTMLAnchorElement>('.orig')!;
     const prev = dlg.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
     const next = dlg.querySelector<HTMLButtonElement>('[data-lb-next]')!;
-    const SEL = '[data-zoom], .prose img';
+    const SEL = '[data-zoom], .prose img:not(.nozoom)';
     let set: HTMLElement[] = [], at = 0, opener: HTMLElement | null = null, pushed = false;
 
     // the <img> inside a trigger, and the URL of the full-size file
@@ -82,7 +82,12 @@ const L = lang === 'sk'
     // make zoomable images reachable by keyboard
     document.querySelectorAll<HTMLElement>('.prose img, img[data-zoom]').forEach((i) => {
       if (i.closest('a')) return;
+      // README badges (shields.io and similar) are labels, not pictures worth enlarging
+      if (/shields\.io|badge|badgen\.net/i.test(i.src) || (i.complete && i.naturalHeight > 0 && i.naturalHeight < 40)) { i.classList.add('nozoom'); return; }
       i.tabIndex = 0; i.setAttribute('role', 'button'); i.style.cursor = 'zoom-in';
+      const name = i.getAttribute('alt');
+      i.setAttribute('aria-label', name ? `${dlg!.dataset.zoomLabel}: ${name}` : dlg!.dataset.zoomLabel!);
+      if (!name) i.removeAttribute('alt'); // alt="" marks an image as decorative, which contradicts role=button
       i.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
     });
 
