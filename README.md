@@ -25,10 +25,18 @@ Needs Node 20+. Set `SITE_URL` at build time for absolute canonical / sitemap UR
 | Portfolio filters (client side, state kept in the URL) | `src/pages/[lang]/projects/index.astro`, `src/scripts/finder.ts` |
 | Pages | `src/pages/[lang]/*` (`/en/...` and `/sk/...`); `/` redirects by browser language |
 | Hero 3D viewer (three.js, lazy loaded) | `src/components/Viewer.astro`, models in `public/models` |
+| Brand book (logo, colour, type, voice, downloads) | `src/pages/[lang]/brand.astro` → `/en/brand/`, assets in `public/img/brand` |
+| Logo component (theme-aware, `mark` / `label` props) | `src/components/Logo.astro` |
+| Post-build: WebP copies, image sizes + lazy loading, sitemap lastmod/images | `integrations/postbuild.mjs` |
+| Legacy redirects, cache and security headers (Vercel) | `vercel.json` (also read by `astro.config.mjs`) |
 | Old static content kept at its old URLs | `public/dl`, `public/gfx/dl`, `public/dbs`, `public/strukshow-docs`, `public/_dev` |
 
 ### Adding a project
 
 Add an entry to `raw` in `src/data/projects.js`. Give it `repo` (a name from `repos.json`) to inherit stars, language and date, or set `year` and `lang` by hand for work outside GitHub. Pick `fields` and `interests` keys from `site.js`. The portfolio, the detail page, the sitemap and the filters pick it up on the next build.
 
-Old Sapper and `/gfx` URLs are redirected in `astro.config.mjs`.
+Old Sapper and `/gfx` URLs are listed once in `vercel.json`: Vercel answers them with real 308 redirects, and Astro also writes meta-refresh pages for other hosts.
+
+### Images
+
+Commit JPEG/PNG as usual. The build writes a smaller `.webp` next to each file under `/img` and points pages at it, adds intrinsic `width`/`height` and `loading="lazy"` (except the first image in `<main>`). Social-card images (`og:image`) stay JPEG/PNG.

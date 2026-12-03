@@ -139,7 +139,7 @@ const ghosts = Array.from({ length: 7 }, (_, i) => i - 3);
       </svg>`;
 
     const pieceHTML = (c: Card, i: number, n: number) => `
-      <button type="button" class="fc piece c-${c.c}" data-id="${esc(c.id)}" style="--k:${(i - (n - 1) / 2).toFixed(1)};--i:${i}" aria-haspopup="dialog" aria-label="${esc(c.t)}, ${esc(c.y)}">
+      <button type="button" class="fc piece c-${c.c}" data-id="${esc(c.id)}" style="--k:${(i - (n - 1) / 2).toFixed(1)};--i:${i}" aria-haspopup="dialog" aria-label="${esc(c.y)}, ${esc(c.t)}">
         <svg class="fc-art" viewBox="0 0 200 300" aria-hidden="true" focusable="false">
           <path class="fr" d="M16 0H200V284L184 300H0V16Z"/>
           <rect class="bar" x="16" y="0" width="36" height="3"/>
@@ -148,7 +148,7 @@ const ghosts = Array.from({ length: 7 }, (_, i) => i - 3);
         <span class="fc-y">${esc(c.y)}</span>
       </button>`;
     const cardHTML = (c: Card, i: number, n: number) => c.art ? pieceHTML(c, i, n) : `
-      <button type="button" class="fc c-${c.c}" data-id="${esc(c.id)}" style="--k:${(i - (n - 1) / 2).toFixed(1)};--i:${i}" aria-haspopup="dialog" aria-label="${esc(c.t)}: ${esc(c.sv)} ${esc(c.sl)}">
+      <button type="button" class="fc c-${c.c}" data-id="${esc(c.id)}" style="--k:${(i - (n - 1) / 2).toFixed(1)};--i:${i}" aria-haspopup="dialog" aria-label="${esc(c.y)}, ${esc(c.t)}: ${esc(c.sv)} ${esc(c.sl)}">
         ${art(c)}
         <span class="fc-y">${esc(c.y)}</span>
       </button>`;

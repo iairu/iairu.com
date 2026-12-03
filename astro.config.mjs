@@ -1,42 +1,26 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import postbuild from './integrations/postbuild.mjs';
+import { readFileSync } from 'node:fs';
+
+const vercel = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8'));
 
 const site = process.env.SITE_URL || 'https://iairu.com';
 
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // CSS is small (~9 kB gzipped); inlining it removes the render-blocking request on first paint
+  build: { format: 'directory', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', sk: 'sk' } },
+      filter: (page) => new URL(page).pathname !== '/',
     }),
+    postbuild(), // after sitemap: WebP, image sizes, sitemap lastmod/images
   ],
-  // URLs of the previous Sapper site and the old static graphic-design portfolio
-  redirects: {
-    '/en/dev': '/en/projects/',
-    '/sk/dev': '/sk/projects/',
-    '/en/links': '/en/contact/',
-    '/sk/links': '/sk/contact/',
-    '/en/archive': '/en/projects/',
-    '/sk/archive': '/sk/projects/',
-    '/en/dev/iptables-portforward': '/en/docs/iptables-portforward/',
-    '/sk/dev/ahk': '/sk/docs/ahk/',
-    '/sk/dev/ipv4-calc': '/sk/docs/ipv4-calc/',
-    '/sk/dev/log': '/sk/docs/log/',
-    '/en/dev/save-the-princess': '/en/projects/save-the-princess/',
-    '/sk/dev/save-the-princess': '/sk/projects/save-the-princess/',
-    '/en/art/comics': '/en/projects/comics/',
-    '/sk/art/komixy': '/sk/projects/comics/',
-    '/en/projects/lelek': '/en/projects/nightjar-gift/',
-    '/sk/projects/lelek': '/sk/projects/nightjar-gift/',
-    '/en/projects/secret-animation': '/en/projects/layf-animation/',
-    '/sk/projects/secret-animation': '/sk/projects/layf-animation/',
-    '/gfx': '/sk/art/',
-    '/gfx/en': '/en/art/',
-    '/zrada': '/sk/projects/zrada/',
-    '/gfx/zrada': '/sk/projects/zrada/',
-    '/gfx/en/treason': '/en/projects/zrada/',
-  },
+  // URLs of the previous Sapper site and the old static graphic-design portfolio. vercel.json is the single
+  // source: Vercel answers them with real 308s, and Astro still writes meta-refresh pages for other hosts.
+  redirects: Object.fromEntries(vercel.redirects.map((r) => [r.source.replace('{/}?', ''), r.destination])),
 });

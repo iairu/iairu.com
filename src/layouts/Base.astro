@@ -6,15 +6,35 @@ import Search from '../components/Search.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { ui, LANGS } from '../data/i18n.js';
-import { SITE_DESCRIPTION, person } from '../data/site.js';
+import { SITE_DESCRIPTION, person, links } from '../data/site.js';
+import { seoDesc } from '../data/util.js';
+// Preload the two latin font files every page paints with (other subsets load on demand by unicode-range).
+import plexSans from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
 
 // path: this page's path after /<lang>/ (used for the language switch and hreflang)
-const { lang = 'en', title, description = SITE_DESCRIPTION[lang], path = '', crumbs = [], image = '/img/nightjar-gift.png', noindex = false, type = 'website' } = Astro.props;
+const { lang = 'en', title, description = SITE_DESCRIPTION[lang], path = '', crumbs = [], image, imageAlt, noindex = false, type = 'website', modified } = Astro.props;
 const T = ui[lang];
-const full = title ? `${title} · ${person.nick}` : `${person.full}: ${lang === 'sk' ? 'prompt inžinier a 3D umelec' : 'prompt engineer & 3D artist'}`;
+const full = title ? `${title} · ${person.nick}` : `${person.full}: ${lang === 'sk' ? 'prompt inžinier a maker' : 'prompt engineer & maker'}`;
+const desc = seoDesc(description);
 const origin = Astro.site?.origin ?? '';
 const canonical = origin + `/${lang}/${path}`;
-const ld = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, alternateName: person.nick, url: origin + '/', email: person.email, jobTitle: 'Prompt engineer, 3D artist', sameAs: ['https://github.com/iairu', 'https://www.linkedin.com/in/iairu'] };
+const ogImage = origin + (image || `/img/brand/og-${lang}.jpg`);
+const ogAlt = imageAlt || (image ? (title || person.full) : (lang === 'sk' ? 'Logo iairu a text „Prompt inžinier a maker.“' : 'The iairu logo and the line “Prompt engineer & maker.”'));
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': `${origin}/#person`, name: person.name, alternateName: person.nick, url: `${origin}/`, email: `mailto:${person.email}`,
+      jobTitle: lang === 'sk' ? 'Prompt inžinier a maker' : 'Prompt engineer and maker', image: `${origin}/img/newpic1.jpg`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
+      knowsAbout: ['Prompt engineering', 'Artificial intelligence', 'Software development', 'Cybersecurity', 'Linux', 'Electronics', '3D modelling', 'Animation', 'Graphic design'],
+      sameAs: [links.github, links.linkedin] },
+    { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: 'iairu', alternateName: person.full, inLanguage: ['en', 'sk'], publisher: { '@id': `${origin}/#person` } },
+    { '@type': type === 'article' ? 'Article' : 'WebPage', '@id': `${canonical}#page`, url: canonical, name: full, description: desc, inLanguage: lang,
+      isPartOf: { '@id': `${origin}/#website` }, author: { '@id': `${origin}/#person` }, image: ogImage,
+      ...(type === 'article' ? { headline: title } : {}), ...(modified ? { dateModified: modified } : {}) },
+  ],
+};
 ---
 <!doctype html>
 <html lang={lang} data-theme="dark">
@@ -22,24 +42,38 @@ const ld = { '@context': 'https://schema.org', '@type': 'Person', name: person.n
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
+    <meta name="author" content={person.name} />
     <meta name="theme-color" content="#161616" />
     <meta name="color-scheme" content="dark light" />
+    <link rel="preload" href={plexSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexMono} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${origin}/${l}/${path}`} />)}
     <link rel="alternate" hreflang="x-default" href={`${origin}/en/${path}`} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={person.full} />
+    <meta property="og:site_name" content="iairu" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={full} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={origin + image} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={ogImage} />
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:locale" content={lang === 'sk' ? 'sk_SK' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'sk' ? 'en_US' : 'sk_SK'} />
+    {modified && <meta property="article:modified_time" content={modified} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <script is:inline>
       (function () {

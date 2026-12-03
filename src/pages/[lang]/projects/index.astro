@@ -41,9 +41,10 @@ const ui_ = {
 };
 ---
 <Base lang={lang} path="projects/" title={ui[lang].nav.projects}
-  description={T('Every project began as one specific problem. Ordered by GitHub stars, filterable by field, programming language and area of interest.', 'Každý projekt vznikol ako jeden konkrétny problém. Zoradené podľa hviezdičiek na GitHube, s filtrami podľa odboru, programovacieho jazyka a oblasti záujmu.')}
+  description={T(`${projects.length} projects by iairu, ordered by GitHub stars: AI tools, web apps, security research, electronics and 3D. Filter by field, language or need.`, `${projects.length} projektov od iairu podľa hviezdičiek na GitHube: AI nástroje, weby, bezpečnostný výskum, elektronika a 3D. Filtruj podľa oblasti či jazyka.`)}
   crumbs={[{ label: ui[lang].nav.projects }]}>
   <section class="block head">
+    <h1 class="sr-only">{T('Projects by Ondrej "iairu" Špánik', 'Projekty Ondreja „iairu“ Špánika')}</h1>
     <svg class="art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <g stroke="var(--cobalt)"><path d="M1200 60h-210l-40 40v90l-30 30h-120"/><path d="M1200 120h-150l-30 30v110l40 40h140"/><path d="M780 0v40l-30 30h-90"/><circle cx="796" cy="220" r="5"/><circle cx="1190" cy="300" r="5"/><circle cx="656" cy="70" r="5"/></g>
     <g stroke="var(--blue)"><path d="M1200 360h-320l-40-40h-200"/><path d="M1060 0v24l20 20h120"/><circle cx="636" cy="320" r="5"/><circle cx="1060" cy="150" r="4" fill="var(--blue)" stroke="none"/></g>
@@ -111,6 +112,7 @@ const ui_ = {
     <div class="results">
       <p class="status" role="status" aria-live="polite" data-status>{projects.length} {T('projects', 'projektov')}</p>
       <p class="remark" data-remark hidden></p>
+      <h2 class="sr-only">{T('Results', 'Výsledky')}</h2>
       <div class="grid g3 list" data-list>
         {projects.map((p) => <ProjectCard p={p} lang={lang} filterable />)}
       </div>

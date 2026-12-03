@@ -12,7 +12,7 @@ const T = (en, sk) => (lang === 'sk' ? sk : en);
 const docs = docsFor(lang), staticDocs = staticDocsFor(lang);
 const g = (id) => projects.filter((p) => p.fields[0] === id);
 ---
-<Base lang={lang} path="sitemap/" title={ui[lang].nav.sitemap} description={T('Every page of the site in one list.', 'Každá stránka webu v jednom zozname.')} crumbs={[{ label: ui[lang].nav.sitemap }]}>
+<Base lang={lang} path="sitemap/" title={ui[lang].nav.sitemap} description={T('Every page on iairu.com in one list: projects grouped by field, write-ups, the brand book and older documentation, in English and Slovak.', 'Každá stránka iairu.com v jednom zozname: projekty podľa oblasti, články, brand manuál a staršia dokumentácia, po anglicky aj po slovensky.')} crumbs={[{ label: ui[lang].nav.sitemap }]}>
   <section class="block">
     <div class="wrap">
       <h1>{T('Every page, one list', 'Každá stránka v jednom zozname')}</h1>
@@ -23,6 +23,7 @@ const g = (id) => projects.filter((p) => p.fields[0] === id);
           <ul>
             <li><a href={lhref(lang)}>{ui[lang].nav.home}</a></li>
             {nav.map((n) => <li><a href={lhref(lang, n.path)}>{ui[lang].nav[n.key]}</a></li>)}
+            <li><a href={lhref(lang, 'brand/')}>{ui[lang].nav.brand}</a></li>
             <li><a href={lhref(lang, 'sitemap/')}>{ui[lang].nav.sitemap}</a></li>
           </ul>
           <h2>{ui[lang].nav.docs}</h2>

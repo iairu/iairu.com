@@ -5,11 +5,11 @@ import Base from './Base.astro';
 import Icon from '../components/Icon.astro';
 import { lhref } from '../data/util.js';
 
-const { lang, path = '', title, description, crumbs = [], type, sidebar = [], toc = [], prev, next } = Astro.props;
+const { lang, path = '', title, description, crumbs = [], type, modified, sidebar = [], toc = [], prev, next } = Astro.props;
 const T = (en, sk) => (lang === 'sk' ? sk : en);
 const minLevel = toc.length ? Math.min(...toc.map((t) => t.level)) : 1;
 ---
-<Base lang={lang} path={path} title={title} description={description} crumbs={crumbs} type={type}>
+<Base lang={lang} path={path} title={title} description={description} crumbs={crumbs} type={type} modified={modified}>
   <div class="block">
     <div class="wrap docs-layout" class:list={{ 'no-sidebar': !sidebar.length, 'no-toc': !toc.length }}>
       {sidebar.length > 0 && (
@@ -30,7 +30,7 @@ const minLevel = toc.length ? Math.min(...toc.map((t) => t.level)) : 1;
         </details>
       )}
 
-      <main class="content">
+      <article class="content">
         <slot />
         {(prev || next) && (
           <nav class="doc-pager" aria-label={T('Page navigation', 'Navigácia stránky')}>
@@ -48,7 +48,7 @@ const minLevel = toc.length ? Math.min(...toc.map((t) => t.level)) : 1;
             ) : <span />}
           </nav>
         )}
-      </main>
+      </article>
 
       {toc.length > 0 && (
         <details class="toc" open>

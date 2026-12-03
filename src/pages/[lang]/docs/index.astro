@@ -16,8 +16,9 @@ const SUBPAGES = ['travel', 'recipes'];
 const collections = SUBPAGES.map((cat) => ({ cat, label: CATEGORIES[cat], count: docs.filter((d) => d.category === cat).length })).filter((c) => c.count);
 ---
 <DocsLayout lang={lang} path="docs/" title={ui[lang].nav.docs}
-  description={T('Write-ups, tutorials and documentation that go beyond the portfolio cards.', 'Články, návody a dokumentácia, ktoré presahujú portfóliové karty.')}
+  description={T('Write-ups by iairu: iptables port forwarding, IPv4 subnetting by hand, AutoHotkey automation and a bachelor thesis, plus recipes and a Balkan travel log.', 'Články od iairu: presmerovanie portov v iptables, IPv4 podsiete ručne, automatizácia v AutoHotkey a bakalárska práca, plus recepty a cestopis z Balkánu.')}
   crumbs={[{ label: ui[lang].nav.docs }]}>
+      <h1 class="sr-only">{T('Write-ups and documentation', 'Články a dokumentácia')}</h1>
 
       {Object.entries(CATEGORIES).filter(([cat]) => !SUBPAGES.includes(cat)).map(([cat, label]) => docs.some((d) => d.category === cat) && (
         <>

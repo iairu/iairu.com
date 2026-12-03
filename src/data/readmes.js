@@ -24,9 +24,16 @@ function absolutise(html, repoUrl) {
     .replace(/(<a\b[^>]*?\shref=)(["'])(.*?)\2/gi, (_, pre, q, u) => `${pre}${q}${fix(u, false)}${q}`);
 }
 
+// README headings start at h3 (the page has its h1 and a "README" h2) and never skip a level.
+function relevel(html) {
+  const used = [...new Set([...html.matchAll(/<h([1-6])\b/g)].map((m) => +m[1]))].sort();
+  const map = Object.fromEntries(used.map((l, i) => [l, Math.min(6, 3 + i)]));
+  return html.replace(/<(\/?)h([1-6])\b/g, (_, s, l) => `<${s}h${map[l]}`);
+}
+
 const rendered = Object.fromEntries(Object.entries(files).map(([path, raw]) => {
   const id = path.split('/').pop().replace(/\.md$/, '');
-  return [id, absolutise(marked.parse(raw.replace(/^﻿/, '')), byId[id]?.repoUrl)];
+  return [id, relevel(absolutise(marked.parse(raw.replace(/^﻿/, '')), byId[id]?.repoUrl))];
 }));
 
 export const readmeFor = (id) => rendered[id] ?? null;

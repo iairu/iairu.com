@@ -21,7 +21,7 @@ const quick = [
   <div class="wrap">
     <div class="top">
       <div class="about">
-        <a class="brand" href={lhref(lang)} aria-label={`iairu, ${T.nav.home}`}><Logo height={30} /></a>
+        <a class="brand" href={lhref(lang)} aria-label={`iairu, ${T.nav.home}`}><Logo height={30} label="" /></a>
         <p class="who">{person.full}</p>
         <p class="role">{tr(person.role, lang)}</p>
         <p class="small">{F.blurb}</p>
@@ -34,6 +34,7 @@ const quick = [
           <ul>
             <li><a href={lhref(lang)}>{T.nav.home}</a></li>
             {nav.map((n) => <li><a href={lhref(lang, n.path)}>{T.nav[n.key]}</a></li>)}
+            <li><a href={lhref(lang, 'brand/')}>{T.nav.brand}</a></li>
             <li><a href={lhref(lang, 'sitemap/')}>{T.nav.sitemap}</a></li>
           </ul>
         </div>
@@ -70,7 +71,6 @@ const quick = [
 <style>
   /* the footer sits on the page itself under one hairline, so it never competes with the content above */
   .ftr { border-top: 1px solid var(--line); padding: clamp(1.8rem, 3.5vw, 2.6rem) 0 1.2rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); font-size: .9rem; position: relative; }
-  .ftr :global(.vortex) { animation-play-state: paused; }
   .top { display: grid; gap: 1.6rem; grid-template-columns: minmax(220px, 1fr) 3fr; }
   .brand { display: inline-block; color: var(--ink); text-decoration: none; }
   .search { margin: 1.2rem 0 1rem; }

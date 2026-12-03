@@ -6,7 +6,7 @@ import { LANGS, ui } from '../../../data/i18n.js';
 import { fields, interests } from '../../../data/site.js';
 import { projects, repoSnapshotDate } from '../../../data/projects.js';
 import { readmeFor, readmeSyncDate } from '../../../data/readmes.js';
-import { tr, lhref, resolveHref, isExternal } from '../../../data/util.js';
+import { tr, lhref, resolveHref, isExternal, seoDesc } from '../../../data/util.js';
 import Icon from '../../../components/Icon.astro';
 
 export const getStaticPaths = () => LANGS.flatMap((lang) => projects.map((p) => ({ params: { lang, slug: p.id }, props: { p } })));
@@ -20,8 +20,11 @@ const idx = projects.findIndex((o) => o.id === p.id);
 const color = fields[p.fields[0]].color;
 const gallery = p.gallery ?? [];
 const readme = readmeFor(p.id);
+// <title>: name plus the language's own tagline when it fits, so EN and SK pages never share a title
+const tag = tr(p.tag, lang);
+const seoTitle = tag && `${title}: ${tag}`.length <= 62 ? `${title}: ${tag}` : title;
 ---
-<Base lang={lang} path={`projects/${p.id}/`} title={title} description={tr(p.desc, lang)} image={p.image ?? '/img/nightjar-gift.png'}
+<Base lang={lang} path={`projects/${p.id}/`} title={seoTitle} description={seoDesc(tr(p.desc, lang), T(`A ${p.year} project by Ondrej "iairu" Špánik.`, `Projekt Ondreja „iairu“ Špánika z roku ${p.year}.`))} image={p.image} modified={p.updated || undefined}
   crumbs={[{ label: ui[lang].nav.projects, href: lhref(lang, 'projects/') }, { label: title }]}>
   <article class={`block c-${color}`}>
     <div class="wrap">

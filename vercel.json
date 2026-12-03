@@ -1,0 +1,209 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "astro",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/en/dev{/}?",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/dev{/}?",
+      "destination": "/sk/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/links{/}?",
+      "destination": "/en/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/links{/}?",
+      "destination": "/sk/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/en/archive{/}?",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/archive{/}?",
+      "destination": "/sk/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/dev/iptables-portforward{/}?",
+      "destination": "/en/docs/iptables-portforward/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/dev/ahk{/}?",
+      "destination": "/sk/docs/ahk/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/dev/ipv4-calc{/}?",
+      "destination": "/sk/docs/ipv4-calc/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/dev/log{/}?",
+      "destination": "/sk/docs/log/",
+      "permanent": true
+    },
+    {
+      "source": "/en/dev/save-the-princess{/}?",
+      "destination": "/en/projects/save-the-princess/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/dev/save-the-princess{/}?",
+      "destination": "/sk/projects/save-the-princess/",
+      "permanent": true
+    },
+    {
+      "source": "/en/art/comics{/}?",
+      "destination": "/en/projects/comics/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/art/komixy{/}?",
+      "destination": "/sk/projects/comics/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/lelek{/}?",
+      "destination": "/en/projects/nightjar-gift/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/projects/lelek{/}?",
+      "destination": "/sk/projects/nightjar-gift/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/secret-animation{/}?",
+      "destination": "/en/projects/layf-animation/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/projects/secret-animation{/}?",
+      "destination": "/sk/projects/layf-animation/",
+      "permanent": true
+    },
+    {
+      "source": "/gfx{/}?",
+      "destination": "/sk/art/",
+      "permanent": true
+    },
+    {
+      "source": "/gfx/en{/}?",
+      "destination": "/en/art/",
+      "permanent": true
+    },
+    {
+      "source": "/zrada{/}?",
+      "destination": "/sk/projects/zrada/",
+      "permanent": true
+    },
+    {
+      "source": "/gfx/zrada{/}?",
+      "destination": "/sk/projects/zrada/",
+      "permanent": true
+    },
+    {
+      "source": "/gfx/en/treason{/}?",
+      "destination": "/en/projects/zrada/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/models/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon.ico|favicon.svg|apple-touch-icon.png|android-chrome-192x192.png|android-chrome-512x512.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

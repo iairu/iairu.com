@@ -1,14 +1,15 @@
 ---
 // A grid of write-up cards, shared by the docs index and the Travel / Recipes subpages.
 import { lhref } from '../data/util.js';
-const { docs, lang } = Astro.props;
+const { docs, lang, level = 3 } = Astro.props; // level: heading level of each item (2 when the list sits right under the page h1)
+const H = `h${level}`;
 const T = (en, sk) => (lang === 'sk' ? sk : en);
 ---
 <ul class="list">
   {docs.map((d) => (
     <li><a href={lhref(lang, `docs/${d.slug}/`)}>
       <span class="meta">{d.date}{d.translated && <span class="tag">{T('translated', 'preložené')}</span>}</span>
-      <h3>{d.title}</h3>
+      <H class="t">{d.title}</H>
       <p>{d.desc}</p>
       <span class="tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</span>
     </a></li>
@@ -17,7 +18,7 @@ const T = (en, sk) => (lang === 'sk' ? sk : en);
 <style>
   .list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
   .list a { display: flex; flex-direction: column; gap: .3rem; height: 100%; padding: 1.2rem; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); text-decoration: none; transition: border-color .2s; }
-  .list a:hover { border-color: var(--blue); } .list a:hover h3 { color: var(--blue); }
-  .list h3 { margin: 0; } .list p { margin: 0; color: var(--soft); font-size: .95rem; }
+  .list a:hover { border-color: var(--blue); } .list a:hover .t { color: var(--blue); }
+  .list .t { margin: 0; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.45rem); line-height: 1.2; } .list p { margin: 0; color: var(--soft); font-size: .95rem; }
   .meta { font: 400 .75rem var(--mono); font-variant-numeric: tabular-nums; color: var(--soft); display: flex; gap: .6rem; align-items: center; }
 </style>
