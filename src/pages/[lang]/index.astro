@@ -5,7 +5,7 @@ import ProjectCard from "../../components/ProjectCard.astro";
 import Icon from "../../components/Icon.astro";
 import { LANGS } from "../../data/i18n.js";
 import { fields, person, links } from "../../data/site.js";
-import { projects, facet, byId } from "../../data/projects.js";
+import { projects, inFocus, facet, byId } from "../../data/projects.js";
 import { tr, lhref } from "../../data/util.js";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -69,6 +69,27 @@ const counts = facet(projects, (p) => p.fields);
                     )}
                 </a>
             </p>
+        </div>
+    </section>
+
+    <section class="block" aria-labelledby="focus">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2 id="focus">
+                    {T("Projects of focus right now", "Projekty, na ktorých práve pracujem")}
+                </h2>
+                <p>
+                    {T(
+                        "What I have been committing to and deploying in the last weeks. The bars are my own estimate of how far each one is, with the reasoning on its page.",
+                        "Na čom som v posledných týždňoch pracoval a čo som nasadzoval. Pruhy sú môj vlastný odhad, ako ďaleko je každý projekt, s vysvetlením na jeho stránke.",
+                    )}
+                </p>
+            </div>
+            <div class="grid g3 focus">
+                {inFocus.map((p) => (
+                    <ProjectCard p={p} lang={lang} />
+                ))}
+            </div>
         </div>
     </section>
 
