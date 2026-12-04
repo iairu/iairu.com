@@ -12,7 +12,7 @@ export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const T = (en, sk) => (lang === "sk" ? sk : en);
 const top = projects.slice(0, 6);
-const art = ["zrada", "zenit", "comics", "ghast"].map((i) => byId[i]);
+const art = ["echo", "zenit", "comics", "ghast"].map((i) => byId[i]);
 const counts = facet(projects, (p) => p.fields);
 ---
 

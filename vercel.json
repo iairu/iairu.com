@@ -104,21 +104,6 @@
       "source": "/gfx/en{/}?",
       "destination": "/en/art/",
       "permanent": true
-    },
-    {
-      "source": "/zrada{/}?",
-      "destination": "/sk/projects/zrada/",
-      "permanent": true
-    },
-    {
-      "source": "/gfx/zrada{/}?",
-      "destination": "/sk/projects/zrada/",
-      "permanent": true
-    },
-    {
-      "source": "/gfx/en/treason{/}?",
-      "destination": "/en/projects/zrada/",
-      "permanent": true
     }
   ],
   "headers": [
