@@ -46,6 +46,16 @@ const seoTitle = tag && `${title}: ${tag}`.length <= 62 ? `${title}: ${tag}` : t
 
       {p.progress && <section class="prog" aria-label={T('Progress', 'Postup')}><Progress p={p} lang={lang} /></section>}
 
+      {p.video && (
+        <figure class="vid">
+          <video controls preload="metadata" playsinline width={p.video.width} height={p.video.height} poster={p.video.poster} aria-label={tr(p.video.label, lang)}>
+            <source src={p.video.src} type="video/mp4" />
+            <a href={p.video.src}>{tr(p.video.title, lang)} (MP4)</a>
+          </video>
+          <figcaption>{tr(p.video.title, lang)}</figcaption>
+        </figure>
+      )}
+
       <dl class="facts">
         <div><dt>{T('Fields', 'Odbory')}</dt><dd class="tags">{p.fields.map((f) => <a class={`tag c-${fields[f].color}`} href={lhref(lang, `projects/?field=${f}`)}>{tr(fields[f].label, lang)}</a>)}</dd></div>
         <div><dt>{T('Interests', 'Záujmy')}</dt><dd class="tags">{p.interests.map((i) => <a class="tag" href={lhref(lang, `projects/?interest=${i}`)}>{tr(interests[i].label, lang)}</a>)}</dd></div>
@@ -55,6 +65,12 @@ const seoTitle = tag && `${title}: ${tag}`.length <= 62 ? `${title}: ${tag}` : t
         <div><dt>{T('Year', 'Rok')}</dt><dd class="num">{p.year}{p.updated ? ` · ${T('last push', 'posledný push')} ${p.updated}` : ''}</dd></div>
         {p.repoUrl && <div><dt>GitHub</dt><dd class="num"><span class="star"><Icon name="star" /> {p.stars}</span> <small>({repoSnapshotDate})</small></dd></div>}
       </dl>
+
+      {p.story && (
+        <section class="story" aria-label={T('The story so far', 'Doterajší príbeh')}>
+          {p.story.map((x) => <div><h2>{tr(x.h, lang)}</h2><p>{tr(x.p, lang)}</p></div>)}
+        </section>
+      )}
 
       {gallery.length > 0 && (
         <section aria-label={T('Gallery', 'Galéria')}>
@@ -100,6 +116,12 @@ const seoTitle = tag && `${title}: ${tag}`.length <= 62 ? `${title}: ${tag}` : t
   .hero-img img { width: 100%; height: auto; }
   .hero-img img.logo { width: 60%; max-height: 320px; padding: 2rem 0; filter: drop-shadow(0 6px 18px rgb(0 0 0 / .35)); }
   .prog { max-width: 640px; margin-top: clamp(1.5rem, 4vw, 2.5rem); border-left: 3px solid var(--c, var(--blue)); padding-left: 1rem; }
+  .vid { margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; max-width: 860px; }
+  .vid video { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--bg3); aspect-ratio: 16 / 9; }
+  .vid figcaption { margin-top: .5rem; font: 500 .78rem var(--mono); color: var(--soft); }
+  .story { display: grid; gap: 1.6rem; max-width: 72ch; margin: clamp(1.5rem, 4vw, 2.5rem) 0; }
+  .story h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
+  .story p { margin: 0; color: var(--soft); line-height: 1.65; }
   .facts { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: clamp(2rem, 5vw, 3.5rem) 0; padding: 1.2rem 0; border-block: 1px solid var(--line); }
   dt { font-weight: 600; font-size: .9rem; color: var(--soft); margin-bottom: .4rem; }
   .num { font-family: var(--mono); font-size: .9rem; font-variant-numeric: tabular-nums; }
