@@ -12,7 +12,7 @@ export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const T = (en, sk) => (lang === "sk" ? sk : en);
 const top = projects.slice(0, 6);
-const art = ["echo", "zenit", "comics", "ghast"].map((i) => byId[i]);
+const art = ["echo", "pain-sneaks-in", "bad-apple", "layf-animation", "zenit", "comics", "ghast"].map((i) => byId[i]);
 const counts = facet(projects, (p) => p.fields);
 ---
 
@@ -157,7 +157,7 @@ const counts = facet(projects, (p) => p.fields);
                     )}
                 </p>
             </div>
-            <div class="grid g3 art4">
+            <div class="grid art5">
                 {art.map((p) => (
                     <ProjectCard p={p} lang={lang} compact />
                 ))}
@@ -277,6 +277,10 @@ const counts = facet(projects, (p) => p.fields);
         .hero :global(.fan) {
             --cw: 104px;
         }
+    }
+    /* seven compact art cards: four per row on wide screens, wrapping down to one column */
+    .art5 {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
     }
     .cta {
         display: flex;

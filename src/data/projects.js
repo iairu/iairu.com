@@ -17,6 +17,37 @@ const alts = (k) => G(k).map((g) => g.alt);
 // progress: { value: 0-100, last: 'YYYY-MM-DD' (latest GitHub commit / Vercel deploy), basis: why that number }
 // Only projects with real activity in roughly the last three weeks carry one. The percentage is a judgement,
 // not a measurement, so every value says how it was derived. Re-check it when the project moves.
+// layf paintings, flattened from the episode and asset PSDs in the animation backup (public/img/projects/layf): [file, alt]
+const L = [
+  ['keys-hand-key', 'A hand easing a key out of a keyhole, from the Keys episode'],
+  ['keys-turn', 'A hand turning a heavy key in a lock, from the Keys episode'],
+  ['keys-point', 'A pointing finger and a key tip, from the Keys episode'],
+  ['keys-closet', 'A dark hallway with a shelf unit and a closet door, from the Keys episode'],
+  ['keys-room', 'A dim room with a window onto a green garden, from the Keys episode'],
+  ['lockout-door', 'A key stuck in a wooden door lock, from the Lockout episode'],
+  ['fishes-car', 'A small car speeding through a glowing, blurred landscape, from the Fishes episode'],
+  ['fishes-food', 'A can of fish food tipping on a shelf, from the Fishes episode'],
+  ['aquarium-shelf', 'A goldfish bowl on a shelf that is too high, with the animation sketch on top, from the Aquarium episode'],
+  ['orechy-hand', 'A hand gripping handlebars in orange and cyan rough animation lines, from the Orechy episode'],
+  ['orechy-landscape', 'A walnut trip landscape with the animation sketch still drawn on top, from the Orechy episode'],
+  ['orechy-sandal', 'A sandal on a bike pedal with speed lines, from the Orechy episode'],
+  ['tatras-shoe', 'A hiking shoe stepping over roots on a mountain path, from High Tatras Nightmare'],
+  ['tatras-run', 'A clenched fist and legs in a hurry, from High Tatras Nightmare'],
+  ['tatras-woman', 'A startled older woman in a rush of speed lines, from High Tatras Nightmare'],
+  ['tatras-tree', 'A twisted tree creature in a purple-green valley, from High Tatras Nightmare'],
+  ['tatras-signpost', 'A trail signpost on a misty forest hillside, from High Tatras Nightmare'],
+  ['tatras-50min', 'A wooden trail sign reading 50 min, from High Tatras Nightmare'],
+  ['doom-gun', 'A blue toy-like blaster in a hand, from the DOOM game episode'],
+  ['shop-clothes', 'A wide painted shop interior with clothes on hangers, from Focus after mom\'s job'],
+  ['sketch-car-bike', 'A rough line sketch of a car and a cyclist on a street, from Focus after mom\'s job'],
+  ['metin2-blocks', 'Two apartment blocks among bare trees in a yellow sketch, from the Metin2 intro'],
+  ['metin2-hero', 'A hooded fighter with glowing eyes reading a quest, from the Metin2 atmosphere study'],
+  ['metin2-portal', 'A glowing stone gate in a painted fantasy scene, from the Metin2 atmosphere study'],
+  ['archers', 'Archers drawing bows in an orange sunset, a 4Story painting'],
+  ['vrsatec', 'A painted environment: a wind turbine and hills near Vršatec'],
+  ['hospital', 'A painted environment: a blue hospital corridor'],
+];
+
 const A = '/img/art';
 const P = '/img/projects';
 
@@ -187,6 +218,14 @@ const raw = [
     desc: { en: 'A 3D animated music video made by me for Brian Struk: the animation, the look and the edit.', sk: '3D animovaný videoklip, ktorý som vytvoril pre Briana Struka: animácia, vizuál aj strih.' },
     links: [{ label: 'brianstruk.com', href: 'https://brianstruk.com' }, { label: { en: 'Music video', sk: 'Videoklip' }, href: 'https://www.youtube.com/watch?v=tlIpi9zFVsc' }],
     embed: 'https://www.youtube-nocookie.com/embed/tlIpi9zFVsc' },
+  { id: 'pain-sneaks-in', year: 2026, fields: ['art3d', 'design'], interests: ['visual', 'audio'], image: `${P}/pain-sneaks-in.jpg`,
+    title: 'Pain Sneaks In', tag: { en: '3D animation with music by Brian Struk', sk: '3D animácia s hudbou Briana Struka' },
+    desc: { en: 'A 3D animated clip made by me in 2026 with the help of Claude Fable 5.2, to music by Brian Struk: a glowing corridor of lit frames rushing toward the title.', sk: '3D animovaný klip, ktorý som vytvoril v roku 2026 s pomocou Claude Fable 5.2, na hudbu Briana Struka: žiariaci tunel osvetlených rámov, ktorý sa rúti k názvu.' },
+    links: [{ label: 'YouTube', href: 'https://www.youtube.com/watch?v=2Je3WPwjfI0' }] },
+  { id: 'bad-apple', year: 2026, fields: ['art3d', 'design'], interests: ['visual', 'audio'], image: `${P}/bad-apple.jpg`,
+    title: 'Bad Apple!! lyric video', tag: { en: 'Animated lyric video, made with Claude Fable 5.2', sk: 'Animované lyric video, vytvorené s Claude Fable 5.2' },
+    desc: { en: 'An animated lyric video for Bad Apple!!, made by me in 2026 with the help of Claude Fable 5.2: monochrome kinetic Japanese type drifting through soft grey swirls and particles.', sk: 'Animované lyric video k piesni Bad Apple!!, ktoré som vytvoril v roku 2026 s pomocou Claude Fable 5.2: čiernobiela pohyblivá japonská typografia plávajúca v mäkkých sivých vírivkách a časticiach.' },
+    links: [{ label: 'YouTube', href: 'https://www.youtube.com/watch?v=JGqszHCIEac' }] },
   { id: 'zenit', year: 2017, fields: ['design'], interests: ['brand'], image: `${A}/zenit/promo.jpg`, tools: ['Adobe Illustrator'],
     title: 'ZENIT', tag: { en: 'Logo for a graphic design competition', sk: 'Logo pre grafickú súťaž' },
     desc: { en: 'Logo for the ZENIT graphic design competition in Slovakia, created for the competition itself in October 2017, with a design manual.', sk: 'Logo pre slovenskú grafickú súťaž ZENIT, vytvorené v rámci súťaže v októbri 2017, s dizajn manuálom.' },
@@ -237,12 +276,21 @@ const raw = [
   { id: 'painting-costume', year: 2017, fields: ['design'], interests: ['visual', 'maker'], tools: ['Acrylic', 'Oil', 'EVA foam'],
     title: { en: 'Painting & costume making', sk: 'Maľba a kostýmy' }, tag: { en: 'Traditional craft', sk: 'Tradičné remeslo' },
     desc: { en: 'Acrylic and oil on canvas, focused on expressionism and portraits, plus hand-built costumes and props from fabric and EVA foam.', sk: 'Akryl a olej na plátne so zameraním na expresionizmus a portréty, plus ručne vyrobené kostýmy a rekvizity z látky a EVA peny.' } },
-  { id: 'layf-animation', year: 2016, fields: ['art3d', 'design'], interests: ['visual'], tools: ['Blender', 'Clip Studio Paint'],
+  { id: 'layf-animation', year: 2016, fields: ['art3d', 'design'], interests: ['visual'], image: `${P}/layf/cover.jpg`, tools: ['Blender', 'Clip Studio Paint'],
     title: { en: 'layf (animated series)', sk: 'layf (animovaný seriál)' }, tag: { en: 'In the making since 2016', sk: 'Vzniká od roku 2016' },
     desc: { en: 'An animated series I have worked on extensively since early 2016, about the time I started learning Japanese (unrelated). Restarted from scratch in 2020 for artistic improvement and mostly on hiatus since 2021. Updates appear on the ayu_animations Instagram.', sk: 'Animovaný seriál, na ktorom intenzívne pracujem od začiatku roku 2016, približne v čase, keď som sa začal učiť japončinu (nesúvisí). V roku 2020 som ho začal úplne odznova kvôli umeleckému zlepšeniu a od roku 2021 je väčšinou pozastavený. Novinky sa objavujú na Instagrame ayu_animations.' },
-    long: { en: 'Before the restart there was a complete first run: a backup from July 2019 holds about twenty short episodes, each a small everyday scene with its own working title, such as Focus on mom\'s job, Keys, Fishes, Tourism of nearby hills, Birth 2, High Tatras Nightmare, Preschool Burglary and DOOM game. The assets for them (characters, backgrounds, props) make up the largest folder. The 2020 restart redrew the world from scratch, which is where the environment paintings and sketches on this site come from.', sk: 'Pred reštartom existoval celý prvý beh: záloha z júla 2019 obsahuje asi dvadsať krátkych epizód, každá je malá každodenná scénka s vlastným pracovným názvom, napríklad Focus on mom\'s job, Keys, Fishes, Tourism of nearby hills, Birth 2, High Tatras Nightmare, Preschool Burglary a DOOM game. Podklady k nim (postavy, pozadia, rekvizity) tvoria najväčší priečinok. Reštart v roku 2020 prekreslil svet od základov, odtiaľ pochádzajú aj maľby prostredí a skice na tejto stránke.' },
-    links: [{ label: 'Instagram ayu_animations', href: 'https://www.instagram.com/ayu_animations' }],
-    gallery: srcs('animation'), thumbs: thumbs('animation'), alts: alts('animation'), galleryTitle: { en: 'Behind the scenes', sk: 'Zákulisie' } },
+    long: { en: 'Two runs of the same idea. The first ran from 2016 to 2019: short everyday scenes from a childhood in Slovakia, drawn frame by frame, with 15 episodes finished and many more planned. The 2020 restart redrew the world from scratch, which is where the environment paintings and sketches on this site come from.', sk: 'Dva behy jedného nápadu. Prvý trval od roku 2016 do 2019: krátke každodenné scény z detstva na Slovensku, kreslené po políčkach, s 15 dokončenými epizódami a mnohými ďalšími v pláne. Reštart v roku 2020 prekreslil svet od základov, odtiaľ pochádzajú aj maľby prostredí a skice na tejto stránke.' },
+    story: [
+      { h: { en: 'Finished: the first 15 episodes', sk: 'Dokončené: prvých 15 epizód' },
+        p: { en: 'Episodes 1 to 7 were taken all the way to a rendered cut, and their source files are kept: the intro, First breath, A stroll, B\'day, Rip, First steps, Eating paper, A distant summer trip, Car breakdown, Left outside, Glorious kakao, Nuclear shelter, House showcase, Preschool part 1 and Upstairs room. Each is a small family scene, with sound effects and timing fixed in the edit.', sk: 'Epizódy 1 až 7 boli dotiahnuté až do vyrenderovaného strihu a ich zdrojové súbory sú uschované: intro, First breath, A stroll, B\'day, Rip, First steps, Eating paper, A distant summer trip, Car breakdown, Left outside, Glorious kakao, Nuclear shelter, House showcase, Preschool part 1 a Upstairs room. Každá je malá rodinná scénka so zvukovými efektmi a načasovaním doladeným v strihu.' } },
+      { h: { en: 'Unfinished: episodes 8 to 16', sk: 'Nedokončené: epizódy 8 až 16' },
+        p: { en: 'These have a written plot and storyboard, and some have most of their scenes drawn. Keys and Lockout (10): a kid finds a box of keys, locks every door, hides upstairs, the key jams, and dad rescues the day with the neighbour\'s ladder through an open window. Fishes and Aquarium (11): a day at grandma\'s ends with a goldfish in a sphere tank, then a shelf that is too high. Tourism of nearby hills (12-1) is a mushroom walk, Orechy (12-3) a bike ride to pick walnuts, and Tatry 2004 (12-2) a storm night followed by the morning TV news. High Tatras Nightmare (14) is a family mountain trip that goes wrong, with seven full-size scene paintings. Preschool 2 has an ant episode and a silent night-time burglary. The scenes of Focus on mom\'s job, in two versions, exist as storyboard and rough animation. None of these got a final render.', sk: 'Tieto majú napísaný dej a storyboard a niektoré majú väčšinu scén nakreslenú. Keys a Lockout (10): decko nájde krabicu s kľúčmi, zamkne všetky dvere, schová sa hore, kľúč sa zasekne a oco všetko zachráni susedovým rebríkom cez otvorené okno. Fishes a Aquarium (11): deň u babky sa skončí zlatou rybkou v guľatom akváriu a potom príde príliš vysoká polica. Tourism of nearby hills (12-1) je hubárska prechádzka, Orechy (12-3) cesta na bicykli po orechy a Tatry 2004 (12-2) búrková noc s ranným televíznym spravodajstvom. High Tatras Nightmare (14) je rodinný výlet do hôr, ktorý nevyjde, so siedmimi maľbami scén v plnej veľkosti. Preschool 2 má epizódu o mravcoch a tichý nočný vlam. Scény Focus on mom\'s job, v dvoch verziách, existujú ako storyboard a hrubá animácia. Žiadna z nich nedostala finálny render.' } },
+      { h: { en: 'Only started: episodes 17 to 44', sk: 'Len rozbehnuté: epizódy 17 až 44' },
+        p: { en: 'Titles and set-ups for Grandma, Italy, Ireland, the first elementary class, school club, family PC, satellite TV, forest races, window change and more, usually just a folder with timelapses or a rough 3D room. The last block, 23 to 44, is a side track of MMO atmosphere studies for Metin2, 4Story, Perfect World and World of Warcraft zones, kept as reference screens and early paint-overs.', sk: 'Názvy a východiská pre Babku, Taliansko, Írsko, prvú triedu základnej školy, školský krúžok, rodinné PC, satelit, lesné preteky, výmenu okien a ďalšie, väčšinou len priečinok s timelapsmi alebo hrubá 3D izba. Posledný blok, 23 až 44, je vedľajšia vetva štúdií atmosféry MMO hier pre Metin2, 4Story, Perfect World a zóny World of Warcraft, uchovaná ako referenčné obrázky a prvé paint-overy.' } },
+      { h: { en: 'How an episode was made', sk: 'Ako vznikala epizóda' },
+        p: { en: 'The notes in the archive give the pipeline: storyline first, 3D backgrounds in Blender rendered at 4K and above, then storyboard, line animation, in-betweens and colour in TVPaint, composite in After Effects, sound and timing in Vegas, and a final pass of grading, sub-pixel RGB split, motion blur and light film grain, encoded at a very high bitrate. Around that sits an asset library of about 600 MB: characters, 3D models of the hospital, a school, a train and the Zlatovce area, painted environments of real places, car models, sound effects and colour palettes. Next to the episodes is a small music album, Boundaries v1, with eight tracks and two suites marked incomplete.', sk: 'Poznámky v archíve dávajú celý postup: najprv dej, potom 3D pozadia v Blenderi renderované v 4K a viac, následne storyboard, línie animácie, medzifázy a farby v TVPainte, kompozícia v After Effects, zvuk a načasovanie vo Vegase a záverečné úpravy: grading, sub-pixelový RGB split, motion blur a jemné filmové zrno, enkódované s veľmi vysokým bitrate. Okolo toho stojí knižnica podkladov okolo 600 MB: postavy, 3D modely nemocnice, školy, vlaku a okolia Zlatoviec, maľované prostredia skutočných miest, modely áut, zvukové efekty a farebné palety. Popri epizódach je malý hudobný album Boundaries v1 s ôsmimi skladbami a dvoma suitami označenými ako nedokončené.' } },
+    ],
+    gallery: [...L.map((x) => `${P}/layf/${x[0]}.jpg`), ...srcs('animation')], thumbs: [...L.map((x) => `${P}/layf/${x[0]}_t.jpg`), ...thumbs('animation')], alts: [...L.map((x) => x[1]), ...alts('animation')], galleryTitle: { en: 'Paintings and work in progress', sk: 'Maľby a rozpracované' } },
 
   // ---------------- research and presentations ----------------
   { id: 'find-a-cat-thesis', lang: 'PHP', year: 2024, fields: ['software', 'systems'], interests: ['data', 'web'], worked: ['2022-09-20', '2024-05-16', 605], tools: ['Laravel', 'MySQL', 'Docker', 'Bootstrap'], image: `${P}/finacatthesis.png`,
