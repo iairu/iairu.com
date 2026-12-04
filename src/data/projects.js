@@ -182,11 +182,11 @@ const raw = [
       sk: 'Odhad podľa toho, čo beží na quiz.iairu.com: prihlásenie, sekcia účtu a leaderboard fungujú, zatiaľ čo sady otázok pre ďalšie kurzy sa dopĺňajú. 14 commitov od 5. do 27. novembra.' } } },
 
   // ---------------- art and design ----------------
-  { id: 'zrada', year: 2019, fields: ['art3d', 'design'], interests: ['visual'], image: `${P}/zrada.jpg`, tools: ['Blender'],
-    title: { en: 'Treason', sk: 'Zrada kráľa' }, tag: { en: 'Animated typography story in Blender', sk: 'Animovaný príbeh typografie v Blenderi' },
-    desc: { en: 'High school graduation project: a 3D animated story set in a world of letters, modelled, animated and rendered in Blender.', sk: 'Maturitný projekt: 3D animovaný príbeh zo sveta písmeniek, namodelovaný, animovaný a vyrenderovaný v Blenderi.' },
-    links: [{ label: 'YouTube', href: 'https://www.youtube.com/watch?v=eBoPF2v_9EY' }],
-    embed: 'https://www.youtube-nocookie.com/embed/eBoPF2v_9EY', gallery: [`${A}/zrada/promo.jpg`], logo: `${A}/zrada/zrada-logo.svg` },
+  { id: 'echo', year: 2026, fields: ['art3d', 'design'], interests: ['visual', 'audio'],
+    title: 'Echo', tag: { en: '3D animated music video', sk: '3D animovaný videoklip' },
+    desc: { en: 'A 3D animated music video made by me for Brian Struk: the animation, the look and the edit.', sk: '3D animovaný videoklip, ktorý som vytvoril pre Briana Struka: animácia, vizuál aj strih.' },
+    links: [{ label: 'brianstruk.com', href: 'https://brianstruk.com' }, { label: { en: 'Music video', sk: 'Videoklip' }, href: 'https://www.youtube.com/watch?v=tlIpi9zFVsc' }],
+    embed: 'https://www.youtube-nocookie.com/embed/tlIpi9zFVsc' },
   { id: 'zenit', year: 2017, fields: ['design'], interests: ['brand'], image: `${A}/zenit/promo.jpg`, tools: ['Adobe Illustrator'],
     title: 'ZENIT', tag: { en: 'Logo for a graphic design competition', sk: 'Logo pre grafickú súťaž' },
     desc: { en: 'Logo for the ZENIT graphic design competition in Slovakia, created for the competition itself in October 2017, with a design manual.', sk: 'Logo pre slovenskú grafickú súťaž ZENIT, vytvorené v rámci súťaže v októbri 2017, s dizajn manuálom.' },
