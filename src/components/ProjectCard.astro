@@ -3,6 +3,7 @@ import { fields } from '../data/site.js';
 import { tr, lhref, fmtStars } from '../data/util.js';
 import Icon from './Icon.astro';
 import ProjectThumb from './ProjectThumb.astro';
+import Progress from './Progress.astro';
 const { p, lang, compact = false, filterable = false } = Astro.props;
 const title = tr(p.title, lang), tag = tr(p.tag, lang), desc = tr(p.desc, lang);
 const main = fields[p.fields[0]];
@@ -29,6 +30,7 @@ const data = filterable ? {
     <h3><a href={href}>{title}</a></h3>
     <p class="tag-line">{tag}</p>
     {!compact && <p class="desc">{desc}</p>}
+    {p.progress && <Progress p={p} lang={lang} compact />}
     <div class="tags">
       {p.fields.slice(0, 2).map((f) => <span class={`tag c-${fields[f].color}`}>{tr(fields[f].label, lang)}</span>)}
       {p.language && <span class="tag lang">{p.language}</span>}

@@ -8,6 +8,7 @@ import { projects, repoSnapshotDate } from '../../../data/projects.js';
 import { readmeFor, readmeSyncDate } from '../../../data/readmes.js';
 import { tr, lhref, resolveHref, isExternal, seoDesc } from '../../../data/util.js';
 import Icon from '../../../components/Icon.astro';
+import Progress from '../../../components/Progress.astro';
 
 export const getStaticPaths = () => LANGS.flatMap((lang) => projects.map((p) => ({ params: { lang, slug: p.id }, props: { p } })));
 const { lang } = Astro.params;
@@ -42,6 +43,8 @@ const seoTitle = tag && `${title}: ${tag}`.length <= 62 ? `${title}: ${tag}` : t
           {p.logo ? <img class="logo" src={p.logo} alt={title} /> : p.image ? <img src={p.image} alt={title} data-zoom /> : <ProjectThumb p={p} lang={lang} />}
         </div>
       </header>
+
+      {p.progress && <section class="prog" aria-label={T('Progress', 'Postup')}><Progress p={p} lang={lang} /></section>}
 
       <dl class="facts">
         <div><dt>{T('Fields', 'Odbory')}</dt><dd class="tags">{p.fields.map((f) => <a class={`tag c-${fields[f].color}`} href={lhref(lang, `projects/?field=${f}`)}>{tr(fields[f].label, lang)}</a>)}</dd></div>
@@ -96,6 +99,7 @@ const seoTitle = tag && `${title}: ${tag}`.length <= 62 ? `${title}: ${tag}` : t
   .hero-img { border: 1px solid var(--line); background: var(--bg3) center/cover; overflow: hidden; display: grid; place-items: center; min-height: 200px; }
   .hero-img img { width: 100%; height: auto; }
   .hero-img img.logo { width: 60%; max-height: 320px; padding: 2rem 0; filter: drop-shadow(0 6px 18px rgb(0 0 0 / .35)); }
+  .prog { max-width: 640px; margin-top: clamp(1.5rem, 4vw, 2.5rem); border-left: 3px solid var(--c, var(--blue)); padding-left: 1rem; }
   .facts { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: clamp(2rem, 5vw, 3.5rem) 0; padding: 1.2rem 0; border-block: 1px solid var(--line); }
   dt { font-weight: 600; font-size: .9rem; color: var(--soft); margin-bottom: .4rem; }
   .num { font-family: var(--mono); font-size: .9rem; font-variant-numeric: tabular-nums; }

@@ -14,6 +14,9 @@ const srcs = (k) => G(k).map((g) => g.src);
 const thumbs = (k) => G(k).map((g) => g.thumb);
 const alts = (k) => G(k).map((g) => g.alt);
 
+// progress: { value: 0-100, last: 'YYYY-MM-DD' (latest GitHub commit / Vercel deploy), basis: why that number }
+// Only projects with real activity in roughly the last three weeks carry one. The percentage is a judgement,
+// not a measurement, so every value says how it was derived. Re-check it when the project moves.
 const A = '/img/art';
 const P = '/img/projects';
 
@@ -65,15 +68,21 @@ const raw = [
     desc: { en: 'A to-do list application for macOS and the web built with Svelte and Tauri.', sk: 'Aplikácia na zoznam úloh pre macOS a web postavená na Svelte a Tauri.' } },
   { id: 'honeypot-ids', repo: 'presshaven/presshaven', lang: 'Lua', fields: ['systems', 'software'], interests: ['infra'], image: `${P}/presshaven.png`,
     title: 'presshaven.io', tag: { en: 'Honeypot digital twin', sk: 'Digitálne dvojča honeypotu' },
-    desc: { en: 'A honeypot digital-twin environment for more than just WooCommerce: bait services that record what attackers try.', sk: 'Prostredie digitálneho dvojčaťa honeypotu nielen pre WooCommerce: návnadové služby, ktoré zaznamenajú, čo útočníci skúšajú.' },
-    links: [{ label: 'presshaven.io', href: 'https://presshaven.io' }] },
+    desc: { en: 'A honeypot digital-twin environment for more than just WooCommerce: bait services that record what attackers try, with observability dashboards and an autonomous attacker agent used to test how well the decoys hold up.', sk: 'Prostredie digitálneho dvojčaťa honeypotu nielen pre WooCommerce: návnadové služby, ktoré zaznamenajú, čo útočníci skúšajú, s observability dashboardmi a autonómnym útočníckym agentom na testovanie, ako dobre návnady obstoja.' },
+    links: [{ label: 'presshaven.io', href: 'https://presshaven.io' }],
+    progress: { value: 70, last: '2026-12-03', basis: {
+      en: 'Counted in workstreams: attack simulation, observability dashboards, documentation site and the 12-run decoy sweep are done (4 of 6); the full attacker-agent sweep and the final report are still open. Roughly 180 commits between 23 October and 3 December, production deploys almost daily.',
+      sk: 'Počítané v pracovných celkoch: simulácia útokov, observability dashboardy, dokumentačný web a 12-behový decoy sweep sú hotové (4 zo 6); plný sweep útočníckeho agenta a záverečná správa ostávajú. Približne 180 commitov od 23. októbra do 3. decembra, produkčné nasadenia takmer denne.' } } },
   { id: 'glagolitic', repo: 'glagolitic', fields: ['software', 'design'], interests: ['web', 'visual'], image: `${P}/glagolitic.png`,
     title: 'Glagolitic converter', tag: { en: 'Latin to Glagolitic script', sk: 'Latinka na hlaholiku' },
     desc: { en: 'A converter between Latin and Glagolitic script, the oldest Slavic alphabet, built with Svelte.', sk: 'Prevodník medzi latinkou a hlaholikou, najstarším slovanským písmom, postavený na Svelte.' } },
   { id: 'iairu-com', repo: 'iairu.com', lang: 'Astro', fields: ['software', 'design'], interests: ['web', 'brand'], image: `${P}/code_thumbs.jpg`,
     title: 'iairu.com', tag: { en: 'This site, third generation', sk: 'Táto stránka, tretia generácia' },
     desc: { en: 'The portfolio you are on: Astro, no tracking, English and Slovak. It replaced a Svelte + Sapper site and merged the code and graphic design portfolios into one.', sk: 'Portfólio, na ktorom sa nachádzaš: Astro, bez sledovania, po anglicky a slovensky. Nahradilo stránku na Svelte + Sapper a spojilo programátorské a grafické portfólio do jedného.' },
-    links: [{ label: 'iairu.com', href: 'https://iairu.com' }] },
+    links: [{ label: 'iairu.com', href: 'https://iairu.com' }],
+    progress: { value: 85, last: '2026-12-03', basis: {
+      en: 'Counted against the third-generation rebuild: merged content, brand book, SEO, image and accessibility passes are shipped; ongoing work is content upkeep and new pages. About 40 commits since 6 October.',
+      sk: 'Počítané voči prestavbe na tretiu generáciu: zlúčený obsah, brand book, SEO, obrázky a prístupnosť sú nasadené; priebežne ostáva údržba obsahu a nové stránky. Približne 40 commitov od 6. októbra.' } } },
   { id: 'llm-rag-dspy', repo: 'llm-rag-dspy-playground', fields: ['ai'], interests: ['data'],
     title: 'LLM RAG × DSPy playground', tag: { en: 'Retrieval-augmented generation notebooks', sk: 'Notebooky o RAG' },
     desc: { en: 'A Jupyter playground for retrieval-augmented generation with DSPy, where prompts are programmed and optimised rather than hand-tuned.', sk: 'Jupyter ihrisko pre retrieval-augmented generation s DSPy, kde sa prompty programujú a optimalizujú namiesto ručného ladenia.' } },
@@ -91,9 +100,12 @@ const raw = [
     desc: { en: 'Advanced USB-TTL serial converter with automatic detection, BLE-based protection against USB Killers and a wireless terminal. Documentation site of the hardware project.', sk: 'Pokročilý USB-TTL sériový prevodník s automatickou detekciou, ochranou pred USB Killerom cez BLE a bezdrôtovým terminálom. Dokumentačný web hardvérového projektu.' } },
   { id: 'nightjar-gift', repo: 'ST-017-PromoSite', lang: 'Astro', fields: ['hardware', 'art3d', 'software'], interests: ['maker', 'visual', 'web', 'audio'], featured: true, image: '/img/nightjar-gift.png',
     title: 'NightJar.Gift', tag: { en: 'A CNC-carved nightjar that sings', sk: 'CNC vyrezaný lelek, ktorý spieva' },
-    desc: { en: 'A wooden nightjar with a button on its back: hold it and the bird sings its churring night call, let go and it sleeps. CAD model, CNC toolpaths, board v1 to v8 and the promo site, all in the open.', sk: 'Drevený lelek s tlačidlom na chrbte: podrž ho a vták zaspieva svoj vrčivý nočný hlas, pusti a zaspí. CAD model, CNC dráhy, dosky v1 až v8 a promo web, všetko otvorene.' },
+    desc: { en: 'A wooden nightjar with a button on its back: hold it and the bird sings its churring night call, let go and it sleeps. CAD model, CNC toolpaths, board v1 to v8, documentation and the promo site, all in the open.', sk: 'Drevený lelek s tlačidlom na chrbte: podrž ho a vták zaspieva svoj vrčivý nočný hlas, pusti a zaspí. CAD model, CNC dráhy, dosky v1 až v8, dokumentácia a promo web, všetko otvorene.' },
     long: { en: 'NightJar.Gift is the project that sums up this portfolio: a 3D model becomes toolpaths, toolpaths become two halves of beech, and a circuit with no microcontroller and no firmware sits inside. It is built for the course Systems Thinking in IT and Digital Fabrication at FIIT STU. Every board revision, dead end and fix is documented.', sk: 'NightJar.Gift je projekt, ktorý zhŕňa celé toto portfólio: 3D model sa mení na dráhy nástroja, dráhy na dve polovice buku a vnútri je obvod bez mikrokontroléra a bez firmvéru. Vzniká v predmete Systémové myslenie v IT a digitálna fabrikácia na FIIT STU. Každá verzia dosky, slepá ulička a oprava je zdokumentovaná.' },
-    links: [{ label: 'nightjar.gift', href: 'https://nightjar.gift' }, { label: { en: 'Documentation (KNIFES)', sk: 'Dokumentácia (KNIFES)' }, href: 'https://knifes.nightjar.gift', only: 'en' }, { label: { en: 'Watch', sk: 'Pozeriť' }, href: 'https://www.youtube.com/watch?v=6mqjNdsBB7U' }] },
+    links: [{ label: 'nightjar.gift', href: 'https://nightjar.gift' }, { label: { en: 'Documentation (KNIFES)', sk: 'Dokumentácia (KNIFES)' }, href: 'https://knifes.nightjar.gift', only: 'en' }, { label: { en: 'Watch', sk: 'Pozeriť' }, href: 'https://www.youtube.com/watch?v=6mqjNdsBB7U' }],
+    progress: { value: 90, last: '2026-12-02', basis: {
+      en: 'Counted against the course deliverables: CAD model, CNC toolpaths, boards v1 to v8, documentation, promo site and final presentation are all in place (about 9 of 10); what remains is the last polish and the handover. The promo site restyle landed on 2 December, the final presentation on 30 November.',
+      sk: 'Počítané podľa výstupov predmetu: CAD model, CNC dráhy, dosky v1 až v8, dokumentácia, promo web a záverečná prezentácia sú hotové (asi 9 z 10); zostáva posledné doladenie a odovzdanie. Reštyle promo webu pristál 2. decembra, záverečná prezentácia 30. novembra.' } } },
   { id: 'angular-dotnet', repo: 'angular-dotnet-docker-boilerplate', fields: ['software', 'systems'], interests: ['web', 'infra'], image: `${P}/angulardotnet.png`,
     title: 'Angular + .NET boilerplate', tag: { en: 'Full-stack starter with Docker', sk: 'Full-stack základ s Dockerom' },
     desc: { en: 'Tested template: Angular front end, .NET C# back end, Docker and an Nginx reverse proxy so one port serves both.', sk: 'Otestovaná šablóna: Angular frontend, .NET C# backend, Docker a Nginx reverse proxy, aby oba bežali cez jeden port.' } },
@@ -164,7 +176,10 @@ const raw = [
   { id: 'quiz', year: 2026, lang: 'Astro', fields: ['software'], interests: ['learning'], image: `${P}/quiz.png`,
     title: 'Quiz', tag: { en: 'University quizzes', sk: 'Univerzitné kvízy' },
     desc: { en: 'Quizzes for university courses behind a Google sign-in with a @stuba.sk account, with an account area and a leaderboard at quiz.iairu.com.', sk: 'Kvízy pre univerzitné kurzy za Google prihlášením s účtom @stuba.sk, počasie aj sekciu účtov a leaderboard na quiz.iairu.com.' },
-    links: [{ label: 'quiz.iairu.com', href: 'https://quiz.iairu.com' }] },
+    links: [{ label: 'quiz.iairu.com', href: 'https://quiz.iairu.com' }],
+    progress: { value: 60, last: '2026-11-27', basis: {
+      en: 'Judged from what runs at quiz.iairu.com: sign-in, account area and leaderboard work, while question sets for more courses are still being added. 14 commits between 5 and 27 November.',
+      sk: 'Odhad podľa toho, čo beží na quiz.iairu.com: prihlásenie, sekcia účtu a leaderboard fungujú, zatiaľ čo sady otázok pre ďalšie kurzy sa dopĺňajú. 14 commitov od 5. do 27. novembra.' } } },
 
   // ---------------- art and design ----------------
   { id: 'zrada', year: 2019, fields: ['art3d', 'design'], interests: ['visual'], image: `${P}/zrada.jpg`, tools: ['Blender'],
@@ -271,3 +286,6 @@ export function facet(list, pick) {
   for (const p of list) for (const k of [].concat(pick(p) ?? [])) m.set(k, (m.get(k) || 0) + 1);
   return m;
 }
+
+/** Projects with a progress bar: the ones worked on lately, most recent activity first. */
+export const inFocus = projects.filter((p) => p.progress).sort((a, b) => b.progress.last.localeCompare(a.progress.last) || b.progress.value - a.progress.value);
