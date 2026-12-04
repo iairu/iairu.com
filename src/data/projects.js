@@ -182,7 +182,7 @@ const raw = [
       sk: 'Odhad podľa toho, čo beží na quiz.iairu.com: prihlásenie, sekcia účtu a leaderboard fungujú, zatiaľ čo sady otázok pre ďalšie kurzy sa dopĺňajú. 14 commitov od 5. do 27. novembra.' } } },
 
   // ---------------- art and design ----------------
-  { id: 'echo', year: 2026, fields: ['art3d', 'design'], interests: ['visual', 'audio'],
+  { id: 'echo', year: 2026, fields: ['art3d', 'design'], interests: ['visual', 'audio'], image: `${P}/echo.jpg`,
     title: 'Echo', tag: { en: '3D animated music video', sk: '3D animovaný videoklip' },
     desc: { en: 'A 3D animated music video made by me for Brian Struk: the animation, the look and the edit.', sk: '3D animovaný videoklip, ktorý som vytvoril pre Briana Struka: animácia, vizuál aj strih.' },
     links: [{ label: 'brianstruk.com', href: 'https://brianstruk.com' }, { label: { en: 'Music video', sk: 'Videoklip' }, href: 'https://www.youtube.com/watch?v=tlIpi9zFVsc' }],
