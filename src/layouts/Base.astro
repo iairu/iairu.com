@@ -96,6 +96,14 @@ const ld = {
     <Search lang={lang} />
     <Lightbox lang={lang} />
     <script>
+      // elements without inner padding get a double top rule only (AION 2 framing)
+      const framed = '.card,.panel,.plate,.sw,.el,.bar-card,.toc a,.apps figure,.list a,.portrait,.note,.remark,.side-nav,.toc,.construct,.clear,.jump a,.brands a,.hero-img,.gal a';
+      document.querySelectorAll(framed).forEach((e) => {
+        const c = getComputedStyle(e) as any;
+        if (['Top', 'Right', 'Bottom', 'Left'].every((k) => parseFloat(c['padding' + k]) < 2)) e.classList.add('aion-top');
+      });
+    </script>
+    <script>
       const root = document.documentElement;
       const meta = document.querySelector('meta[name=theme-color]');
       const paint = () => meta?.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#ffffff' : '#161616');
