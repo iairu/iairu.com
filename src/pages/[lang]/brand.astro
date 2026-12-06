@@ -268,11 +268,9 @@ const downloads = [
       <div class="sec-head"><p class="eyebrow">09</p><h2 id="h-elements">{T('Elements', 'Prvky')}</h2>
         <p>{T('The site is a night workbench: everything is drawn on one ruled sheet, in one squared, labelled hand.', 'Web je nočný pracovný stôl: všetko je nakreslené na jednom linajkovom hárku jednou hranatou, popísanou rukou.')}</p></div>
       <div class="elements">
-        <figure class="el grid48"><div></div><figcaption><strong>{T('Drafting grid', 'Rysovacia mriežka')}</strong> {T('48 px, 7% opacity. The bench under every page.', '48 px, 7 % nepriehľadnosť. Stôl pod každou stránkou.')}</figcaption></figure>
         <figure class="el"><div class="demo"><a class="btn primary" href="#elements">{T('Hover me', 'Prejdi myšou')}</a></div><figcaption><strong>{T('Hard offset shadow', 'Tvrdý posunutý tieň')}</strong> {T('Buttons jump up-left and leave a blue shadow. No soft blur.', 'Tlačidlá vyskočia hore doľava a nechajú modrý tieň. Žiadne rozmazanie.')}</figcaption></figure>
         <figure class="el"><div class="demo"><div class="bar-card c-magenta"><span class="mono">2026 ★ 4</span><strong>{T('Project card', 'Karta projektu')}</strong></div></div><figcaption><strong>{T('Accent bar', 'Farebný pásik')}</strong> {T('A field pencil runs along the top edge and grows on hover.', 'Farbička oblasti beží po hornom okraji a pri prechode rastie.')}</figcaption></figure>
         <figure class="el"><div class="demo"><div class="brackets"><Logo height={44} mark label="" /></div></div><figcaption><strong>{T('Corner brackets', 'Rohové zátvorky')}</strong> {T('Frame a viewer or a featured object, like crop marks on a sheet.', 'Rámujú prehliadač alebo vybraný objekt ako orezové značky na hárku.')}</figcaption></figure>
-        <figure class="el"><div class="demo"><p class="rule-demo">Total geek.</p></div><figcaption><strong>{T('Heading rule', 'Pravidlo nadpisu')}</strong> {T('A sheared double bar capped by two diamonds. It marks the hero heading, the way game plates mark a title.', 'Zošikmená dvojitá lišta zakončená dvoma kosoštvorcami. Označuje hlavný nadpis, tak ako herné tabuľky označujú názov.')}</figcaption></figure>
         <figure class="el"><div class="demo"><div class="bar-card c-blue" style="border:3px double var(--line2)"><span class="mono">double rule</span><strong>{T('Framed panel', 'Rámovaný panel')}</strong></div></div><figcaption><strong>{T('Double frame', 'Dvojitý rám')}</strong> {T('A gray double rule, an inner hairline and four corner ticks. Items with no padding keep only a double top rule.', 'Sivé dvojité pravidlo, vnútorná tenká čiara a štyri rohové značky. Prvky bez vnútorného odsadenia majú len dvojité horné pravidlo.')}</figcaption></figure>
         <figure class="el"><div class="demo corners"><span class="r0">0 px</span><span class="r2">2 px</span></div><figcaption><strong>{T('Squared parts', 'Hranaté diely')}</strong> {T('Cards and panels 0 px, controls 2 px. Nothing pill-shaped.', 'Karty a panely 0 px, ovládacie prvky 2 px. Nič oblé ako pilulka.')}</figcaption></figure>
       </div>
@@ -401,7 +399,6 @@ const downloads = [
   .el { margin: 0; background: var(--bg); border: 1px solid var(--line); display: grid; grid-template-rows: 150px auto; }
   .el figcaption { padding: .9rem 1rem 1rem; font-size: .92rem; color: var(--soft); border-top: 1px solid var(--line); }
   .el figcaption strong { color: var(--ink); display: block; }
-  .grid48 > div { background-image: linear-gradient(rgb(120 190 220 / .18) 1px, transparent 1px), linear-gradient(90deg, rgb(120 190 220 / .18) 1px, transparent 1px); background-size: 48px 48px; }
   .demo { display: grid; place-items: center; padding: 1rem; }
   .bar-card { width: 170px; background: var(--bg2); border: 1px solid var(--line); border-top: 4px solid var(--c); padding: .7rem .8rem; display: grid; gap: .2rem; transition: border-top-width .2s; }
   .bar-card:hover { border-top-width: 10px; }

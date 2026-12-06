@@ -241,7 +241,7 @@ const counts = facet(projects, (p) => p.fields);
     }
     .hero h1 {
         position: relative;
-        padding-left: 0.8em;
+        padding-left: 0.55em;
         margin: 0;
         max-width: 7ch;
         font-size: clamp(2.2rem, 6vw, 4.4rem);
@@ -249,7 +249,16 @@ const counts = facet(projects, (p) => p.fields);
         letter-spacing: -0.025em;
         text-wrap: balance;
     }
-    /* the accent rule beside the heading lives in global.css (.hero h1::before) so the brand book can show it */
+    .hero h1::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.12em;
+        bottom: 0.12em;
+        width: 0.22em;
+        background: var(--blue);
+        transform: skewX(var(--shear));
+    }
     .hero :global(.fan) {
         --cw: clamp(130px, 14vw, 180px);
         margin-top: 0;
