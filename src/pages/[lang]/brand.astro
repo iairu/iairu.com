@@ -9,6 +9,8 @@ import { tr, lhref } from '../../data/util.js';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const T = (en, sk) => (lang === 'sk' ? sk : en);
+const SHARD = '<svg class="shard" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 3C9 9 9 15 4 21L21 12ZM8.5 9C10.7 11 10.7 13 8.5 15L14.5 12Z"/></svg>';
+const MARK = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c9d6f2"/><stop offset="1" stop-color="#8394b8"/></linearGradient></defs><path fill="url(#sg)" fill-rule="evenodd" d="M16 14C36 38 36 62 16 86L92 50ZM34 36C43 45 43 55 34 64L62 50Z"/><path d="M16 14L92 50L16 86" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></svg>';
 
 // WCAG contrast ratio between two hex colours
 const lum = (hex) => {
@@ -268,10 +270,22 @@ const downloads = [
       <div class="sec-head"><p class="eyebrow">09</p><h2 id="h-elements">{T('Elements', 'Prvky')}</h2>
         <p>{T('The site is a night workbench: everything is drawn on one ruled sheet, in one squared, labelled hand.', 'Web je nočný pracovný stôl: všetko je nakreslené na jednom linajkovom hárku jednou hranatou, popísanou rukou.')}</p></div>
       <div class="elements">
-        <figure class="el"><div class="demo"><a class="btn primary" href="#elements">{T('Hover me', 'Prejdi myšou')}</a></div><figcaption><strong>{T('Hard offset shadow', 'Tvrdý posunutý tieň')}</strong> {T('Buttons jump up-left and leave a blue shadow. No soft blur.', 'Tlačidlá vyskočia hore doľava a nechajú modrý tieň. Žiadne rozmazanie.')}</figcaption></figure>
+        <figure class="el"><div class="demo"><a class="btn primary" href="#elements"><Fragment set:html={SHARD} />{T('Hover me', 'Prejdi myšou')}</a></div><figcaption><strong>{T('Inner glow', 'Vnútorná žiara')}</strong> {T('Buttons carry a double rule with an inner hairline. Hover fills the inside with a soft glow. Nothing moves.', 'Tlačidlá majú dvojité pravidlo s vnútornou tenkou čiarou. Pri prechode myšou sa vnútro vyplní jemnou žiarou. Nič sa nehýbe.')}</figcaption></figure>
         <figure class="el"><div class="demo"><div class="bar-card c-magenta"><span class="mono">2026 ★ 4</span><strong>{T('Project card', 'Karta projektu')}</strong></div></div><figcaption><strong>{T('Accent bar', 'Farebný pásik')}</strong> {T('A field pencil runs along the top edge and grows on hover.', 'Farbička oblasti beží po hornom okraji a pri prechode rastie.')}</figcaption></figure>
         <figure class="el"><div class="demo"><div class="brackets"><Logo height={44} mark label="" /></div></div><figcaption><strong>{T('Corner brackets', 'Rohové zátvorky')}</strong> {T('Frame a viewer or a featured object, like crop marks on a sheet.', 'Rámujú prehliadač alebo vybraný objekt ako orezové značky na hárku.')}</figcaption></figure>
         <figure class="el"><div class="demo corners"><span class="r0">0 px</span><span class="r2">2 px</span></div><figcaption><strong>{T('Squared parts', 'Hranaté diely')}</strong> {T('Cards and panels 0 px, controls 2 px. Nothing pill-shaped.', 'Karty a panely 0 px, ovládacie prvky 2 px. Nič oblé ako pilulka.')}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="concept" aria-labelledby="h-concept">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">{T('Concept', 'Koncept')}</p><h2 id="h-concept">{T('Shard mark and buttons', 'Symbol črepiny a tlačidlá')}</h2>
+        <p>{T('A proposal next to the current logo: an angular silver shard with a hollow core and a soft blue aura, taken from the faceted arrowheads of game interfaces. Colours stay the site colours.', 'Návrh popri súčasnom logu: hranatá strieborná črepina s dutým jadrom a jemnou modrou aurou, inšpirovaná fazetovanými šípkami herných rozhraní. Farby zostávajú farbami webu.')}</p></div>
+      <div class="shard-grid">
+        <div class="shard-card"><div class="shard-stage"><div class="shard-lockup"><Fragment set:html={MARK} /><span>iairu</span></div></div><div><strong>{T('Shard mark and lockup', 'Symbol črepiny s názvom')}</strong><p>{T('Two concave edges meet in one point. The hollow core echoes the swirl of the current mark.', 'Dve vyduté hrany sa stretávajú v jednom bode. Duté jadro pripomína vír súčasného symbolu.')}</p></div></div>
+        <div class="shard-card"><div class="shard-stage"><div class="shard-solo"><Fragment set:html={MARK} /></div></div><div><strong>{T('Mark on its own', 'Samotný symbol')}</strong><p>{T('Silver gradient, a thin white edge line and a blue glow behind it.', 'Strieborný prechod, tenká biela hrana a modrá žiara za ním.')}</p></div></div>
+        <div class="shard-card"><div class="shard-row"><a class="btn primary" href="#concept"><Fragment set:html={SHARD} />{T('Primary', 'Hlavné')}</a><a class="btn" href="#concept"><Fragment set:html={SHARD} />{T('Secondary', 'Vedľajšie')}</a><a class="btn ghost" href="#concept">Ghost</a></div><div><strong>{T('Buttons', 'Tlačidlá')}</strong><p>{T('Double gray rule with an inner hairline, cut corners and the shard as the icon. Hover fills the inside with a soft glow. The ghost button has no border, only a gray fill.', 'Dvojité sivé pravidlo s vnútornou tenkou čiarou, zrezané rohy a črepina ako ikona. Pri prechode myšou sa vnútro vyplní jemnou žiarou. Tlačidlo ghost nemá okraj, len sivú výplň.')}</p></div></div>
       </div>
     </div>
   </section>
