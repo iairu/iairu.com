@@ -76,7 +76,7 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
 .c-blue { --c: var(--blue); } .c-cobalt { --c: var(--cobalt); } .c-magenta { --c: var(--magenta); }
 .c-cyan { --c: var(--cyan); } .c-teal { --c: var(--teal); } .c-yellow { --c: var(--yellow); }
 
-/* buttons: squared parts; hover shifts the fill, nothing jumps */
+/* buttons: base sizing and colours; frame, shading and hover glow are set further down */
 .btn {
   --bg-b: var(--ink); --fg-b: var(--bg); --bd-b: var(--ink);
   display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 46px; padding: .8em 1.25em; cursor: pointer;
@@ -87,7 +87,7 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
 .btn.primary { --bg-b: var(--blue); --fg-b: var(--on-accent); --bd-b: var(--blue); }
 .btn.primary:hover { --bg-b: color-mix(in srgb, var(--blue) 80%, var(--ink)); --bd-b: var(--bg-b); }
 .btn.ghost { --bg-b: transparent; --fg-b: var(--ink); --bd-b: var(--line2); }
-.btn.ghost:hover { --bg-b: var(--bg3); --bd-b: var(--blue); }
+.btn.ghost:hover { --fg-b: var(--ink); --bg-b: var(--bg3); --bd-b: var(--blue); }
 .btn.sm { min-height: 38px; padding: .55em .85em; font-size: .85rem; }
 
 /* chips and tags */
@@ -141,19 +141,24 @@ html.modal-open { overflow: hidden; }
 img[data-zoom], a[data-zoom] { cursor: zoom-in; }
 
 /* AION 2 inspired framing: double gray borders, chamfered corners. Elements with no inner padding get a double top rule only (class added in Base.astro). */
-.card, .panel, .plate, .sw, .el, .bar-card, .toc a, .apps figure, .list a, .portrait, .note, .remark, .side-nav, .toc, .construct, .clear, .jump a, .brands a, .hero-img, .gal a {
+.card, .panel, .plate, .sw, .el, .bar-card, .toc a, .apps figure, .list > li > a, .portrait, .note, .remark, .side-nav, .toc, .construct, .clear, .jump a, .brands a, .hero-img, .gal a {
   border: 4px double var(--line2) !important;
   border-radius: 0 !important;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
 }
 .tag { border-width: 3px !important; border-style: double !important; border-radius: 0 !important; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
-/* one button style: double rule with an inner hairline, two cut corners; hover leaves a hard blue shadow, nothing moves. Buttons are wrapped in .bw by Base.astro so the shadow follows the cut corners. */
-.bw { display: inline-flex; max-width: 100%; transition: filter .12s; }
-.bw:hover { filter: drop-shadow(4px 4px 0 var(--blue)); }
-.bw > .btn { border: 3px double var(--line2); border-radius: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); letter-spacing: .04em; }
-.bw:hover > .btn { border-color: var(--blue); }
-.bw > .btn.primary { background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 90%, #fff), var(--blue)); border-color: color-mix(in srgb, var(--blue) 55%, #fff); }
-.bw:hover > .btn.primary { --bg-b: var(--blue); border-color: color-mix(in srgb, var(--blue) 55%, #fff); }
+/* one button style: double rule with an inner hairline (inset shadow) and two cut corners; hover fills the inside with a soft glow. Nothing moves and there is no outer shadow. */
+.btn { --bg-b: var(--bg2); --fg-b: var(--ink); border: 3px double var(--line2); border-radius: 0; letter-spacing: .04em; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--blue) 18%, transparent), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent); transition: box-shadow .15s, border-color .15s, color .15s, background-color .15s; }
+.btn:hover { --bg-b: var(--bg2); --fg-b: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 60%, transparent), inset 0 0 16px color-mix(in srgb, var(--blue) 40%, transparent); }
+.btn.primary { --bg-b: var(--blue); --fg-b: var(--on-accent); background-image: linear-gradient(180deg, color-mix(in srgb, var(--blue) 90%, #fff), var(--blue)); border-color: color-mix(in srgb, var(--blue) 55%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent), inset 0 0 0 2px rgb(255 255 255 / .35); }
+.btn.primary:hover { --bg-b: var(--blue); --fg-b: var(--on-accent); border-color: color-mix(in srgb, var(--blue) 55%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent), inset 0 0 0 2px rgb(255 255 255 / .5), inset 0 0 14px rgb(255 255 255 / .55); }
+.btn.ghost { border: 0; box-shadow: none; background-image: none; --fg-b: var(--ink); --bg-b: color-mix(in srgb, var(--ink) 9%, transparent); }
+.btn.ghost:hover { --fg-b: var(--ink); --bg-b: color-mix(in srgb, var(--ink) 13%, transparent); box-shadow: inset 0 0 16px color-mix(in srgb, var(--blue) 40%, transparent); }
+.btn .shard { width: 1.1em; height: 1.1em; flex: none; }
 .hdr, .tabs { border-bottom-width: 4px !important; border-bottom-style: double !important; }
 .ftr { border-top-width: 4px !important; border-top-style: double !important; }
 .aion-top { border-width: 4px 0 0 0 !important; border-style: double !important; clip-path: none !important; }
@@ -172,3 +177,34 @@ body .th-dark .logo .arms { fill: url(#ia-arms-d) !important; }
 body .th-dark .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem-d) !important; }
 body .th-dark .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot-d) !important; }
 body .th-dark .logo g[stroke="currentColor"] { stroke: url(#ia-ink-d) !important; }
+
+/* top-lit shading across the site, same recipe as the logo */
+/* top-lit shading, taken from the logo: lighter at the top, the true colour in the middle, a blue-tinted foot */
+h1,h2,h3{background-image:linear-gradient(180deg,color-mix(in srgb,var(--ink) 62%,var(--bg)) 0%,var(--ink) 48%,color-mix(in srgb,var(--ink) 68%,var(--blue)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink)}
+.eyebrow,.toc a>:first-child{background-image:linear-gradient(180deg,color-mix(in srgb,var(--blue) 40%,#fff),var(--blue) 55%,var(--cobalt));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.plate:not(.busy),.sw,.el,.bar-card,.apps figure,.construct,.clear,.toc a,.shard-card,.panel,.card{background-image:linear-gradient(180deg,rgb(255 255 255/.075) 0%,rgb(255 255 255/0) 42%,color-mix(in srgb,var(--blue) 9%,transparent) 100%)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.14),inset 0 -1px 0 rgb(0 0 0/.18)}
+.band{background-image:linear-gradient(180deg,rgb(255 255 255/.035),transparent 30%,color-mix(in srgb,var(--blue) 5%,transparent))}
+.hdr{background-image:linear-gradient(180deg,rgb(255 255 255/.07),transparent 55%,color-mix(in srgb,var(--blue) 8%,transparent))}
+.ftr{background-image:linear-gradient(180deg,color-mix(in srgb,var(--blue) 6%,transparent),transparent 60%)}
+.sw .chips span{box-shadow:inset 0 20px 18px -12px rgb(255 255 255/.34),inset 0 -20px 18px -12px rgb(0 0 0/.28)}
+.tag{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--soft)) 22%,transparent),transparent 60%)}
+.bar-card{border-top-color:var(--c)}
+.el figcaption,.specimen .row{background-image:linear-gradient(180deg,rgb(0 0 0/.1),transparent 40%)}
+.voice>div{background-image:linear-gradient(180deg,rgb(255 255 255/.05),transparent 35%)}
+hr,.specimen,.dl{border-image:linear-gradient(90deg,transparent,var(--line2) 12%,var(--line2) 88%,transparent) 1}
+
+.s-display,.s-head,.s-glyph,.el figcaption strong,.shard-card strong,.sw .nm,.bar-card strong,.dl a>:first-child{background-image:linear-gradient(180deg,color-mix(in srgb,var(--ink) 62%,var(--bg)) 0%,var(--ink) 48%,color-mix(in srgb,var(--ink) 68%,var(--blue)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.s-label{background-image:linear-gradient(180deg,color-mix(in srgb,var(--blue) 40%,#fff),var(--blue) 55%,var(--cobalt));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.specimen .k,.plate figcaption,.sw .hex,.bar-card .mono{background-image:linear-gradient(180deg,color-mix(in srgb,var(--soft) 70%,var(--ink)),var(--soft) 55%,color-mix(in srgb,var(--soft) 65%,var(--blue)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.paper-plate figcaption{-webkit-text-fill-color:currentColor;background-image:none}
+
+/* shard mark concept (brand book) */
+.shard-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.shard-card{border:3px double var(--line2);background-color:var(--bg);padding:1.4rem;display:grid;gap:1rem;justify-items:center;text-align:center}
+.shard-card p{margin:0;color:var(--soft);font-size:.92rem}
+.shard-card strong{display:block;margin-bottom:.2rem}
+.shard-stage{display:grid;place-items:center;width:100%;min-height:190px}
+.shard-lockup{display:flex;align-items:center;gap:.5rem;font:600 2.4rem/1 var(--font);letter-spacing:-.03em;color:var(--ink)}
+.shard-lockup svg{width:2.6rem;height:2.6rem;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--blue) 70%,transparent))}
+.shard-solo{width:132px;height:132px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--blue) 80%,transparent))}
+.shard-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
