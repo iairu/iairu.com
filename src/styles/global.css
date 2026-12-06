@@ -146,7 +146,29 @@ img[data-zoom], a[data-zoom] { cursor: zoom-in; }
   border-radius: 0 !important;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
 }
-.btn, .tag { border-width: 3px !important; border-style: double !important; border-radius: 0 !important; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+.tag { border-width: 3px !important; border-style: double !important; border-radius: 0 !important; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+/* one button style: double rule with an inner hairline, two cut corners; hover leaves a hard blue shadow, nothing moves. Buttons are wrapped in .bw by Base.astro so the shadow follows the cut corners. */
+.bw { display: inline-flex; max-width: 100%; transition: filter .12s; }
+.bw:hover { filter: drop-shadow(4px 4px 0 var(--blue)); }
+.bw > .btn { border: 3px double var(--line2); border-radius: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); letter-spacing: .04em; }
+.bw:hover > .btn { border-color: var(--blue); }
+.bw > .btn.primary { background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 90%, #fff), var(--blue)); border-color: color-mix(in srgb, var(--blue) 55%, #fff); }
+.bw:hover > .btn.primary { --bg-b: var(--blue); border-color: color-mix(in srgb, var(--blue) 55%, #fff); }
 .hdr, .tabs { border-bottom-width: 4px !important; border-bottom-style: double !important; }
 .ftr { border-top-width: 4px !important; border-top-style: double !important; }
 .aion-top { border-width: 4px 0 0 0 !important; border-style: double !important; clip-path: none !important; }
+
+/* shaded main logo: top-lit gradients in the logo colours (defs live in Base.astro). Paper and dark plates use fixed values. */
+:is(.hdr, .hero-logo, #logo) .logo .arms { fill: url(#ia-arms); }
+:is(.hdr, .hero-logo, #logo) .logo .arms path { stroke: rgb(255 255 255 / .6); stroke-width: .5; }
+:is(.hdr, .hero-logo, #logo) .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem); }
+:is(.hdr, .hero-logo, #logo) .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot); }
+:is(.hdr, .hero-logo, #logo) .logo g[stroke="currentColor"] { stroke: url(#ia-ink); }
+body .th-paper .logo .arms { fill: url(#ia-arms-p) !important; }
+body .th-paper .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem-p) !important; }
+body .th-paper .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot-p) !important; }
+body .th-paper .logo g[stroke="currentColor"] { stroke: url(#ia-ink-p) !important; }
+body .th-dark .logo .arms { fill: url(#ia-arms-d) !important; }
+body .th-dark .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem-d) !important; }
+body .th-dark .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot-d) !important; }
+body .th-dark .logo g[stroke="currentColor"] { stroke: url(#ia-ink-d) !important; }

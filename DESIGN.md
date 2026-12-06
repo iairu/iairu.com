@@ -78,7 +78,6 @@ spacing:
   gutter: "clamp(16px, 4vw, 40px)"
   grid-gap: "clamp(1rem, 2vw, 1.5rem)"
   section: "clamp(3rem, 7vw, 6.5rem)"
-  grid-cell: "48px"
   container: "1200px"
   reading: "780px"
   header: "64px"
@@ -161,7 +160,7 @@ The bench is rendered in **IBM's Carbon palette** and set in **IBM Plex**, the t
 Dark is the native theme. Light is a full first-class counterpart: the bench becomes Carbon white, the sky lightens, and every accent drops to a deeper Carbon tone that passes contrast on white. Neither theme is an inversion of the other; both use Carbon's hand-tuned token steps.
 
 **Key Characteristics:**
-- Neutral Carbon-gray bench (`#161616`) with a 48px drafting grid and a random star-field sky that fades out downwards.
+- Neutral Carbon-gray bench (`#161616`) with a random star-field sky that fades out downwards.
 - Two signature accents, Qiskit Purple (voice) and IBM Blue (structure), plus six Carbon field colours applied through a single `--c` hook.
 - IBM Plex Sans for voice, IBM Plex Mono for every label, meta line, control and number.
 - Squared parts: 2px corners on controls, 0 on cards and panels.
@@ -194,7 +193,6 @@ Each field of expertise owns one Carbon colour, assigned through the `.c-{hue}` 
 - **line2** (`#525252`; paper `#a8a8a8`): control outlines (ghost buttons, chips, inputs, language switch, search button).
 - **on-accent** (`#1c0f30`; paper `#ffffff`): text on any filled accent.
 - **focus** (`#78a9ff`; paper `#0f62fe`): the 3px focus outline, and nothing else.
-- The drafting grid is `rgb(120 190 220 / .07)` (paper: `rgb(20 60 90 / .07)`), drawn as two 1px linear gradients on `body`.
 
 ### Named Rules
 **The Two Voices Rule.** Purple is the voice of the work (links, primary actions, selection); blue is its structure (labels, eyebrows, section heads, the lift shadow). Don't swap them, and don't add a third signature accent.
@@ -240,8 +238,6 @@ Headings use `text-wrap: balance` and paragraphs use `text-wrap: pretty`.
 - **Scroll padding** clears the sticky header by 16px.
 
 ### Named Rules
-**The Drafting Grid Rule.** The 48px body grid is the sheet everything sits on. Opaque surfaces may cover it, but nothing re-draws a competing grid on top.
-
 ## Elevation & Depth
 
 Mostly flat, with depth shown by tonal steps (bg → bg2 → bg3, Carbon's gray layering) and hairline rules. A single shadow exists, a long, dark, tight drop (`--shadow`). It appears only as a response: on card hover, on the search dialog, and on the Nightjar image. The playful depth cue is the **hard offset shadow**: buttons move (−2px, −2px) and cast a solid 4px IBM Blue block, as if lifted off the paper. Glass is limited to the sticky header (88% bench + 12px blur), viewer controls and the dialog backdrop.
@@ -323,4 +319,3 @@ A row of numbered steps (01 Prompt → 05 Object) in one bordered strip. Each ce
 - **Don't** introduce a third signature accent, or use field colours as large background fills.
 - **Don't** swap the roles of purple (voice) and blue (structure).
 - **Don't** reuse dark-theme accent values on the paper theme.
-- **Don't** overlay a second grid or texture that competes with the 48px drafting grid.
