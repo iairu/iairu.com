@@ -268,7 +268,6 @@ const downloads = [
       <div class="sec-head"><p class="eyebrow">09</p><h2 id="h-elements">{T('Elements', 'Prvky')}</h2>
         <p>{T('The site is a night workbench: everything is drawn on one ruled sheet, in one squared, labelled hand.', 'Web je nočný pracovný stôl: všetko je nakreslené na jednom linajkovom hárku jednou hranatou, popísanou rukou.')}</p></div>
       <div class="elements">
-        <figure class="el grid48"><div></div><figcaption><strong>{T('Drafting grid', 'Rysovacia mriežka')}</strong> {T('48 px, 7% opacity. The bench under every page.', '48 px, 7 % nepriehľadnosť. Stôl pod každou stránkou.')}</figcaption></figure>
         <figure class="el"><div class="demo"><a class="btn primary" href="#elements">{T('Hover me', 'Prejdi myšou')}</a></div><figcaption><strong>{T('Hard offset shadow', 'Tvrdý posunutý tieň')}</strong> {T('Buttons jump up-left and leave a blue shadow. No soft blur.', 'Tlačidlá vyskočia hore doľava a nechajú modrý tieň. Žiadne rozmazanie.')}</figcaption></figure>
         <figure class="el"><div class="demo"><div class="bar-card c-magenta"><span class="mono">2026 ★ 4</span><strong>{T('Project card', 'Karta projektu')}</strong></div></div><figcaption><strong>{T('Accent bar', 'Farebný pásik')}</strong> {T('A field pencil runs along the top edge and grows on hover.', 'Farbička oblasti beží po hornom okraji a pri prechode rastie.')}</figcaption></figure>
         <figure class="el"><div class="demo"><div class="brackets"><Logo height={44} mark label="" /></div></div><figcaption><strong>{T('Corner brackets', 'Rohové zátvorky')}</strong> {T('Frame a viewer or a featured object, like crop marks on a sheet.', 'Rámujú prehliadač alebo vybraný objekt ako orezové značky na hárku.')}</figcaption></figure>
@@ -399,7 +398,6 @@ const downloads = [
   .el { margin: 0; background: var(--bg); border: 1px solid var(--line); display: grid; grid-template-rows: 150px auto; }
   .el figcaption { padding: .9rem 1rem 1rem; font-size: .92rem; color: var(--soft); border-top: 1px solid var(--line); }
   .el figcaption strong { color: var(--ink); display: block; }
-  .grid48 > div { background-image: linear-gradient(rgb(120 190 220 / .18) 1px, transparent 1px), linear-gradient(90deg, rgb(120 190 220 / .18) 1px, transparent 1px); background-size: 48px 48px; }
   .demo { display: grid; place-items: center; padding: 1rem; }
   .bar-card { width: 170px; background: var(--bg2); border: 1px solid var(--line); border-top: 4px solid var(--c); padding: .7rem .8rem; display: grid; gap: .2rem; transition: border-top-width .2s; }
   .bar-card:hover { border-top-width: 10px; }
@@ -412,7 +410,7 @@ const downloads = [
   .corners .r2 { border-radius: 2px; border-color: var(--blue); }
 
   .voice { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-  .voice > div { border-top: 4px solid var(--line2); padding-top: 1rem; }
+  .voice > div { border-top: 4px double var(--line2); padding-top: 1rem; }
   .voice .do { border-color: var(--teal); }
   .voice .dont { border-color: var(--magenta); }
   .voice .name { border-color: var(--blue); }
