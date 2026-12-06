@@ -139,3 +139,14 @@ html:not([data-sky]) .sky { background-image: url('/img/sky/dark-1.jpg'); }
 /* a modal (search, image viewer) is open: freeze the page behind it */
 html.modal-open { overflow: hidden; }
 img[data-zoom], a[data-zoom] { cursor: zoom-in; }
+
+/* AION 2 inspired framing: double gray borders, chamfered corners. Elements with no inner padding get a double top rule only (class added in Base.astro). */
+.card, .panel, .plate, .sw, .el, .bar-card, .toc a, .apps figure, .list a, .portrait, .note, .remark, .side-nav, .toc, .construct, .clear, .jump a, .brands a, .hero-img, .gal a {
+  border: 4px double var(--line2) !important;
+  border-radius: 0 !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+.btn, .tag { border-width: 3px !important; border-style: double !important; border-radius: 0 !important; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+.hdr, .tabs { border-bottom-width: 4px !important; border-bottom-style: double !important; }
+.ftr { border-top-width: 4px !important; border-top-style: double !important; }
+.aion-top { border-width: 4px 0 0 0 !important; border-style: double !important; clip-path: none !important; }
