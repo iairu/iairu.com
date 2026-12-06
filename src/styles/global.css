@@ -178,3 +178,7 @@ h1 {
 @media (max-width: 640px) {
   h1 { text-shadow: 1px 1px 0 var(--ex), 2px 2px 0 var(--ex), 3px 3px 0 var(--ex), 4px 4px 0 var(--ex2), 6px 7px 10px rgb(0 0 0 / .3); }
 }
+
+/* a slight fixed tilt for the 3D headings; static, no transition */
+h1 { transform: perspective(900px) rotateY(-9deg) rotateX(3deg); transform-origin: left center; }
+@media (max-width: 640px) { h1 { transform: perspective(700px) rotateY(-5deg) rotateX(2deg); } }
