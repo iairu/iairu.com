@@ -94,7 +94,7 @@ const raw = [
   { id: 'csrutils', repo: 'CSRutils', fields: ['systems'], interests: ['infra'], image: `${P}/csrutils.png`,
     title: 'CSRutils', tag: { en: 'Pick a safe csr-active-config', sk: 'Výber bezpečného csr-active-config' },
     desc: { en: 'Utilities that help work out the right SIP / csr-active-config value for your use case without leaving the system exposed.', sk: 'Nástroje, ktoré pomôžu nájsť správnu hodnotu SIP / csr-active-config pre tvoj prípad bez toho, aby zostal systém odkrytý.' } },
-  { id: 'dolisty', fields: ['software'], interests: ['web', 'automation'], year: 2026, tools: ['Windows', 'Linux', 'Android', 'Web'],
+  { id: 'dolisty', image: `${P}/dolisty.png`, fields: ['software'], interests: ['web', 'automation'], year: 2026, tools: ['Windows', 'Linux', 'Android', 'Web'],
     app: { os: 'Windows, Linux, Android, Web', category: 'ProductivityApplication', license: 'MIT' },
     title: 'Dolisty', tag: { en: 'The to-do list where finishing feels like something', sk: 'To-do zoznam, v ktorom dokončenie niečo znamená' },
     desc: { en: 'A free, open-source to-do app for Windows, Linux, Android and the web (formerly twodolisty). Nested subtasks, a mind map for every task, list, board, calendar, matrix and timeline views, habits, karma and private end-to-end encrypted sync, with no account.', sk: 'Bezplatná to-do aplikácia s otvoreným kódom pre Windows, Linux, Android a web (predtým twodolisty). Vnorené podúlohy, myšlienková mapa ku každej úlohe, zobrazenia zoznam, tabuľa, kalendár, matica a časová os, návyky, karma a súkromná šifrovaná synchronizácia bez účtu.' },
@@ -102,7 +102,7 @@ const raw = [
     progress: { value: 75, last: '2026-12-08', basis: {
       en: 'My own estimate, counted against the plan for a first full release: the rebuilt app with subtasks, mind maps, five views, habits, sync and 23 languages is out on dolisty.app; remaining work is polish, the Android build and wider testing. Renamed from twodolisty and rebranded.',
       sk: 'Môj vlastný odhad voči plánu prvého úplného vydania: prestavaná aplikácia s podúlohami, myšlienkovými mapami, piatimi zobrazeniami, návykmi, synchronizáciou a 23 jazykmi je na dolisty.app; ostáva doladenie, build pre Android a širšie testovanie. Premenované z twodolisty a nová identita.' } } },
-  { id: 'notepadex', fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust'], lang: 'Rust',
+  { id: 'notepadex', image: `${P}/notepadex.png`, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust'], lang: 'Rust',
     app: { os: 'Windows', category: 'DeveloperApplication', license: 'GPL-3.0' },
     title: 'NotepadEX', tag: { en: 'The notepad, extended: Notepad++ in Rust', sk: 'Poznámkový blok, rozšírený: Notepad++ v Ruste' },
     desc: { en: 'Notepad++ rebuilt in Rust: the same menus, dialogs and shortcuts, as free software under GPL-3.0. Windows first. The goal is that Notepad++ users cannot tell it apart, then plugins, themes and more platforms.', sk: 'Notepad++ prestavaný v Ruste: rovnaké menu, dialógy a skratky, ako slobodný softvér pod GPL-3.0. Najprv Windows. Cieľom je, aby ho používatelia Notepad++ nerozoznali, potom pluginy, témy a ďalšie platformy.' },
