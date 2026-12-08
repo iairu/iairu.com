@@ -24,9 +24,20 @@ const readme = readmeFor(p.id);
 // <title>: name plus the language's own tagline when it fits, so EN and SK pages never share a title
 const tag = tr(p.tag, lang);
 const seoTitle = tag && `${title}: ${tag}`.length <= 62 ? `${title}: ${tag}` : title;
+const origin = Astro.site?.origin ?? '';
+const pageUrl = `${origin}/${lang}/projects/${p.id}/`;
+const extUrl = p.links.find((l) => /^https?:/.test(l.href))?.href;
+// SoftwareApplication structured data for projects that are installable apps
+const appLd = p.app && {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${pageUrl}#app`, name: title, url: extUrl ?? pageUrl, mainEntityOfPage: pageUrl,
+  description: tr(p.desc, lang), applicationCategory: p.app.category, operatingSystem: p.app.os, inLanguage: lang, license: p.app.license,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, author: { '@id': `${origin}/#person` },
+  ...(p.image ? { image: origin + p.image } : {}), ...(p.progress ? { releaseNotes: tr(p.progress.basis, lang) } : {}),
+};
 ---
 <Base lang={lang} path={`projects/${p.id}/`} title={seoTitle} description={seoDesc(tr(p.desc, lang), T(`A ${p.year} project by Ondrej "iairu" Špánik.`, `Projekt Ondreja „iairu“ Špánika z roku ${p.year}.`))} image={p.image} modified={p.updated || undefined}
   crumbs={[{ label: ui[lang].nav.projects, href: lhref(lang, 'projects/') }, { label: title }]}>
+  {appLd && <script slot="head" type="application/ld+json" set:html={JSON.stringify(appLd)} />}
   <article class={`block c-${color}`}>
     <div class="wrap">
       <header class="top">

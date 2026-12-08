@@ -75,6 +75,7 @@ const ld = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <slot name="head" />
     <script is:inline>
       (function () {
         var d = document.documentElement; d.classList.add('js'); d.setAttribute('data-sky', String(1 + Math.floor(Math.random() * 6)));

@@ -96,6 +96,16 @@
       "permanent": true
     },
     {
+      "source": "/en/projects/twodolisty{/}?",
+      "destination": "/en/projects/dolisty/",
+      "permanent": true
+    },
+    {
+      "source": "/sk/projects/twodolisty{/}?",
+      "destination": "/sk/projects/dolisty/",
+      "permanent": true
+    },
+    {
       "source": "/gfx{/}?",
       "destination": "/sk/art/",
       "permanent": true
