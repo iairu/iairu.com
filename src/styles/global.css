@@ -7,7 +7,7 @@
    variables stay as names so components keep working, but all of them resolve to red, white or black. */
 :root {
   --red: #f2282c;
-  --bg: #000000; --bg2: #0b0b0b; --bg3: #161616; --ink: #ffffff; --soft: rgb(255 255 255 / .68); --line: rgb(255 255 255 / .16); --line2: rgb(255 255 255 / .3);
+  --bg: #000000; --bg2: #0b0b0b; --bg3: #161616; --ink: #ffffff; --soft: rgb(255 255 255 / .68); --line: rgb(255 255 255 / .16); --line2: rgb(255 255 255 / .3); --outline: rgb(255 255 255 / .24);
   --blue: #f2282c; --cobalt: #f2282c; --magenta: #f2282c; --cyan: #ffffff; --teal: rgb(255 255 255 / .68); --yellow: #f2282c;
   --on-accent: #ffffff; --focus: #f2282c; --margin-shade: rgb(255 255 255 / .02);
   --shadow: 0 18px 40px -22px rgb(0 0 0 / .9);
@@ -18,7 +18,7 @@
   color-scheme: dark;
 }
 :root[data-theme='light'] {
-  --bg: #ffffff; --bg2: #f6f6f6; --bg3: #ececec; --ink: #000000; --soft: rgb(0 0 0 / .64); --line: rgb(0 0 0 / .14); --line2: rgb(0 0 0 / .28);
+  --bg: #ffffff; --bg2: #f6f6f6; --bg3: #ececec; --ink: #000000; --soft: rgb(0 0 0 / .64); --line: rgb(0 0 0 / .14); --line2: rgb(0 0 0 / .28); --outline: rgb(0 0 0 / .22);
   --blue: #000000; --cobalt: #f2282c; --magenta: #f2282c; --cyan: #000000; --teal: rgb(0 0 0 / .64); --yellow: #f2282c;
   --on-accent: #ffffff; --focus: #f2282c; --margin-shade: rgb(0 0 0 / .02);
   --shadow: 0 16px 34px -22px rgb(0 0 0 / .3);
@@ -124,8 +124,8 @@ html.modal-open { overflow: hidden; }
 img[data-zoom], a[data-zoom] { cursor: zoom-in; }
 
 /* thin, semi-transparent strokes everywhere: one hairline on every framed element, square corners, no shading */
-.card, .panel, .plate, .sw, .el, .bar-card, .toc a, .apps figure, .list > li > a, .portrait, .note, .remark, .side-nav, .toc, .construct, .clear, .jump a, .brands a, .hero-img, .gal a {
-  border: 1px solid var(--line) !important; border-radius: 0 !important; clip-path: none !important; background-image: none !important; box-shadow: none !important;
+.card, .panel, .plate, .sw, .el, .bar-card, .toc a, .apps figure, .list > li > a, .portrait, .note, .remark, .side-nav, .toc, .construct, .clear, .jump a, .brands a, .hero-img, .gal a, .thumb, .vid video, .brands span, .shard-card, .toc li > a, .doc-pager a {
+  border: 1px solid var(--outline) !important; border-radius: 0 !important; clip-path: none !important; background-image: none !important; box-shadow: none !important;
 }
 .tag { border: 1px solid var(--line2) !important; border-radius: 0 !important; clip-path: none; background-image: none; }
 .btn { --bg-b: transparent; --fg-b: var(--ink); border: 1px solid var(--line2); border-radius: 0; letter-spacing: .02em; clip-path: none; background-image: none; box-shadow: none; }
@@ -162,7 +162,7 @@ a { text-decoration-color: var(--red); }
 
 /* shard mark concept (brand book) */
 .shard-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.shard-card{border:1px solid var(--line);background-color:var(--bg);padding:1.4rem;display:grid;gap:1rem;justify-items:center;text-align:center}
+.shard-card{border:1px solid var(--outline);background-color:var(--bg);padding:1.4rem;display:grid;gap:1rem;justify-items:center;text-align:center}
 .shard-card p{margin:0;color:var(--soft);font-size:.92rem}
 .shard-card strong{display:block;margin-bottom:.2rem}
 .shard-stage{display:grid;place-items:center;width:100%;min-height:190px}
