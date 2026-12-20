@@ -137,7 +137,7 @@ img[data-zoom], a[data-zoom] { cursor: zoom-in; }
 .btn .shard { width: 1.1em; height: 1.1em; flex: none; }
 .hdr, .tabs { border-bottom: 1px solid var(--line) !important; background-image: none; }
 .ftr { border-top: 1px solid var(--line) !important; background-image: none; }
-.aion-top { border-width: 1px 0 0 0 !important; clip-path: none !important; }
+.aion-top { border-width: 1px !important; clip-path: none !important; } /* class is added by Base.astro to padding-less elements; every card keeps a full outline */
 .band { background-image: none; }
 hr, .specimen, .dl { border-image: none; border-color: var(--line); }
 .bar-card { border-top: 1px solid var(--red) !important; }
