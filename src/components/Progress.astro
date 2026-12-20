@@ -1,0 +1,36 @@
+---
+// Accessible progress bar for a project that is being worked on.
+// The value is an editorial estimate (see `progress.basis` in src/data/projects.js), so the label says "estimate".
+import { tr } from '../data/util.js';
+const { p, lang, compact = false } = Astro.props;
+const { value, last, basis } = p.progress;
+const T = (en, sk) => (lang === 'sk' ? sk : en);
+const name = tr(p.title, lang);
+const label = T(`Estimated progress of ${name}`, `Odhadovaný postup projektu ${name}`);
+const text = T(`${value} percent, estimate`, `${value} percent, odhad`);
+---
+<div class={`progress${compact ? ' compact' : ''}`}>
+  <p class="ph">
+    <span class="what"><span class="live" aria-hidden="true"></span>{T('In progress', 'Rozpracované')}</span>
+    <span class="num">{value} %</span>
+  </p>
+  <div class="track" role="progressbar" aria-label={label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={value} aria-valuetext={text}>
+    <span class="fill" style={`width:${value}%`}></span>
+  </div>
+  {!compact && <p class="note">{T('Last commit', 'Posledný commit')} <time datetime={last}>{last}</time> · {T('estimate', 'odhad')}</p>}
+  {basis && !compact && <p class="basis">{tr(basis, lang)}</p>}
+</div>
+<style>
+  .progress { display: flex; flex-direction: column; gap: .35rem; margin: .5rem 0 .3rem; --pc: var(--c, var(--blue)); }
+  .ph { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font: 500 .72rem var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+  .num { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+  .what { display: inline-flex; align-items: center; gap: .5em; }
+  .live { width: 6px; height: 6px; background: var(--pc); display: inline-block; }
+  .track { height: 6px; background: var(--bg3); border: 1px solid var(--line); overflow: hidden; }
+  .fill { display: block; height: 100%; background: var(--pc); transform-origin: left; animation: grow .9s cubic-bezier(.16, 1, .3, 1) both; }
+  .note, .basis { margin: 0; font-size: .8rem; color: var(--soft); line-height: 1.45; }
+  .note { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .fill { animation: none; } }
+  @media (forced-colors: active) { .fill { background: Highlight; } .track { border-color: CanvasText; } }
+</style>

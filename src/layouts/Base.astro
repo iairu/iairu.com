@@ -1,0 +1,121 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Search from '../components/Search.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { ui, LANGS } from '../data/i18n.js';
+import { SITE_DESCRIPTION, person, links } from '../data/site.js';
+import { seoDesc } from '../data/util.js';
+// Preload the two latin font files every page paints with (other subsets load on demand by unicode-range).
+import plexSans from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
+
+// path: this page's path after /<lang>/ (used for the language switch and hreflang)
+const { lang = 'en', title, description = SITE_DESCRIPTION[lang], path = '', crumbs = [], image, imageAlt, noindex = false, type = 'website', modified } = Astro.props;
+const T = ui[lang];
+const full = title ? `${title} · ${person.nick}` : `${person.full}: ${lang === 'sk' ? 'prompt inžinier a maker' : 'prompt engineer & maker'}`;
+const desc = seoDesc(description);
+const origin = Astro.site?.origin ?? '';
+const canonical = origin + `/${lang}/${path}`;
+const ogImage = origin + (image || `/img/brand/og-${lang}.jpg`);
+const ogAlt = imageAlt || (image ? (title || person.full) : (lang === 'sk' ? 'Logo iairu a text „Prompt inžinier a maker.“' : 'The iairu logo and the line “Prompt engineer & maker.”'));
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': `${origin}/#person`, name: person.name, alternateName: person.nick, url: `${origin}/`, email: `mailto:${person.email}`,
+      jobTitle: lang === 'sk' ? 'Prompt inžinier a maker' : 'Prompt engineer and maker', image: `${origin}/img/newpic1.jpg`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
+      knowsAbout: ['Prompt engineering', 'Artificial intelligence', 'Software development', 'Cybersecurity', 'Linux', 'Electronics', '3D modelling', 'Animation', 'Graphic design'],
+      sameAs: [links.github, links.linkedin] },
+    { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: 'iairu', alternateName: person.full, inLanguage: ['en', 'sk'], publisher: { '@id': `${origin}/#person` } },
+    { '@type': type === 'article' ? 'Article' : 'WebPage', '@id': `${canonical}#page`, url: canonical, name: full, description: desc, inLanguage: lang,
+      isPartOf: { '@id': `${origin}/#website` }, author: { '@id': `${origin}/#person` }, image: ogImage,
+      ...(type === 'article' ? { headline: title } : {}), ...(modified ? { dateModified: modified } : {}) },
+  ],
+};
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={desc} />
+    <meta name="author" content={person.name} />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preload" href={plexSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexMono} as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${origin}/${l}/${path}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${origin}/en/${path}`} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="iairu" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={ogImage} />
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:locale" content={lang === 'sk' ? 'sk_SK' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'sk' ? 'en_US' : 'sk_SK'} />
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <slot name="head" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement; d.classList.add('js'); d.setAttribute('data-sky', String(1 + Math.floor(Math.random() * 6)));
+        var t = null; try { t = localStorage.getItem('iairu-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <a class="skip" href="#main">{T.skip}</a>
+    <Header lang={lang} path={path} />
+    <Breadcrumbs lang={lang} crumbs={crumbs} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <Search lang={lang} />
+    <Lightbox lang={lang} />
+    <script>
+      // elements without inner padding get a double top rule only (AION 2 framing)
+      const framed = '.card,.panel,.plate,.sw,.el,.bar-card,.toc a,.apps figure,.list > li > a,.portrait,.note,.remark,.side-nav,.toc,.construct,.clear,.jump a,.brands a,.hero-img,.gal a';
+      document.querySelectorAll(framed).forEach((e) => {
+        const c = getComputedStyle(e) as any;
+        if (['Top', 'Right', 'Bottom', 'Left'].every((k) => parseFloat(c['padding' + k]) < 2)) e.classList.add('aion-top');
+      });
+    </script>
+    <script>
+      const root = document.documentElement;
+      const meta = document.querySelector('meta[name=theme-color]');
+      const paint = () => meta?.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#ffffff' : '#000000');
+      paint();
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('iairu-theme', next); } catch {}
+        paint();
+      });
+      document.querySelectorAll<HTMLAnchorElement>('.langs a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('iairu-lang', a.hreflang); } catch {} }));
+    </script>
+  </body>
+</html>

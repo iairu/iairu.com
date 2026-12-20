@@ -1,0 +1,27 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import DocList from '../../../components/DocList.astro';
+import { LANGS, ui } from '../../../data/i18n.js';
+import { docsFor, sidebarFor, CATEGORIES } from '../../../data/docs.js';
+import { lhref } from '../../../data/util.js';
+
+const CAT = 'travel';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const T = (en, sk) => (lang === 'sk' ? sk : en);
+const docs = docsFor(lang).filter((d) => d.category === CAT);
+const label = CATEGORIES[CAT][lang];
+---
+<DocsLayout lang={lang} path={`docs/${CAT}/`} title={label}
+  description={T('A ten-day, mostly hitchhiked trip through the Balkans, day by day: Tirana, Durrës and how Albanian buses really work. Travel notes by iairu.', 'Desaťdňový, väčšinou stopovaný výlet po Balkáne deň po dni: Tirana, Durrës a ako naozaj fungujú albánske autobusy. Cestopis od iairu.')}
+  crumbs={[{ label: ui[lang].nav.docs, href: lhref(lang, 'docs/') }, { label }]}
+  sidebar={sidebarFor(lang, { category: CAT })} toc={[]}>
+      <h1>{label}</h1>
+      <p class="lead">{T('Notes and photos from trips: the lighter side of the site, kept off the main documentation page.', 'Poznámky a fotky z ciest: odľahčenejšia časť stránky, mimo hlavnej dokumentácie.')}</p>
+      <DocList docs={docs} lang={lang} level={2} />
+      <p class="back"><a class="btn ghost" href={lhref(lang, 'docs/')}><Icon name="prev" /> {ui[lang].nav.docs}</a></p>
+</DocsLayout>
+<style>
+  .back { margin-top: 3rem; }
+</style>

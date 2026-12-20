@@ -1,0 +1,16 @@
+{
+  "name": "Ondrej \"iairu\" Špánik",
+  "short_name": "iairu",
+  "description": "Prompt engineer and maker: one challenge at a time, from code and security to circuits, 3D and illustration.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#161616",
+  "theme_color": "#161616",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/brand/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

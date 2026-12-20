@@ -1,0 +1,169 @@
+---
+// Brand book 2027 for iairu: logo, clear space, size, colour, type, voice, misuse and files. Bilingual like every page.
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import { LANGS } from '../../data/i18n.js';
+import { lhref } from '../../data/util.js';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const T = (en, sk) => (lang === 'sk' ? sk : en);
+
+const lum = (hex) => {
+  const [r, g, b] = hex.replace('#', '').match(/../g).map((x) => parseInt(x, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const grade = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : '—');
+
+const colours = [
+  { id: 'black', name: T('Black', 'Čierna'), hex: '#000000', rgb: '0 · 0 · 0', hsl: '0° · 0% · 0%', fg: '#ffffff' },
+  { id: 'red', name: T('iairu red', 'iairu červená'), hex: '#f2282c', rgb: '242 · 40 · 44', hsl: '359° · 88% · 56%', fg: '#000000' },
+  { id: 'white', name: T('White', 'Biela'), hex: '#ffffff', rgb: '255 · 255 · 255', hsl: '0° · 0% · 100%', fg: '#000000' },
+];
+const steps = [100, 80, 60, 40, 20, 10];
+const pairs = [['#ffffff', '#000000'], ['#000000', '#ffffff'], ['#f2282c', '#ffffff'], ['#f2282c', '#000000'], ['#000000', '#f2282c'], ['#ffffff', '#f2282c']];
+const sections = [['logo', T('Logo', 'Logo')], ['space', T('Clear space', 'Voľný priestor')], ['size', T('Minimum size', 'Minimálna veľkosť')], ['colour', T('Colour', 'Farba')], ['type', T('Type', 'Písmo')], ['voice', T('Voice', 'Hlas')], ['misuse', T('Misuse', 'Zlé použitie')], ['files', T('Files', 'Súbory')]];
+---
+<Base lang={lang} path="brand/" title={T('Brand book', 'Brand manuál')}
+  description={T('The iairu brand book 2027: the logo, clear space, minimum size, a black, red and white palette, type and voice. Logo files included.', 'Brand manuál iairu 2027: logo, voľný priestor, minimálna veľkosť, čierno-červeno-biela paleta, písmo a hlas. Vrátane súborov loga.')}
+  image={`/img/brand/og-${lang}.jpg`}
+  crumbs={[{ label: T('Brand book', 'Brand manuál') }]}>
+
+  <section class="block intro">
+    <div class="wrap">
+      <p class="eyebrow">{T('Brand book · 2027', 'Brand manuál · 2027')}</p>
+      <h1>{T('small, plain, one red.', 'malé, jednoduché, jedna červená.')}</h1>
+      <p class="lead">{T('One lowercase wordmark with a single red half-circle. Everything else is black or white; red appears once, on purpose.', 'Jedno malé písmo s jedným červeným polkruhom. Všetko ostatné je čierne alebo biele; červená sa objaví raz, zámerne.')}</p>
+      <div class="hero-logo" aria-hidden="true"><Logo height={96} /></div>
+      <nav class="toc" aria-label={T('Brand book sections', 'Časti brand manuálu')}>
+        <ol>{sections.map(([id, l], i) => <li><a href={`#${id}`}><span>{String(i + 1).padStart(2, '0')}</span>{l}</a></li>)}</ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="block band" id="logo" aria-labelledby="h-logo">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">01</p><h2 id="h-logo">Logo</h2>
+        <p>{T('Use the white version on black and dark surfaces, the black version on white and light ones. The half-circle is #f2282c in both and never changes.', 'Bielu verziu používaj na čiernom a tmavom, čiernu na bielom a svetlom. Polkruh je v oboch #f2282c a nikdy sa nemení.')}</p></div>
+      <div class="grid g2">
+        <figure class="plate light"><img src="/img/brand/logo-2027-black.svg" alt={T('iairu logo, black version', 'logo iairu, čierna verzia')} width="420" height="93" /><figcaption>{T('black · for light backgrounds', 'čierne · na svetlé pozadie')}</figcaption></figure>
+        <figure class="plate dark"><img src="/img/brand/logo-2027-white.svg" alt={T('iairu logo, white version', 'logo iairu, biela verzia')} width="420" height="93" /><figcaption>{T('white · for dark backgrounds', 'biele · na tmavé pozadie')}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="space" aria-labelledby="h-space">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">02</p><h2 id="h-space">{T('Clear space', 'Voľný priestor')}</h2>
+        <p>{T('Keep a margin of x on every side, where x is the height of the red half-circle (about 6.9% of the logo width). Nothing may enter it.', 'Na každej strane nechaj okraj x, kde x je výška červeného polkruhu (asi 6,9 % šírky loga). Nič doň nesmie zasahovať.')}</p></div>
+      <div class="cs"><img src="/img/brand/logo-2027-black.svg" alt="" width="420" height="93" /></div>
+    </div>
+  </section>
+
+  <section class="block band" id="size" aria-labelledby="h-size">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">03</p><h2 id="h-size">{T('Minimum size', 'Minimálna veľkosť')}</h2>
+        <p>{T('Never smaller than 80 px wide on screen or 20 mm wide in print.', 'Nikdy menšie než 80 px na šírku na obrazovke alebo 20 mm v tlači.')}</p></div>
+      <div class="plate light sizes"><img src="/img/brand/logo-2027-black.svg" alt="" style="width:200px" /><img src="/img/brand/logo-2027-black.svg" alt="" style="width:120px" /><img src="/img/brand/logo-2027-black.svg" alt="" style="width:80px" /></div>
+    </div>
+  </section>
+
+  <section class="block" id="colour" aria-labelledby="h-colour">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">04</p><h2 id="h-colour">{T('Colour', 'Farba')}</h2>
+        <p>{T('Three colours, no others. Tints are only black, red or white at lower opacity. Aim for about 60% black or white surface, 30% the other, 10% red at most.', 'Tri farby, žiadne iné. Odtiene sú len čierna, červená alebo biela s nižšou nepriehľadnosťou. Cieľ: asi 60 % čierna alebo biela plocha, 30 % druhá, najviac 10 % červená.')}</p></div>
+      <div class="swatches">{colours.map((c) => (
+        <div class="swatch" style={`background:${c.hex};color:${c.fg}`}><strong>{c.name}</strong>
+          <dl class="mono"><dt>hex</dt><dd>{c.hex.toUpperCase()}</dd><dt>rgb</dt><dd>{c.rgb}</dd><dt>hsl</dt><dd>{c.hsl}</dd></dl></div>
+      ))}</div>
+      <h3>{T('Tints', 'Odtiene')}</h3>
+      <div class="ramp"><div class="ramp-row" style="background:#fff">{steps.map((s) => <span style={`background:rgb(242 40 44 / ${s / 100});color:${s >= 60 ? '#fff' : '#000'}`}>{s}%</span>)}</div>
+        <div class="ramp-row" style="background:#fff">{steps.map((s) => <span style={`background:rgb(0 0 0 / ${s / 100});color:${s >= 40 ? '#fff' : '#000'}`}>{s}%</span>)}</div>
+        <div class="ramp-row" style="background:#000">{steps.map((s) => <span style={`background:rgb(255 255 255 / ${s / 100});color:#000`}>{s}%</span>)}</div></div>
+      <h3>{T('Contrast', 'Kontrast')}</h3>
+      <p>{T('Red on white is 4.1:1: fine for large text and graphics, not for small copy. Set small text in black or white.', 'Červená na bielej má 4,1:1: v poriadku pre veľký text a grafiku, nie pre malý text. Malý text píš čierne alebo biele.')}</p>
+      <div class="pairs">{pairs.map(([bg, fg]) => (
+        <div class="pair" style={`background:${bg};color:${fg}`}><b>Aa</b><span class="mono">{fg} / {bg}</span><span class="mono">{ratio(bg, fg).toFixed(2)}:1 · {grade(ratio(bg, fg))}</span></div>
+      ))}</div>
+    </div>
+  </section>
+
+  <section class="block band" id="type" aria-labelledby="h-type">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">05</p><h2 id="h-type">{T('Type', 'Písmo')}</h2>
+        <p>{T('IBM Plex Sans for text and IBM Plex Mono for labels and numbers, always set in lowercase. Headlines are bold and tightly tracked; body copy is regular in black or white.', 'IBM Plex Sans na text a IBM Plex Mono na štítky a čísla, vždy malými písmenami. Nadpisy sú tučné a tesné; text je obyčajný, čierny alebo biely.')}</p></div>
+      <p class="spec-d">{T('small tools, sharp ideas.', 'malé nástroje, ostré nápady.')}</p>
+      <p class="mono">01 / logo · #f2282c · 242 40 44</p>
+    </div>
+  </section>
+
+  <section class="block" id="voice" aria-labelledby="h-voice">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">06</p><h2 id="h-voice">{T('Voice', 'Hlas')}</h2>
+        <p>{T('Short, plain, calm. State the thing, then stop. No hype, no exclamation marks.', 'Krátko, jednoducho, pokojne. Povedz vec a skonči. Žiadny humbuk, žiadne výkričníky.')}</p></div>
+    </div>
+  </section>
+
+  <section class="block band" id="misuse" aria-labelledby="h-misuse">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">07</p><h2 id="h-misuse">{T('Misuse', 'Zlé použitie')}</h2>
+        <p>{T('Always use the supplied files, exactly as they are.', 'Vždy používaj dodané súbory presne tak, ako sú.')}</p></div>
+      <ul class="mis">
+        <li><div class="plate light"><img src="/img/brand/logo-2027-black.svg" alt="" style="transform:scaleX(1.5)" /></div><p>{T('Don’t stretch or squash.', 'Nenaťahuj ani nestláčaj.')}</p></li>
+        <li><div class="plate light"><img src="/img/brand/logo-2027-black.svg" alt="" style="transform:rotate(-12deg)" /></div><p>{T('Don’t rotate.', 'Nenakláňaj.')}</p></li>
+        <li><div class="plate light"><img src="/img/brand/logo-2027-black.svg" alt="" style="filter:hue-rotate(200deg)" /></div><p>{T('Don’t change the colours.', 'Nemeň farby.')}</p></li>
+        <li><div class="plate light"><img src="/img/brand/logo-2027-black.svg" alt="" style="filter:drop-shadow(5px 5px 4px rgb(0 0 0 / .5))" /></div><p>{T('Don’t add shadows or effects.', 'Nepridávaj tiene ani efekty.')}</p></li>
+        <li><div class="plate dark"><img src="/img/brand/logo-2027-black.svg" alt="" /></div><p>{T('Don’t use the black logo on dark.', 'Nepoužívaj čierne logo na tmavom.')}</p></li>
+        <li><div class="plate" style="background:#f2282c"><img src="/img/brand/logo-2027-white.svg" alt="" /></div><p>{T('Don’t place it on red: the half-circle disappears.', 'Nedávaj ho na červenú: polkruh zmizne.')}</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="files" aria-labelledby="h-files">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">08</p><h2 id="h-files">{T('Files', 'Súbory')}</h2></div>
+      <p class="files">
+        <a class="btn" href="/img/brand/logo-2027-black.svg" download>{T('black · svg', 'čierne · svg')}</a>
+        <a class="btn" href="/img/brand/logo-2027-white.svg" download>{T('white · svg', 'biele · svg')}</a>
+        <a class="btn" href="/img/brand/logo-2027-black.png" download>{T('black · png', 'čierne · png')}</a>
+        <a class="btn" href="/img/brand/logo-2027-white.png" download>{T('white · png', 'biele · png')}</a>
+      </p>
+      <p><a href={lhref(lang)}>{T('← back to the site', '← späť na web')}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eyebrow { font: 500 .74rem var(--mono); letter-spacing: .12em; color: var(--red); margin: 0 0 .6rem; }
+  .hero-logo { margin: 2rem 0; }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.5rem 0 0; }
+  .toc a { display: flex; gap: .6rem; padding: .5rem .8rem; text-decoration: none; color: var(--ink); font: 500 .85rem var(--mono); }
+  .toc a span { color: var(--red); }
+  .plate { display: flex; align-items: center; justify-content: center; padding: clamp(1.5rem, 5vw, 3.5rem); margin: 0; position: relative; min-height: 190px; border: 1px solid var(--line); }
+  .plate img { width: min(100%, 300px); height: auto; }
+  .plate.light { background: #fff; } .plate.dark { background: #000; }
+  .plate figcaption { position: absolute; left: .8rem; bottom: .6rem; font: 500 .72rem var(--mono); color: var(--soft); }
+  .plate.light figcaption { color: rgb(0 0 0 / .6); }
+  .cs { display: inline-block; background: #fff; border: 1px dashed #000; padding: calc(min(78vw, 420px) * .0686); }
+  .cs img { width: min(78vw, 420px); height: auto; outline: 1px solid #f2282c; outline-offset: 0; }
+  .sizes { justify-content: flex-start; gap: 2.5rem; align-items: flex-end; }
+  .sizes img { width: auto; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); border: 1px solid var(--line); }
+  .swatch { padding: 1.4rem; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; }
+  .swatch strong { font-size: 1.6rem; letter-spacing: -.03em; }
+  .swatch dl { margin: 0; display: grid; grid-template-columns: 3rem 1fr; gap: .2rem .6rem; font-size: .82rem; }
+  .swatch dt { opacity: .6; } .swatch dd { margin: 0; }
+  .ramp { display: grid; gap: .6rem; }
+  .ramp-row { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--line); }
+  .ramp-row span { padding: .6rem; font: .75rem var(--mono); min-height: 64px; display: flex; align-items: flex-end; }
+  .pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border: 1px solid var(--line); }
+  .pair { padding: 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
+  .pair b { font-size: 2.4rem; letter-spacing: -.04em; line-height: 1; }
+  .pair .mono { font-size: .72rem; }
+  .spec-d { font-size: clamp(2.4rem, 1.4rem + 5vw, 5rem); font-weight: 700; letter-spacing: -.045em; line-height: 1; margin: 0 0 1rem; }
+  .mis { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+  .mis .plate { min-height: 150px; overflow: hidden; } .mis img { width: min(100%, 200px); }
+  .mis p { margin: .5rem 0 0; font-size: .9rem; color: var(--soft); }
+  .files { display: flex; flex-wrap: wrap; gap: .6rem; }
+</style>
