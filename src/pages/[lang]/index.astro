@@ -205,26 +205,8 @@ const counts = facet(projects, (p) => p.fields);
         padding: clamp(1rem, 2.5vw, 2rem)
             max(var(--gutter), calc((100% - var(--maxw)) / 2)) 0;
     }
-    /* the same low glow the starred band uses, in blue, pooling under the fan */
-    .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background:
-            radial-gradient(
-                70% 120% at 72% 100%,
-                color-mix(in srgb, var(--blue) 17%, transparent),
-                transparent 70%
-            ),
-            radial-gradient(
-                90% 80% at 0% 0%,
-                color-mix(in srgb, var(--bg) 60%, transparent),
-                transparent 70%
-            );
-    }
-    /* one row: the column bounds sit on the hero's padding, the heading and the fan share the space inside them */
+    /* no glow: the hero is plain bg2, black or white only */
+/* one row: the column bounds sit on the hero's padding, the heading and the fan share the space inside them */
     .hero > .wrap {
         width: auto;
         margin: 0;
@@ -294,21 +276,8 @@ const counts = facet(projects, (p) => p.fields);
     .more {
         margin-top: 1.6rem;
     }
-    /* the most-starred band is lit from one corner: a low amber glow off the top left, the far side sinking toward black */
-    .band.lit {
-        background:
-            radial-gradient(
-                120% 90% at 0% 0%,
-                color-mix(in srgb, var(--yellow) 7%, transparent),
-                transparent 60%
-            ),
-            radial-gradient(
-                90% 80% at 100% 100%,
-                color-mix(in srgb, var(--bg) 70%, transparent),
-                transparent 70%
-            ),
-            var(--bg2);
-    }
+    /* the most-starred band: flat, no corner glow */
+    .band.lit { background: var(--bg2); }
     /* the desk illustration (the workbench itself) leans on the right rail and fades up into the band */
     .band.corner {
         isolation: isolate;
@@ -387,13 +356,7 @@ const counts = facet(projects, (p) => p.fields);
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
     }
-    .nj {
-        background: linear-gradient(
-            180deg,
-            transparent,
-            color-mix(in srgb, var(--cobalt) 7%, transparent)
-        );
-    }
+    .nj { background: none; }
     .lel-img {
         border: 1px solid var(--line);
         width: 100%;

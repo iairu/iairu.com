@@ -170,3 +170,7 @@ a { text-decoration-color: var(--red); }
 .shard-lockup svg{width:2.6rem;height:2.6rem;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--blue) 70%,transparent))}
 .shard-solo{width:132px;height:132px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--blue) 80%,transparent))}
 .shard-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+
+/* tap targets: at least 24px high for footer links and tags (WCAG 2.2 target size) */
+.ftr li a, .ftr .mail, .ftr .small a { display: inline-flex; align-items: center; min-height: 28px; }
+.tag, button.tag, a.tag { min-height: 26px; }
