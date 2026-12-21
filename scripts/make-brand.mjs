@@ -22,18 +22,20 @@ const R = 'M164.909 2.078 L166.131 16.744 L165.642 14.788 C167.027 11.692 168.96
 const U = 'M216.851 55.242 C212.126 55.242 208.255 53.817 205.241 50.965 C202.226 48.113 200.637 44.447 200.474 39.965 L200.474 2.078 L212.818 2.078 L212.818 35.565 C212.981 38.254 213.755 40.413 215.14 42.043 C216.526 43.673 218.725 44.569 221.74 44.732 C224.51 44.732 226.996 43.897 229.195 42.226 C231.395 40.556 233.127 38.254 234.39 35.321 C235.653 32.388 236.284 29.088 236.284 25.421 L236.284 2.078 L248.628 2.078 L248.628 53.165 L237.506 53.165 L236.529 41.187 L237.017 43.143 C235.469 46.646 232.882 49.539 229.257 51.82 C225.631 54.102 221.496 55.242 216.851 55.242 Z';
 // "cut stem" i: red rounded cap, a 6-unit gap, then the stem.
 const I = (cap, ink) => `<path d="M0 17V8.17A6.17 6.17 0 0 1 12.34 8.17V17Z" fill="${cap}"/><rect y="23" width="12.34" height="30.17" fill="${ink}"/>`;
-const W = 212.43, H = 55.24;
-const word = (ink, cap = RED) => `<g>${I(cap, ink)}</g><path transform="translate(-20.8 0)" d="${A}" fill="${ink}"/><g transform="translate(92.66 0)">${I(cap, ink)}</g><path transform="translate(-35.91 0)" d="${R}" fill="${ink}"/><path transform="translate(-36.2 0)" d="${U}" fill="${ink}"/>`;
-const MW = 31.68, MY = 2, MH = 51.17; // mark: two i's, 7 units apart
-const markG = (ink, cap = RED) => `<g>${I(cap, ink)}</g><g transform="translate(19.34 0)">${I(cap, ink)}</g>`;
+const W = 244.43, H = 55.24;
+// speed lines: three rounded streaks trailing off the first i (x 0-26). `t` thickens them for tiny sizes.
+const streaks = (ink, t = 3.4) => [[0, 26, 24.3], [8, 18, 33.3], [16, 10, 42.3]].map(([x, w, y]) => `<rect x="${x}" y="${(y + 1.7 - t / 2).toFixed(2)}" width="${w}" height="${t}" rx="${t / 2}" fill="${ink}"/>`).join('');
+const word = (ink, cap = RED) => `${streaks(ink)}<g transform="translate(32 0)">${I(cap, ink)}</g><path transform="translate(11.2 0)" d="${A}" fill="${ink}"/><g transform="translate(124.66 0)">${I(cap, ink)}</g><path transform="translate(-3.91 0)" d="${R}" fill="${ink}"/><path transform="translate(-4.2 0)" d="${U}" fill="${ink}"/>`;
+const MW = 63.68, MY = 2, MH = 51.17; // mark: speed lines + two i's, 7 units apart
+const markG = (ink, cap = RED, t = 3.4) => `${streaks(ink, t)}<g transform="translate(32 0)">${I(cap, ink)}</g><g transform="translate(51.34 0)">${I(cap, ink)}</g>`;
 const svg = (vb, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${extra}>${body}</svg>\n`;
 const lockup = (ink, cap) => svg(`0 0 ${W} ${H}`, word(ink, cap), ` width="${W * 4}" height="${H * 4}"`);
 const markSvg = (ink, cap) => svg(`0 ${MY} ${MW} ${MH}`, markG(ink, cap));
 // app icon: mark centred on a square; `scale` = mark height as a share of the canvas
-const iconSvg = (size, scale, bg = '#000', ink = '#fff', rx = 0) => {
-  const k = (size * scale) / MH;
+const iconSvg = (size, scale, bg = '#000', ink = '#fff', rx = 0, t = 3.4) => {
+  const k = (size * scale) / MW;
   const tx = (size - MW * k) / 2, ty = (size - MH * k) / 2 - MY * k;
-  return svg(`0 0 ${size} ${size}`, `<rect width="${size}" height="${size}" rx="${rx}" fill="${bg}"/><g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})">${markG(ink)}</g>`, ` width="${size}" height="${size}"`);
+  return svg(`0 0 ${size} ${size}`, `<rect width="${size}" height="${size}" rx="${rx}" fill="${bg}"/><g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})">${markG(ink, RED, t)}</g>`, ` width="${size}" height="${size}"`);
 };
 
 const out = (p, s) => writeFileSync(join(pub, p), s);
@@ -43,9 +45,9 @@ out('img/brand/logo-black.svg', lockup('#000', '#000'));
 out('img/brand/logo-white.svg', lockup('#fff', '#fff'));
 out('img/brand/mark.svg', markSvg('#000'));
 out('img/brand/mark-w.svg', markSvg('#fff'));
-out('img/brand/app-icon.svg', iconSvg(64, 0.78));
+out('img/brand/app-icon.svg', iconSvg(64, 0.8, '#000', '#fff', 0, 4.6));
 // favicon: adaptive ink, no background
-out('favicon.svg', svg(`0 ${MY} ${MW} ${MH}`, `<style>.i{fill:#000}@media (prefers-color-scheme:dark){.i{fill:#fff}}</style>${markG('#000').replaceAll('fill="#000"', 'class="i"')}`));
+out('favicon.svg', svg(`0 ${MY} ${MW} ${MH}`, `<style>.i{fill:#000}@media (prefers-color-scheme:dark){.i{fill:#fff}}</style>${markG('#000', RED, 5).replaceAll('fill="#000"', 'class="i"')}`));
 
 // ---- rasters ----------------------------------------------------------------------------------------------
 const browser = await chromium.launch();
@@ -61,14 +63,14 @@ const shot = async (html, w, h, path, opts = {}) => {
   if (path) writeFileSync(path, buf);
   return buf;
 };
-const icon = (size, scale, rx = 0) => shot(`<body style="margin:0">${iconSvg(size, scale, '#000', '#fff', rx)}</body>`, size, size);
-writeFileSync(join(pub, 'apple-touch-icon.png'), await icon(180, 0.66));
-writeFileSync(join(pub, 'android-chrome-192x192.png'), await icon(192, 0.66));
-writeFileSync(join(pub, 'android-chrome-512x512.png'), await icon(512, 0.66));
-writeFileSync(join(brand, 'maskable-512.png'), await icon(512, 0.52)); // inside the 80% safe circle
+const icon = (size, scale, rx = 0, t = 3.4) => shot(`<body style="margin:0">${iconSvg(size, scale, '#000', '#fff', rx, t)}</body>`, size, size);
+writeFileSync(join(pub, 'apple-touch-icon.png'), await icon(180, 0.76));
+writeFileSync(join(pub, 'android-chrome-192x192.png'), await icon(192, 0.76));
+writeFileSync(join(pub, 'android-chrome-512x512.png'), await icon(512, 0.76));
+writeFileSync(join(brand, 'maskable-512.png'), await icon(512, 0.6)); // inside the 80% safe circle
 // favicon.ico: 16, 32, 48 as PNG entries; rounded tile so it reads on any tab colour
 const ico = [];
-for (const s of [16, 32, 48]) ico.push({ s, png: await icon(s, 0.74, s * 0.22) });
+for (const s of [16, 32, 48]) ico.push({ s, png: await icon(s, 0.84, s * 0.22, s < 48 ? 6.5 : 5) });
 const dir = Buffer.alloc(6 + 16 * ico.length);
 dir.writeUInt16LE(1, 2); dir.writeUInt16LE(ico.length, 4);
 let off = dir.length;
@@ -89,7 +91,7 @@ const OG = {
 const og = (t) => `<!doctype html><meta charset="utf-8">${fonts}<style>
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;position:relative;overflow:hidden;background:linear-gradient(180deg,#232323,#1a1c22);font-family:'IBM Plex Sans Variable','IBM Plex Sans',sans-serif;color:#f4f4f4}
 .frame{position:absolute;inset:16px;border:4px double #393939}
-.mark{position:absolute;right:70px;top:40px;height:560px}
+.mark{position:absolute;right:40px;top:150px;width:340px}
 .logo{position:absolute;left:104px;top:92px;width:346px}
 .bar{position:absolute;left:48px;top:216px;width:12px;height:186px;background:linear-gradient(180deg,#a6c8ff,#4589ff)}
 h1{position:absolute;left:100px;top:216px;font-weight:700;font-size:92px;line-height:93px;letter-spacing:-.035em;background:linear-gradient(180deg,#c6c6c6,#f4f6fc);-webkit-background-clip:text;color:transparent}

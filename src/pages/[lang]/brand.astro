@@ -41,7 +41,7 @@ const pencils = Object.entries(fields).map(([k, f]) => ({ k, label: tr(f.label, 
 
 const sections = [
   ['story', T('Story', 'Príbeh')], ['logo', 'Logo'], ['construction', T('Construction', 'Konštrukcia')],
-  ['refinement', T('2027 cut stem', 'Strihaná nožička 2027')], ['variants', T('Variants', 'Varianty')], ['misuse', T('Misuse', 'Nesprávne použitie')],
+  ['refinement', T('2027 speed lines', 'Rýchlostné čiary 2027')], ['variants', T('Variants', 'Varianty')], ['misuse', T('Misuse', 'Nesprávne použitie')],
   ['colour', T('Colour', 'Farby')], ['type', T('Typography', 'Písmo')], ['elements', T('Elements', 'Prvky')],
   ['voice', T('Voice', 'Hlas')], ['applications', T('Applications', 'Aplikácie')], ['downloads', T('Downloads', 'Na stiahnutie')],
 ];
@@ -107,7 +107,7 @@ const downloads = [
   <section class="block" id="logo" aria-labelledby="h-logo">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">02</p><h2 id="h-logo">Logo</h2>
-        <p>{T('The lockup is the wordmark with the two cut-stem i’s in it. Use the lockup wherever there is room; use the mark (the two i’s) alone only where the name is already present or the space is square (favicon, avatar, app icon).', 'Logo je slovné logo s dvoma strihanými písmenami i. Kde je miesto, používaj celé logo; samotný symbol (dve písmená i) len tam, kde je meno už uvedené alebo je priestor štvorcový (favicon, avatar, ikona aplikácie).')}</p></div>
+        <p>{T('The lockup is the wordmark with three speed lines trailing into its two cut-stem i’s. Use the lockup wherever there is room; use the mark (the two i’s) alone only where the name is already present or the space is square (favicon, avatar, app icon).', 'Logo je slovné logo s dvoma strihanými písmenami i. Kde je miesto, používaj celé logo; samotný symbol (dve písmená i) len tam, kde je meno už uvedené alebo je priestor štvorcový (favicon, avatar, ikona aplikácie).')}</p></div>
       <div class="plates">
         <figure class="plate dark-plate"><div class="th-dark"><Logo height={64} label="iairu" /></div><figcaption>{T('Primary lockup on Bench', 'Hlavné logo na pozadí Stôl')}</figcaption></figure>
         <figure class="plate paper-plate"><div class="th-paper"><Logo height={64} label="iairu" /></div><figcaption>{T('Primary lockup on paper', 'Hlavné logo na papieri')}</figcaption></figure>
@@ -119,23 +119,23 @@ const downloads = [
   <section class="block band" id="construction" aria-labelledby="h-construction">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">03</p><h2 id="h-construction">{T('Construction', 'Konštrukcia')}</h2>
-        <p>{T('The logo is 212.43 units wide and 55.24 tall; at 55 px tall one unit is one pixel. The a, r and u are the original letterforms. Only the two i’s are built from parts: a stem, a cut and a cap.', 'Logo má šírku 212,43 jednotky a výšku 55,24; pri výške 55 px je jedna jednotka jeden pixel. Písmená a, r a u sú pôvodné tvary. Zo súčiastok sú postavené len obe i: nožička, odstrih a čiapka.')}</p></div>
+        <p>{T('The logo is 244.43 units wide and 55.24 tall; at 55 px tall one unit is one pixel. The a, r and u are the original letterforms. Only the two i’s and the three speed lines are built from parts.', 'Logo má šírku 244,43 jednotky a výšku 55,24; pri výške 55 px je jedna jednotka jeden pixel. Písmená a, r a u sú pôvodné tvary. Zo súčiastok sú postavené len obe i: nožička, odstrih a čiapka.')}</p></div>
       <figure class="construct">
-        <svg viewBox="-8 -8 330 72" role="img" aria-labelledby="construct-t">
+        <svg viewBox="-8 -8 362 72" role="img" aria-labelledby="construct-t">
           <title id="construct-t">{T('Construction diagram of the iairu logo: cap, cut and stem of the i, with the guide lines at 2, 17, 23 and 53.17', 'Konštrukčný nákres loga iairu: čiapka, odstrih a nožička písmena i s vodiacimi čiarami na 2, 17, 23 a 53,17')}</title>
           <defs><pattern id="u" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="var(--line)" stroke-width=".05"/></pattern></defs>
-          <rect x="-8" y="-8" width="330" height="72" fill="url(#u)"/>
+          <rect x="-8" y="-8" width="362" height="72" fill="url(#u)"/>
           <g class="guides" fill="none" stroke-width=".3">
-            <path d="M-8 2H322M-8 53.17H322" stroke="var(--magenta)"/>
-            <path d="M-8 17H322M-8 23H322" stroke="var(--cyan)" stroke-dasharray="1 1"/>
-            <path d="M0 -8V64M12.34 -8V64" stroke="var(--yellow)" stroke-dasharray="1 1"/>
+            <path d="M-8 2H354M-8 53.17H354" stroke="var(--magenta)"/>
+            <path d="M-8 17H354M-8 23H354" stroke="var(--cyan)" stroke-dasharray="1 1"/>
+            <path d="M32 -8V64M44.34 -8V64" stroke="var(--yellow)" stroke-dasharray="1 1"/>
           </g>
           <g><Logo height={55.24} label="" /></g>
           <g class="lbl" font-size="3.4" fill="var(--soft)">
-            <text x="228" y="3.2">{T('cap top 2', 'vrch čiapky 2')}</text>
-            <text x="228" y="15.6">{T('cap 15 tall, full-round top (r 6.17)', 'čiapka 15 vysoká, plne oblý vrch (r 6,17)')}</text>
-            <text x="228" y="26.4">{T('cut 6 · stem 30.17', 'odstrih 6 · nožička 30,17')}</text>
-            <text x="228" y="52">{T('baseline 53.17 · stem 12.34 wide', 'účiarie 53,17 · nožička 12,34 široká')}</text>
+            <text x="256" y="3.2">{T('cap top 2', 'vrch čiapky 2')}</text>
+            <text x="256" y="15.6">{T('cap 15 tall, full-round top (r 6.17)', 'čiapka 15 vysoká, plne oblý vrch (r 6,17)')}</text>
+            <text x="256" y="26.4">{T('cut 6 · stem 30.17 · lines 3.4 thick', 'odstrih 6 · nožička 30,17')}</text>
+            <text x="256" y="52">{T('baseline 53.17 · stem 12.34 wide', 'účiarie 53,17 · nožička 12,34 široká')}</text>
           </g>
         </svg>
       </figure>
@@ -151,12 +151,12 @@ const downloads = [
           <li>{T('Minimum size: lockup 20 px / 6 mm tall, mark 16 px / 5 mm.', 'Minimálna veľkosť: logo 20 px / 6 mm na výšku, symbol 16 px / 5 mm.')}</li></ul></div>
       </div>
       <figure class="clear">
-        <svg viewBox="-20 -20 252.43 95.24" role="img" aria-labelledby="clear-t"><title id="clear-t">{T('Clear space: 15 units, the height of one cap, around the logo on every side', 'Ochranná zóna: 15 jednotiek, výška jednej čiapky, okolo loga na každej strane')}</title>
-          <rect x="-15" y="-15" width="242.43" height="85.24" fill="none" stroke="var(--magenta)" stroke-width=".5" stroke-dasharray="2 2"/>
-          <rect x="0" y="0" width="212.43" height="55.24" fill="none" stroke="var(--line2)" stroke-width=".4"/>
-          <g fill="color-mix(in srgb, var(--magenta) 18%, transparent)"><rect x="-15" y="-15" width="15" height="85.24"/><rect x="212.43" y="-15" width="15" height="85.24"/><rect x="0" y="-15" width="212.43" height="15"/><rect x="0" y="55.24" width="212.43" height="15"/></g>
+        <svg viewBox="-20 -20 284.43 95.24" role="img" aria-labelledby="clear-t"><title id="clear-t">{T('Clear space: 15 units, the height of one cap, around the logo on every side', 'Ochranná zóna: 15 jednotiek, výška jednej čiapky, okolo loga na každej strane')}</title>
+          <rect x="-15" y="-15" width="274.43" height="85.24" fill="none" stroke="var(--magenta)" stroke-width=".5" stroke-dasharray="2 2"/>
+          <rect x="0" y="0" width="244.43" height="55.24" fill="none" stroke="var(--line2)" stroke-width=".4"/>
+          <g fill="color-mix(in srgb, var(--magenta) 18%, transparent)"><rect x="-15" y="-15" width="15" height="85.24"/><rect x="244.43" y="-15" width="15" height="85.24"/><rect x="0" y="-15" width="244.43" height="15"/><rect x="0" y="55.24" width="244.43" height="15"/></g>
           <g><Logo height={55.24} label="" /></g>
-          <text x="-7.5" y="29" font-size="6" text-anchor="middle" fill="var(--soft)">x</text><text x="106" y="-5.5" font-size="6" text-anchor="middle" fill="var(--soft)">x</text>
+          <text x="-7.5" y="29" font-size="6" text-anchor="middle" fill="var(--soft)">x</text><text x="122" y="-5.5" font-size="6" text-anchor="middle" fill="var(--soft)">x</text>
         </svg>
       </figure>
     </div>
@@ -164,8 +164,8 @@ const downloads = [
 
   <section class="block" id="refinement" aria-labelledby="h-refinement">
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">04</p><h2 id="h-refinement">{T('The 2027 cut stem', 'Strihaná nožička 2027')}</h2>
-        <p>{T('The identity now lives in the name. The 2025 mark was ten spiral arms under a gradient; the 2026 refinement made it three solid arms and an eye. Both were a picture placed next to the letters. The 2027 logo drops the picture: the i’s of the name become the mark, one red cap each.', 'Identita teraz žije v mene. Symbol z roku 2025 tvorilo desať špirálových ramien pod prechodom; úprava 2026 z neho urobila tri plné ramená a oko. Oboje bol obrázok vedľa písmen. Logo 2027 obrázok vynecháva: písmená i v mene sa stávajú symbolom, každé s jednou červenou čiapkou.')}</p></div>
+      <div class="sec-head"><p class="eyebrow">04</p><h2 id="h-refinement">{T('The 2027 speed lines', 'Rýchlostné čiary 2027')}</h2>
+        <p>{T('The identity now lives in the name. The 2025 mark was ten spiral arms under a gradient; the 2026 refinement made it three solid arms and an eye. Both were a picture placed next to the letters. The 2027 logo drops the picture: the i’s of the name become the mark, one red cap each, and three speed lines trail in from the left.', 'Identita teraz žije v mene. Symbol z roku 2025 tvorilo desať špirálových ramien pod prechodom; úprava 2026 z neho urobila tri plné ramená a oko. Oboje bol obrázok vedľa písmen. Logo 2027 obrázok vynecháva: písmená i v mene sa stávajú symbolom, každé s jednou červenou čiapkou.')}</p></div>
       <div class="ba">
         <figure class="plate dark-plate"><img src="/img/brand/legacy/logo-2025.svg" alt={T('The 2025 iairu logo with ten gradient spiral arms', 'Logo iairu z roku 2025 s desiatimi špirálovými ramenami s prechodom')} width="392" height="108" /><figcaption>2025</figcaption></figure>
         <figure class="plate dark-plate"><img src="/img/brand/legacy/logo-2026.svg" alt={T('The 2026 iairu logo with three solid blue arms and an eye', 'Logo iairu z roku 2026 s tromi plnými modrými ramenami a okom')} width="392" height="108" /><figcaption>2026</figcaption></figure>
@@ -317,7 +317,7 @@ const downloads = [
         <figure class="wide"><img src={`/img/brand/og-${lang}.jpg`} alt={T('Share image: iairu logo, “Prompt engineer & maker.” and the list of fields', 'Obrázok na zdieľanie: logo iairu, „Prompt inžinier a maker.“ a zoznam oblastí')} width="1200" height="630" loading="lazy" /><figcaption>{T('Share image: shown when a page is linked on social networks and in chats.', 'Obrázok na zdieľanie: zobrazí sa, keď niekto pošle odkaz na sociálnej sieti alebo v chate.')}</figcaption></figure>
       </div>
       <h3 class="art-h">{T('When the art comes back', 'Keď sa umenie vráti')}</h3>
-      <p class="note">{T('The mark is a construction, not a picture: two stems, each cut once, the upper piece capped in red. Drawn with a brush, cut from paper, embroidered or modelled in Blender, it stays recognisable as long as those rules hold. That is how the identity moves from security back to art without being replaced.', 'Symbol je konštrukcia, nie obrázok: dve nožičky, každá raz prerušená, horný kus v červenej čiapke. Nakreslený štetcom, vystrihnutý z papiera, vyšitý alebo vymodelovaný v Blenderi zostane rozpoznateľný, kým platia tieto pravidlá. Tak sa identita presunie od bezpečnosti späť k umeniu bez toho, aby ju bolo treba nahradiť.')}</p>
+      <p class="note">{T('The mark is a construction, not a picture: two stems, each cut once and capped in red, with three streaks of wind behind them. Drawn with a brush, cut from paper, embroidered or modelled in Blender, it stays recognisable as long as those rules hold. That is how the identity moves from security back to art without being replaced.', 'Symbol je konštrukcia, nie obrázok: dve nožičky, každá raz prerušená, horný kus v červenej čiapke. Nakreslený štetcom, vystrihnutý z papiera, vyšitý alebo vymodelovaný v Blenderi zostane rozpoznateľný, kým platia tieto pravidlá. Tak sa identita presunie od bezpečnosti späť k umeniu bez toho, aby ju bolo treba nahradiť.')}</p>
     </div>
   </section>
 
