@@ -163,21 +163,6 @@ img[data-zoom], a[data-zoom] { cursor: zoom-in; }
 .ftr { border-top-width: 4px !important; border-top-style: double !important; }
 .aion-top { border-width: 4px 0 0 0 !important; border-style: double !important; clip-path: none !important; }
 
-/* shaded main logo: top-lit gradients in the logo colours (defs live in Base.astro). Paper and dark plates use fixed values. */
-:is(.hdr, .hero-logo, #logo) .logo .arms { fill: url(#ia-arms); }
-:is(.hdr, .hero-logo, #logo) .logo .arms path { stroke: rgb(255 255 255 / .6); stroke-width: .5; }
-:is(.hdr, .hero-logo, #logo) .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem); }
-:is(.hdr, .hero-logo, #logo) .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot); }
-:is(.hdr, .hero-logo, #logo) .logo g[stroke="currentColor"] { stroke: url(#ia-ink); }
-body .th-paper .logo .arms { fill: url(#ia-arms-p) !important; }
-body .th-paper .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem-p) !important; }
-body .th-paper .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot-p) !important; }
-body .th-paper .logo g[stroke="currentColor"] { stroke: url(#ia-ink-p) !important; }
-body .th-dark .logo .arms { fill: url(#ia-arms-d) !important; }
-body .th-dark .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem-d) !important; }
-body .th-dark .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot-d) !important; }
-body .th-dark .logo g[stroke="currentColor"] { stroke: url(#ia-ink-d) !important; }
-
 /* top-lit shading across the site, same recipe as the logo */
 /* top-lit shading, taken from the logo: lighter at the top, the true colour in the middle, a blue-tinted foot */
 h1,h2,h3{background-image:linear-gradient(180deg,color-mix(in srgb,var(--ink) 62%,var(--bg)) 0%,var(--ink) 48%,color-mix(in srgb,var(--ink) 68%,var(--blue)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink)}
