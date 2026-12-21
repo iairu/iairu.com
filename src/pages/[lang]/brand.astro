@@ -140,14 +140,14 @@ const sections = [['logo', T('Logo', 'Logo')], ['space', T('Clear space', 'Voľn
   .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.5rem 0 0; }
   .toc a { display: flex; gap: .6rem; padding: .5rem .8rem; text-decoration: none; color: var(--ink); font: 500 .85rem var(--mono); }
   .toc a span { color: var(--red); }
-  .plate { display: flex; align-items: center; justify-content: center; padding: clamp(1.5rem, 5vw, 3.5rem); margin: 0; position: relative; min-height: 190px; border: 1px solid var(--line); }
+  .plate { overflow: hidden; display: flex; align-items: center; justify-content: center; padding: clamp(1.5rem, 5vw, 3.5rem); margin: 0; position: relative; min-height: 190px; border: 1px solid var(--line); }
   .plate img { width: min(100%, 300px); height: auto; }
   .plate.light { background: #fff; } .plate.dark { background: #000; }
   .plate figcaption { position: absolute; left: .8rem; bottom: .6rem; font: 500 .72rem var(--mono); color: var(--soft); }
   .plate.light figcaption { color: rgb(0 0 0 / .6); }
   .cs { display: inline-block; background: #fff; border: 1px dashed #000; padding: calc(min(78vw, 420px) * .0686); }
-  .cs img { width: min(78vw, 420px); height: auto; outline: 1px solid #f2282c; outline-offset: 0; }
-  .sizes { justify-content: flex-start; gap: 2.5rem; align-items: flex-end; }
+  .cs { max-width: 100%; } .cs img { width: min(78vw, 420px); max-width: 100%; height: auto; outline: 1px solid #f2282c; outline-offset: 0; }
+  .sizes { justify-content: flex-start; gap: 2.5rem; align-items: flex-end; flex-wrap: wrap; }
   .sizes img { width: auto; }
   .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); border: 1px solid var(--line); }
   .swatch { padding: 1.4rem; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; }

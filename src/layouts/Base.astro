@@ -15,7 +15,7 @@ import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-no
 // path: this page's path after /<lang>/ (used for the language switch and hreflang)
 const { lang = 'en', title, description = SITE_DESCRIPTION[lang], path = '', crumbs = [], image, imageAlt, noindex = false, type = 'website', modified } = Astro.props;
 const T = ui[lang];
-const full = title ? `${title} · ${person.nick}` : `${person.full}: ${lang === 'sk' ? 'prompt inžinier a maker' : 'prompt engineer & maker'}`;
+const full = title ? `${title} · ${person.nick}` : `iairu: ${lang === 'sk' ? 'prompt inžinier a maker' : 'prompt engineer & maker'} (${person.full})`;
 const desc = seoDesc(description);
 const origin = Astro.site?.origin ?? '';
 const canonical = origin + `/${lang}/${path}`;
