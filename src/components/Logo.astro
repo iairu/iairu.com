@@ -1,15 +1,19 @@
 ---
-// The iairu logo, 2027 "speed lines" (brand book: /en/brand/).
-// Mark: three speed lines trailing into two lowercase i's, each a red rounded cap over a stem with a six-unit cut.
-// Wordmark: i a i r u; the a, r and u are the original letterforms, the i's are the cut stems.
-// The stems and letters follow the surrounding text colour (--ink); the caps are always #f2282c.
-// `mark` renders the two i's alone; an empty `label` hides the logo from assistive tech
-// (use it when the surrounding link or text already names it).
+// The iairu logo (brand book: /en/brand/).
+// Primary: C4, the Japanese wordmark (イ・愛・る set in Yuji Syuku, SIL OFL 1.1) with speed lines and a red stroke on the い.
+// Use it at 28 px tall and up. Below that the logo falls back to S1, the Latin "iairu" with speed lines, which holds up when tiny.
+// `mark` is the い mark (C4) from 20 px up, the S1 two-i mark below that.
+// Ink follows the surrounding text colour (--ink); the red stays #f2282c. An empty `label` hides the logo from assistive tech.
+import { c4Word, c4Mark } from '../data/logo-c4.js';
 const { height = 28, class: cls = '', mark = false, label = 'iairu' } = Astro.props;
-const vb = mark ? '0 2 63.68 51.17' : '0 0 244.43 55.24';
-const w = Math.round((mark ? (height * 63.68) / 51.17 : (height * 244.43) / 55.24) * 10) / 10;
+const c4 = mark ? height >= 20 : height >= 28;
+const art = mark ? c4Mark : c4Word;
+const vb = c4 ? art.vb : mark ? '0 2 63.68 51.17' : '0 0 244.43 55.24';
+const [, , vw, vh] = vb.split(' ').map(Number);
+const w = Math.round(((height * vw) / vh) * 10) / 10;
 ---
 <svg class={`logo ${cls}`} viewBox={vb} height={height} width={w} role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : "true"} focusable="false">
+  {c4 ? <g set:html={art.inner} /> : (<Fragment>
   <g class="streaks"><rect class="ink" x="0" y="24.3" width="26" height="3.4" rx="1.7"/><rect class="ink" x="8" y="33.3" width="18" height="3.4" rx="1.7"/><rect class="ink" x="16" y="42.3" width="10" height="3.4" rx="1.7"/></g>
   <g class="i" transform="translate(32 0)"><path class="cap" d="M0 17V8.17A6.17 6.17 0 0 1 12.34 8.17V17Z"/><rect class="ink" y="23" width="12.34" height="30.17"/></g>
   {mark ? (
@@ -22,6 +26,7 @@ const w = Math.round((mark ? (height * 63.68) / 51.17 : (height * 244.43) / 55.2
       <path class="ink" transform="translate(-4.2 0)" d="M216.851 55.242 C212.126 55.242 208.255 53.817 205.241 50.965 C202.226 48.113 200.637 44.447 200.474 39.965 L200.474 2.078 L212.818 2.078 L212.818 35.565 C212.981 38.254 213.755 40.413 215.14 42.043 C216.526 43.673 218.725 44.569 221.74 44.732 C224.51 44.732 226.996 43.897 229.195 42.226 C231.395 40.556 233.127 38.254 234.39 35.321 C235.653 32.388 236.284 29.088 236.284 25.421 L236.284 2.078 L248.628 2.078 L248.628 53.165 L237.506 53.165 L236.529 41.187 L237.017 43.143 C235.469 46.646 232.882 49.539 229.257 51.82 C225.631 54.102 221.496 55.242 216.851 55.242 Z"/>
     </>
   )}
+</Fragment>)}
 </svg>
 <style>
   .logo { display: block; width: auto; color: var(--ink); overflow: visible; }

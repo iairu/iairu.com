@@ -1,7 +1,8 @@
-// Builds the brand assets from the 2027 "cut stem" logo geometry:
+// Builds the brand assets. Primary logo: C4 (Yuji Syuku outlines, scripts/logo-src, see LICENSE-NOTE.txt) at 28 px and up;
+// the い mark for favicons and app icons; the Latin S1 "speed lines" logo (generated below) for the very smallest uses.
 //   public/img/brand/*.svg, public/favicon.svg, favicon.ico, apple-touch-icon, android-chrome, maskable, OG images.
 // Run: node scripts/make-brand.mjs   (needs `npm ci` for the IBM Plex fonts, and Playwright's Chromium)
-import { writeFileSync, mkdirSync, existsSync, mkdtempSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync, existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -25,11 +26,11 @@ const I = (cap, ink) => `<path d="M0 17V8.17A6.17 6.17 0 0 1 12.34 8.17V17Z" fil
 const W = 244.43, H = 55.24;
 // speed lines: three rounded streaks trailing off the first i (x 0-26). `t` thickens them for tiny sizes.
 const streaks = (ink, t = 3.4) => [[0, 26, 24.3], [8, 18, 33.3], [16, 10, 42.3]].map(([x, w, y]) => `<rect x="${x}" y="${(y + 1.7 - t / 2).toFixed(2)}" width="${w}" height="${t}" rx="${t / 2}" fill="${ink}"/>`).join('');
-const word = (ink, cap = RED) => `${streaks(ink)}<g transform="translate(32 0)">${I(cap, ink)}</g><path transform="translate(11.2 0)" d="${A}" fill="${ink}"/><g transform="translate(124.66 0)">${I(cap, ink)}</g><path transform="translate(-3.91 0)" d="${R}" fill="${ink}"/><path transform="translate(-4.2 0)" d="${U}" fill="${ink}"/>`;
+const wordS1 = (ink, cap = RED) => `${streaks(ink)}<g transform="translate(32 0)">${I(cap, ink)}</g><path transform="translate(11.2 0)" d="${A}" fill="${ink}"/><g transform="translate(124.66 0)">${I(cap, ink)}</g><path transform="translate(-3.91 0)" d="${R}" fill="${ink}"/><path transform="translate(-4.2 0)" d="${U}" fill="${ink}"/>`;
 const MW = 63.68, MY = 2, MH = 51.17; // mark: speed lines + two i's, 7 units apart
 const markG = (ink, cap = RED, t = 3.4) => `${streaks(ink, t)}<g transform="translate(32 0)">${I(cap, ink)}</g><g transform="translate(51.34 0)">${I(cap, ink)}</g>`;
 const svg = (vb, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"${extra}>${body}</svg>\n`;
-const lockup = (ink, cap) => svg(`0 0 ${W} ${H}`, word(ink, cap), ` width="${W * 4}" height="${H * 4}"`);
+const lockup = (ink, cap) => svg(`0 0 ${W} ${H}`, wordS1(ink, cap), ` width="${W * 4}" height="${H * 4}"`);
 const markSvg = (ink, cap) => svg(`0 ${MY} ${MW} ${MH}`, markG(ink, cap));
 // app icon: mark centred on a square; `scale` = mark height as a share of the canvas
 const iconSvg = (size, scale, bg = '#000', ink = '#fff', rx = 0, t = 3.4) => {
@@ -38,16 +39,31 @@ const iconSvg = (size, scale, bg = '#000', ink = '#fff', rx = 0, t = 3.4) => {
   return svg(`0 0 ${size} ${size}`, `<rect width="${size}" height="${size}" rx="${rx}" fill="${bg}"/><g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})">${markG(ink, RED, t)}</g>`, ` width="${size}" height="${size}"`);
 };
 
-const out = (p, s) => writeFileSync(join(pub, p), s);
-out('img/brand/logo.svg', lockup('#000'));        // colour, for light backgrounds
-out('img/brand/logo-w.svg', lockup('#fff'));      // colour, for dark backgrounds
-out('img/brand/logo-black.svg', lockup('#000', '#000'));
-out('img/brand/logo-white.svg', lockup('#fff', '#fff'));
-out('img/brand/mark.svg', markSvg('#000'));
-out('img/brand/mark-w.svg', markSvg('#fff'));
-out('img/brand/app-icon.svg', iconSvg(64, 0.8, '#000', '#fff', 0, 4.6));
+// ---- C4 sources ---------------------------------------------------------------------------------------------
+const src = (n) => readFileSync(join(root, 'scripts/logo-src', `${n}.svg`), 'utf8');
+const parse = (t) => ({ vb: t.match(/viewBox="([^"]+)"/)[1], inner: t.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>.*?<\/title>/, '') });
+const word = parse(src('wordmark-jp-c4-black')), mark = parse(src('mark-i-c4-black')), tile = src('favicon-i-c4-on-black');
+const ink = (inner, c, cap = RED) => inner.replaceAll('#f2282c', '@CAP@').replaceAll('#000', c).replaceAll('@CAP@', cap);
+const [, , ww, wh] = word.vb.split(' ').map(Number), [, , mw, mh] = mark.vb.split(' ').map(Number);
+const c4 = (p, v, inner, c, cap) => out(p, svg(v.vb, ink(inner, c, cap), ` width="${Math.round(v.vb.split(' ')[2] * 4)}" height="${Math.round(v.vb.split(' ')[3] * 4)}"`));
+function out(p, s) { writeFileSync(join(pub, p), s); }
+c4('img/brand/logo.svg', word, word.inner, '#000');          // colour, for light backgrounds
+c4('img/brand/logo-w.svg', word, word.inner, '#fff');        // colour, for dark backgrounds
+c4('img/brand/logo-black.svg', word, word.inner, '#000', '#000');
+c4('img/brand/logo-white.svg', word, word.inner, '#fff', '#fff');
+c4('img/brand/mark.svg', mark, mark.inner, '#000');
+c4('img/brand/mark-w.svg', mark, mark.inner, '#fff');
+// square tile: the い mark centred on black (the supplied favicon tile overflows its canvas, so it is rebuilt here)
+const [mx, my] = mark.vb.split(' ').map(Number);
+const tileSvg = (size, rx = 0, fit = 0.8) => { const k = (64 * fit) / mw; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}"><rect width="64" height="64" rx="${rx}" fill="#000"/><g transform="translate(${((64 - mw * k) / 2 - mx * k).toFixed(2)} ${((64 - mh * k) / 2 - my * k).toFixed(2)}) scale(${k.toFixed(4)})">${ink(mark.inner, '#fff')}</g></svg>`; };
+out('img/brand/app-icon.svg', tileSvg(64, 0, 0.8));
+// Latin S1 (very smallest uses)
+out('img/brand/logo-s1.svg', lockup('#000')); out('img/brand/logo-s1-w.svg', lockup('#fff'));
+out('img/brand/mark-s1.svg', markSvg('#000')); out('img/brand/mark-s1-w.svg', markSvg('#fff'));
 // favicon: adaptive ink, no background
-out('favicon.svg', svg(`0 ${MY} ${MW} ${MH}`, `<style>.i{fill:#000}@media (prefers-color-scheme:dark){.i{fill:#fff}}</style>${markG('#000', RED, 5).replaceAll('fill="#000"', 'class="i"')}`));
+out('favicon.svg', svg(mark.vb, `<style>.i{fill:#000;stroke:#000}@media (prefers-color-scheme:dark){.i{fill:#fff;stroke:#fff}}</style>${mark.inner.replace(/(<path d="[^"]*" )fill="#000" stroke="#000"/g, '$1class="i"')}`));
+// data module for Logo.astro
+writeFileSync(join(root, 'src/data/logo-c4.js'), `// Generated by scripts/make-brand.mjs from scripts/logo-src (C4, Yuji Syuku outlines, SIL OFL 1.1). Do not edit.\nexport const c4Word = ${JSON.stringify({ vb: word.vb, inner: ink(word.inner, 'currentColor') })};\nexport const c4Mark = ${JSON.stringify({ vb: mark.vb, inner: ink(mark.inner, 'currentColor') })};\n`);
 
 // ---- rasters ----------------------------------------------------------------------------------------------
 const browser = await chromium.launch();
@@ -63,14 +79,15 @@ const shot = async (html, w, h, path, opts = {}) => {
   if (path) writeFileSync(path, buf);
   return buf;
 };
-const icon = (size, scale, rx = 0, t = 3.4) => shot(`<body style="margin:0">${iconSvg(size, scale, '#000', '#fff', rx, t)}</body>`, size, size);
-writeFileSync(join(pub, 'apple-touch-icon.png'), await icon(180, 0.76));
-writeFileSync(join(pub, 'android-chrome-192x192.png'), await icon(192, 0.76));
-writeFileSync(join(pub, 'android-chrome-512x512.png'), await icon(512, 0.76));
-writeFileSync(join(brand, 'maskable-512.png'), await icon(512, 0.6)); // inside the 80% safe circle
+// icons: the い tile on black. Full-bleed for apple/android, a rounded tile for the .ico, more padding for maskable.
+const icon = (size, rx = 0, fit = 0.8) => shot(`<body style="margin:0">${tileSvg(size, rx * 64 / size, fit)}</body>`, size, size);
+writeFileSync(join(pub, 'apple-touch-icon.png'), await icon(180));
+writeFileSync(join(pub, 'android-chrome-192x192.png'), await icon(192));
+writeFileSync(join(pub, 'android-chrome-512x512.png'), await icon(512));
+writeFileSync(join(brand, 'maskable-512.png'), await icon(512, 0, 0.56)); // inside the 80% safe circle
 // favicon.ico: 16, 32, 48 as PNG entries; rounded tile so it reads on any tab colour
 const ico = [];
-for (const s of [16, 32, 48]) ico.push({ s, png: await icon(s, 0.84, s * 0.22, s < 48 ? 6.5 : 5) });
+for (const s of [16, 32, 48]) ico.push({ s, png: await icon(s, s * 0.22, 0.86) });
 const dir = Buffer.alloc(6 + 16 * ico.length);
 dir.writeUInt16LE(1, 2); dir.writeUInt16LE(ico.length, 4);
 let off = dir.length;
@@ -92,15 +109,15 @@ const og = (t) => `<!doctype html><meta charset="utf-8">${fonts}<style>
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;position:relative;overflow:hidden;background:linear-gradient(180deg,#232323,#1a1c22);font-family:'IBM Plex Sans Variable','IBM Plex Sans',sans-serif;color:#f4f4f4}
 .frame{position:absolute;inset:16px;border:4px double #393939}
 .mark{position:absolute;right:40px;top:150px;width:340px}
-.logo{position:absolute;left:104px;top:92px;width:346px}
+.logo{position:absolute;left:100px;top:70px;width:420px}
 .bar{position:absolute;left:48px;top:216px;width:12px;height:186px;background:linear-gradient(180deg,#a6c8ff,#4589ff)}
 h1{position:absolute;left:100px;top:216px;font-weight:700;font-size:92px;line-height:93px;letter-spacing:-.035em;background:linear-gradient(180deg,#c6c6c6,#f4f6fc);-webkit-background-clip:text;color:transparent}
 .tag{position:absolute;left:96px;top:513px;font:500 23px 'IBM Plex Mono';letter-spacing:.2em;text-transform:uppercase;color:#78a9ff}
 .fields{position:absolute;left:96px;top:558px;font:400 18px 'IBM Plex Mono';letter-spacing:.16em;text-transform:uppercase;color:#c6c6c6}
 .url{position:absolute;right:96px;top:555px;font:400 22px 'IBM Plex Mono';letter-spacing:.06em;color:#c6c6c6}
 </style><body><div class="frame"></div>
-<svg class="mark" viewBox="0 ${MY} ${MW} ${MH}" xmlns="http://www.w3.org/2000/svg">${markG('#262b36', '#3a1c20')}</svg>
-<svg class="logo" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${word('#f4f4f4')}</svg>
+<svg class="mark" viewBox="${mark.vb}" xmlns="http://www.w3.org/2000/svg">${ink(mark.inner, '#262b36', '#3a1c20')}</svg>
+<svg class="logo" viewBox="${word.vb}" xmlns="http://www.w3.org/2000/svg">${ink(word.inner, '#f4f4f4')}</svg>
 <div class="bar"></div><h1>${t.head}</h1><div class="tag">${t.tag}</div><div class="fields">${t.fields}</div><div class="url">iairu.com</div></body>`;
 for (const [lang, t] of Object.entries(OG)) await shot(og(t), 1200, 630, join(brand, `og-${lang}.jpg`), { type: 'jpeg', quality: 88 });
 
