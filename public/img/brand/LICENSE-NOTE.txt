@@ -1,6 +1,0 @@
-Yuji Syuku outlines (wordmark and i mark)
-Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
-This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
-https://scripts.sil.org/OFL
-SIL Open Font License 1.1: https://openfontlicense.org/ — outlines converted to vector paths are artwork; the font itself must not be sold on its own.
-Source: https://fonts.google.com/specimen/Yuji+Syuku

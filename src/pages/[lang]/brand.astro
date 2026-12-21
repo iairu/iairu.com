@@ -22,7 +22,7 @@ const grade = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : '
 
 const BG = { dark: '#161616', paper: '#ffffff' };
 const signature = [
-  { id: 'logo-red', name: 'Stroke Red', role: T('The right stroke of the い in the logo, and nothing else on the site. Same value on dark and on paper.', 'Pravý ťah písmena い v logu a nič iné na webe. Rovnaká hodnota na tmavom aj na papieri.'), dark: '#f2282c', paper: '#f2282c', carbon: null },
+  { id: 'logo-red', name: 'Half-disc Red', role: T('The half-disc over the first i of the logo, and nothing else on the site. Same value on dark and on paper.', 'Polkruh nad prvým i v logu a nič iné na webe. Rovnaká hodnota na tmavom aj na papieri.'), dark: '#f2282c', paper: '#f2282c', carbon: null },
   { id: 'blue', name: 'Air Blue', role: T('The site colour: links, primary buttons, labels, focus.', 'Farba webu: odkazy, hlavné tlačidlá, popisky, fokus.'), dark: '#78a9ff', paper: '#0f62fe', carbon: 'Blue 40 / Blue 60' },
   { id: 'cobalt', name: 'Cobalt', role: T('The deeper blue under Air Blue: the foot of the label gradients. Never used for text on dark.', 'Hlbšia modrá pod Air Blue: päta prechodov popiskov. Na tmavom pozadí sa nepoužíva na text.'), dark: '#4589ff', paper: '#0043ce', carbon: 'Blue 50 / Blue 70' },
 ];
@@ -41,7 +41,7 @@ const pencils = Object.entries(fields).map(([k, f]) => ({ k, label: tr(f.label, 
 
 const sections = [
   ['story', T('Story', 'Príbeh')], ['logo', 'Logo'], ['construction', T('Construction', 'Konštrukcia')],
-  ['refinement', T('2027 Japanese logo', 'Japonské logo 2027')], ['variants', T('Variants', 'Varianty')], ['misuse', T('Misuse', 'Nesprávne použitie')],
+  ['refinement', T('2027 logo', 'Logo 2027')], ['variants', T('Variants', 'Varianty')], ['misuse', T('Misuse', 'Nesprávne použitie')],
   ['colour', T('Colour', 'Farby')], ['type', T('Typography', 'Písmo')], ['elements', T('Elements', 'Prvky')],
   ['voice', T('Voice', 'Hlas')], ['applications', T('Applications', 'Aplikácie')], ['downloads', T('Downloads', 'Na stiahnutie')],
 ];
@@ -51,20 +51,17 @@ const downloads = [
   ['logo-w.svg', T('Lockup, colour, for dark backgrounds', 'Logo, farebné, na tmavé pozadie')],
   ['logo-black.svg', T('Lockup, one colour, black', 'Logo, jednofarebné, čierne')],
   ['logo-white.svg', T('Lockup, one colour, white', 'Logo, jednofarebné, biele')],
-  ['mark.svg', T('Mark い, colour, for light backgrounds', 'Symbol, farebný, na svetlé pozadie')],
-  ['mark-w.svg', T('Mark い, colour, for dark backgrounds', 'Symbol, farebný, na tmavé pozadie')],
+  ['mark.svg', T('Mark, colour, for light backgrounds', 'Symbol, farebný, na svetlé pozadie')],
+  ['mark-w.svg', T('Mark, colour, for dark backgrounds', 'Symbol, farebný, na tmavé pozadie')],
   ['app-icon.svg', T('App icon, square, on black', 'Ikona aplikácie, štvorec na čiernom pozadí')],
-  ['logo-s1.svg', T('S1 lockup, Latin, for small sizes, light backgrounds', 'Logo S1, latinské, pre malé veľkosti, svetlé pozadie')],
-  ['logo-s1-w.svg', T('S1 lockup, Latin, for small sizes, dark backgrounds', 'Logo S1, latinské, pre malé veľkosti, tmavé pozadie')],
-  ['LICENSE-NOTE.txt', T('Font licence note (Yuji Syuku, SIL OFL 1.1)', 'Licencia písma (Yuji Syuku, SIL OFL 1.1)')],
   ['og-en.jpg', T('Share image 1200 × 630, English', 'Obrázok na zdieľanie 1200 × 630, anglicky')],
   ['og-sk.jpg', T('Share image 1200 × 630, Slovak', 'Obrázok na zdieľanie 1200 × 630, slovensky')],
 ];
 ---
 <Base lang={lang} path="brand/" title={T('Brand book', 'Brand manuál')}
   description={T(
-    'The iairu brand book: the Japanese logo (イ・愛・る with speed lines and one red stroke), IBM Carbon blue, IBM Plex type and a plain, first-person voice. Logo files included.',
-    'Brand manuál iairu: japonské logo (イ・愛・る s rýchlostnými čiarami a jedným červeným ťahom), modrá IBM Carbon, písmo IBM Plex a priamy hlas v prvej osobe. Vrátane súborov loga.'
+    'The iairu brand book: the black, white and red logo, IBM Carbon blue, IBM Plex type and a plain, first-person voice. Logo files included.',
+    'Brand manuál iairu: logo v čiernej, bielej a červenej, modrá IBM Carbon, písmo IBM Plex a priamy hlas v prvej osobe. Vrátane súborov loga.'
   )}
   image={`/img/brand/og-${lang}.jpg`}
   crumbs={[{ label: T('Brand book', 'Brand manuál') }]}>
@@ -90,8 +87,8 @@ const downloads = [
         <p class="eyebrow">01</p>
         <h2 id="h-story">{T('“i air you”', '„i air you“')}</h2>
         <p>{T(
-          '“iairu” is read as “i air you” and has been my handle since school. The logo writes the name in Japanese: い (i), 愛 (ai, love) and る (ru), in a brush hand, with three speed lines trailing in from the left. The right stroke of the い is red, the only colour in the mark. It is the brand promise: one challenge at a time, followed until it works.',
-          '„iairu“ sa číta ako „i air you“ a je to moja prezývka od školy. Logo zapisuje meno po japonsky: い (i), 愛 (ai, láska) a る (ru), štetcovým písmom, s tromi rýchlostnými čiarami, ktoré sa tiahnu zľava. Pravý ťah písmena い je červený, jediná farba v symbole. Je to sľub značky: jedna výzva naraz, dotiahnutá, kým nefunguje.'
+          '“iairu” is read as “i air you” and has been my handle since school. The logo is the name in lowercase with one red half-disc over the first i, cut from a circle like the quarter-arcs that make the other letters. Black, white and one red: bold, plain, and easy to spot. The red half-disc is the brand promise: one challenge at a time, followed until it works.',
+          '„iairu“ sa číta ako „i air you“ a je to moja prezývka od školy. Logo je meno malými písmenami s jedným červeným polkruhom nad prvým i, vystrihnutým z kruhu ako štvrťoblúky, z ktorých sú ostatné písmená. Čierna, biela a jedna červená: odvážne, jednoducho a dobre viditeľné. Červený polkruh je sľub značky: jedna výzva naraz, dotiahnutá, kým nefunguje.'
         )}</p>
         <p>{T('Positioning:', 'Pozícia:')} <strong>{T('“The challenge picks the craft. I finish it.”', '„Výzva si vyberie remeslo. Ja ju dokončím.“')}</strong></p>
         <p>{T('Role line:', 'Rola:')} <span class="mono">{tr(person.role, lang)}</span></p>
@@ -110,59 +107,55 @@ const downloads = [
   <section class="block" id="logo" aria-labelledby="h-logo">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">02</p><h2 id="h-logo">Logo</h2>
-        <p>{T('The logo is the name in Japanese, イ・愛・る, with speed lines. Use it at 28 px tall and up. The い on its own is the mark for favicons, avatars and app icons. Below 28 px, and for the very smallest uses, switch to S1, the same speed lines with Latin “iairu”.', 'Logo je meno po japonsky, イ・愛・る, s rýchlostnými čiarami. Používaj ho od výšky 28 px. Samotné い je symbol pre favicony, avatary a ikony aplikácií. Pod 28 px a pre úplne najmenšie použitia prepni na S1, rovnaké rýchlostné čiary s latinským „iairu“.')}</p></div>
+        <p>{T('The logo is one lockup: the lowercase wordmark with a red half-disc over the first i. Use it wherever there is room. The mark, the first i with its half-disc plus the arcs of the second, is for square spaces such as the favicon, avatar and app icon.', 'Logo je jeden celok: slovné logo malými písmenami s červeným polkruhom nad prvým i. Používaj ho všade, kde je miesto. Symbol, prvé i s polkruhom a oblúky druhého, je pre štvorcové priestory ako favicon, avatar a ikona aplikácie.')}</p></div>
       <div class="plates">
         <figure class="plate dark-plate"><div class="th-dark"><Logo height={64} label="iairu" /></div><figcaption>{T('Primary lockup on Bench', 'Hlavné logo na pozadí Stôl')}</figcaption></figure>
         <figure class="plate paper-plate"><div class="th-paper"><Logo height={64} label="iairu" /></div><figcaption>{T('Primary lockup on paper', 'Hlavné logo na papieri')}</figcaption></figure>
-        <figure class="plate dark-plate sq"><div class="th-dark"><Logo height={96} mark label={T('iairu mark', 'symbol iairu')} /></div><figcaption>{T('Mark (い)', 'Symbol (い)')}</figcaption></figure>
-        <figure class="plate dark-plate"><div class="th-dark"><Logo height={27} label="iairu" /></div><figcaption>{T('S1 · below 28 px', 'S1 · pod 28 px')}</figcaption></figure>
+        <figure class="plate dark-plate sq"><div class="th-dark"><Logo height={96} mark label={T('iairu mark', 'symbol iairu')} /></div><figcaption>{T('Mark', 'Symbol')}</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="block band" id="construction" aria-labelledby="h-construction">
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">03</p><h2 id="h-construction">{T('Construction, sizes and licence', 'Konštrukcia, veľkosti a licencia')}</h2>
-        <p>{T('The logo is drawn, not typeset: the three characters are outlines of the Yuji Syuku brush face, converted to paths, and the speed lines are three tapered strokes. Use the supplied files; never retype it.', 'Logo je nakreslené, nie vysádzané: tri znaky sú obrysy štetcového písma Yuji Syuku prevedené na krivky a rýchlostné čiary sú tri zúžené ťahy. Používaj dodané súbory, nikdy ho neprepisuj.')}</p></div>
+      <div class="sec-head"><p class="eyebrow">03</p><h2 id="h-construction">{T('Anatomy, clear space and size', 'Anatómia, ochranná zóna a veľkosť')}</h2>
+        <p>{T('Everything is built from circles: the half-disc, the quarter-arcs of the two i’s and the round a, r and u. Use the supplied files and never redraw the logo.', 'Všetko je postavené z kruhov: polkruh, štvrťoblúky oboch písmen i a okrúhle a, r a u. Používaj dodané súbory a logo nikdy neprekresľuj.')}</p></div>
       <div class="specs">
+        <div><h3>{T('Half-disc', 'Polkruh')}</h3><ul>
+          <li>{T('A solid half-disc in #f2282c over the first i. It is the only coloured element.', 'Plný polkruh v #f2282c nad prvým i. Je to jediný farebný prvok.')}</li>
+          <li>{T('It reads as the dot of the i and as the sun rising over the word.', 'Číta sa ako bodka nad i aj ako slnko vychádzajúce nad slovom.')}</li></ul></div>
         <div><h3>{T('Wordmark', 'Slovné logo')}</h3><ul>
-          <li>{T('Read left to right: い (i), 愛 (ai, love), る (ru). Together they say “i-ai-ru”.', 'Číta sa zľava doprava: い (i), 愛 (ai, láska), る (ru). Spolu hovoria „i-ai-ru“.')}</li>
-          <li>{T('Letters and speed lines take the surrounding text colour. The right stroke of the い is always #f2282c.', 'Znaky a rýchlostné čiary preberajú farbu okolitého textu. Pravý ťah písmena い je vždy #f2282c.')}</li></ul></div>
-        <div><h3>{T('Which version where', 'Ktorá verzia kde')}</h3><ul>
-          <li>{T('Wordmark C4: 28 px tall and up (about 88 px wide).', 'Slovné logo C4: od výšky 28 px (asi 88 px na šírku).')}</li>
-          <li>{T('Mark い: favicon, avatar, app icon, and any square space.', 'Symbol い: favicon, avatar, ikona aplikácie a každý štvorcový priestor.')}</li>
-          <li>{T('S1, Latin “iairu” with speed lines: below 28 px and for the very smallest uses.', 'S1, latinské „iairu“ s rýchlostnými čiarami: pod 28 px a pre úplne najmenšie použitia.')}</li></ul></div>
+          <li>{T('Lowercase letters in one flat colour: black on light, white on dark. The letterforms are fixed.', 'Malé písmená v jednej plnej farbe: čierna na svetlom, biela na tmavom. Tvary písmen sú pevné.')}</li>
+          <li>{T('Proportions are fixed at about 4.5 : 1, width to height. Never separate or rearrange the parts.', 'Proporcie sú pevné, približne 4,5 : 1 (šírka k výške). Časti nikdy neoddeľuj ani nepreusporadúvaj.')}</li></ul></div>
         <div><h3>{T('Clear space & size', 'Ochranná zóna a veľkosť')}</h3><ul>
-          <li>{T('Clear space on every side: x, one third of the logo height.', 'Ochranná zóna na každej strane: x, tretina výšky loga.')}</li>
-          <li>{T('Minimum size: wordmark 28 px / 8 mm tall; S1 lockup 16 px; mark い 20 px, below that use the S1 mark.', 'Minimálna veľkosť: slovné logo 28 px / 8 mm na výšku; logo S1 16 px; symbol い 20 px, pod tým použi symbol S1.')}</li></ul></div>
+          <li>{T('Clear space on every side: x, the height of the half-disc.', 'Ochranná zóna na každej strane: x, výška polkruhu.')}</li>
+          <li>{T('Minimum size: lockup 20 px / 6 mm tall, mark 16 px / 5 mm.', 'Minimálna veľkosť: logo 20 px / 6 mm na výšku, symbol 16 px / 5 mm.')}</li></ul></div>
       </div>
       <figure class="clear">
-        <svg viewBox="-24 -24 230.7 105.49" role="img" aria-labelledby="clear-t"><title id="clear-t">{T('Clear space: one third of the logo height on every side', 'Ochranná zóna: tretina výšky loga na každej strane')}</title>
-          <rect x="-19" y="-19" width="220.7" height="95.49" fill="none" stroke="var(--magenta)" stroke-width=".5" stroke-dasharray="2 2"/>
-          <rect x="0" y="0" width="182.7" height="57.49" fill="none" stroke="var(--line2)" stroke-width=".4"/>
-          <g fill="color-mix(in srgb, var(--magenta) 18%, transparent)"><rect x="-19" y="-19" width="19" height="95.49"/><rect x="182.7" y="-19" width="19" height="95.49"/><rect x="0" y="-19" width="182.7" height="19"/><rect x="0" y="57.49" width="182.7" height="19"/></g>
-          <g><Logo height={57.49} label="" /></g>
-          <text x="-9.5" y="31" font-size="7" text-anchor="middle" fill="var(--soft)">x</text><text x="91" y="-7" font-size="7" text-anchor="middle" fill="var(--soft)">x</text>
+        <svg viewBox="-24 -24 297.6 103.24" role="img" aria-labelledby="clear-t"><title id="clear-t">{T('Clear space: the height of the half-disc on every side', 'Ochranná zóna: výška polkruhu na každej strane')}</title>
+          <rect x="-17" y="-17" width="282.6" height="89.24" fill="none" stroke="var(--magenta)" stroke-width=".5" stroke-dasharray="2 2"/>
+          <rect x="0" y="0" width="248.63" height="55.24" fill="none" stroke="var(--line2)" stroke-width=".4"/>
+          <g fill="color-mix(in srgb, var(--magenta) 18%, transparent)"><rect x="-17" y="-17" width="17" height="89.24"/><rect x="248.63" y="-17" width="17" height="89.24"/><rect x="0" y="-17" width="248.63" height="17"/><rect x="0" y="55.24" width="248.63" height="17"/></g>
+          <g><Logo height={55.24} label="" /></g>
+          <text x="-8.5" y="30" font-size="7" text-anchor="middle" fill="var(--soft)">x</text><text x="124" y="-6.5" font-size="7" text-anchor="middle" fill="var(--soft)">x</text>
         </svg>
       </figure>
-      <p class="note"><strong>{T('Font licence.', 'Licencia písma.')}</strong> {T('The wordmark and the mark are outlines of Yuji Syuku, copyright 2021 The Yuji Project Authors, licensed under the SIL Open Font License 1.1 (openfontlicense.org). Outlines converted to vector paths are artwork and may be used freely; the font itself must not be sold on its own. Source: Google Fonts, Yuji Syuku.', 'Slovné logo aj symbol sú obrysy písma Yuji Syuku, copyright 2021 The Yuji Project Authors, licencované pod SIL Open Font License 1.1 (openfontlicense.org). Obrysy prevedené na vektorové krivky sú grafika a možno ich voľne používať; samotné písmo sa nesmie predávať samostatne. Zdroj: Google Fonts, Yuji Syuku.')} <a href="/img/brand/LICENSE-NOTE.txt">LICENSE-NOTE.txt</a></p>
-      <p class="note">{T('The hiragana and kanji shapes have not yet been checked by a native speaker.', 'Tvary hiragany a kandži ešte neskontroloval rodený hovorca.')}</p>
     </div>
   </section>
 
   <section class="block" id="refinement" aria-labelledby="h-refinement">
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">04</p><h2 id="h-refinement">{T('The 2027 Japanese logo', 'Japonské logo 2027')}</h2>
-        <p>{T('The identity now lives in the name, written in brush: い 愛 る. The 2025 mark was ten spiral arms under a gradient and the 2026 refinement made it three solid arms and an eye. Both were a picture placed next to Latin letters. The 2027 logo drops the picture and the Latin letters at normal sizes.', 'Identita teraz žije v mene, napísanom štetcom: い 愛 る. Symbol z roku 2025 tvorilo desať špirálových ramien pod prechodom a úprava 2026 z neho urobila tri plné ramená a oko. Oboje bol obrázok vedľa latinských písmen. Logo 2027 vynecháva obrázok aj latinské písmená v bežných veľkostiach.')}</p></div>
+      <div class="sec-head"><p class="eyebrow">04</p><h2 id="h-refinement">{T('The 2027 logo', 'Logo 2027')}</h2>
+        <p>{T('The identity now lives in the name itself. The 2025 mark was ten spiral arms under a gradient and the 2026 refinement made it three solid arms and an eye. Both were a picture placed next to the letters. The 2027 logo drops the picture: the letters are the mark, and one red half-disc is the signal.', 'Identita teraz žije v samotnom mene. Symbol z roku 2025 tvorilo desať špirálových ramien pod prechodom a úprava 2026 z neho urobila tri plné ramená a oko. Oboje bol obrázok vedľa písmen. Logo 2027 obrázok vynecháva: písmená sú symbol a jeden červený polkruh je signál.')}</p></div>
       <div class="ba">
         <figure class="plate dark-plate"><img src="/img/brand/legacy/logo-2025.svg" alt={T('The 2025 iairu logo with ten gradient spiral arms', 'Logo iairu z roku 2025 s desiatimi špirálovými ramenami s prechodom')} width="392" height="108" /><figcaption>2025</figcaption></figure>
         <figure class="plate dark-plate"><img src="/img/brand/legacy/logo-2026.svg" alt={T('The 2026 iairu logo with three solid blue arms and an eye', 'Logo iairu z roku 2026 s tromi plnými modrými ramenami a okom')} width="392" height="108" /><figcaption>2026</figcaption></figure>
         <figure class="plate dark-plate"><div class="th-dark"><Logo height={64} /></div><figcaption>2027</figcaption></figure>
       </div>
       <ul class="changes">
-        <li><strong>{T('Maelstrom mark → the name in brush.', 'Symbol víru → meno štetcom.')}</strong> {T('The mark and the wordmark are one drawing, and the い alone is the mark.', 'Symbol a slovné logo sú jedna kresba a samotné い je symbol.')}</li>
-        <li><strong>{T('Blue arms and cobalt eye → one red stroke.', 'Modré ramená a kobaltové oko → jeden červený ťah.')}</strong> {T('Characters and speed lines take the surrounding text colour; the stroke is always #f2282c, and red appears nowhere else in the logo.', 'Znaky a rýchlostné čiary preberajú farbu okolitého textu; ťah je vždy #f2282c a červená sa v logu nikde inde nevyskytuje.')}</li>
-        <li><strong>{T('Two sizes of the idea.', 'Dve veľkosti nápadu.')}</strong> {T('Brush strokes fall apart when tiny, so below 28 px the Latin S1 takes over with the same speed lines.', 'Ťahy štetca sa v malej veľkosti rozpadnú, preto pod 28 px preberá úlohu latinské S1 s rovnakými rýchlostnými čiarami.')}</li>
+        <li><strong>{T('Maelstrom mark → the name itself.', 'Symbol víru → samotné meno.')}</strong> {T('The wordmark is the logo, so it reads as “iairu” at any size.', 'Slovné logo je logo, takže sa číta ako „iairu“ v každej veľkosti.')}</li>
+        <li><strong>{T('Blue arms and cobalt eye → black, white and one red.', 'Modré ramená a kobaltové oko → čierna, biela a jedna červená.')}</strong> {T('Letters take the surrounding text colour; the half-disc is always #f2282c, and red appears nowhere else in the logo.', 'Písmená preberajú farbu okolitého textu; polkruh je vždy #f2282c a červená sa v logu nikde inde nevyskytuje.')}</li>
+        <li><strong>{T('Bold and original.', 'Odvážne a originálne.')}</strong> {T('Quarter-arcs and a half-disc cut from circles make letters nobody else has.', 'Štvrťoblúky a polkruh vystrihnuté z kruhov tvoria písmená, aké nemá nikto iný.')}</li>
         <li><strong>{T('No gradients, no motion.', 'Žiadne prechody, žiaden pohyb.')}</strong> {T('Every part is one flat fill, so the logo prints in one colour. The hover turn of the old arms is gone.', 'Každá časť je jedna plná výplň, takže sa logo tlačí jednou farbou. Otočenie ramien pri prechode myšou zmizlo.')}</li>
       </ul>
     </div>
@@ -176,7 +169,6 @@ const downloads = [
         <figure class="plate" style="background:#161616"><img src="/img/brand/logo-w.svg" alt="" width="240" height="66" loading="lazy" /><figcaption>{T('Colour · dark', 'Farebné · tmavé')}</figcaption></figure>
         <figure class="plate" style="background:#fff"><img src="/img/brand/logo.svg" alt="" width="240" height="66" loading="lazy" /><figcaption>{T('Colour · light', 'Farebné · svetlé')}</figcaption></figure>
         <figure class="plate" style="background:#fff"><img src="/img/brand/logo-black.svg" alt="" width="240" height="66" loading="lazy" /><figcaption>{T('One colour · black', 'Jednofarebné · čierne')}</figcaption></figure>
-        <figure class="plate" style="background:#161616"><img src="/img/brand/logo-s1-w.svg" alt="" width="240" height="54" loading="lazy" /><figcaption>{T('S1 · small sizes', 'S1 · malé veľkosti')}</figcaption></figure>
         <figure class="plate" style="background:#0f62fe"><img src="/img/brand/logo-white.svg" alt="" width="240" height="66" loading="lazy" /><figcaption>{T('One colour · white (on Air Blue)', 'Jednofarebné · biele (na Air Blue)')}</figcaption></figure>
       </div>
     </div>
@@ -188,7 +180,7 @@ const downloads = [
         <p>{T('The logo is a drawing with fixed proportions. If a layout needs one of these, the layout is wrong, not the logo.', 'Logo je kresba s pevnými proporciami. Ak rozloženie potrebuje niečo z tohto, chyba je v rozložení, nie v logu.')}</p></div>
       <ul class="donts">
         <li><div class="plate dark-plate"><div class="th-dark" style="transform:scaleX(1.45)"><Logo height={40} label="" /></div></div><p>{T('Don’t stretch or squash it.', 'Nenaťahuj ho ani nestláčaj.')}</p></li>
-        <li><div class="plate dark-plate"><div class="th-dark" style="--ink:#ff7eb6"><Logo height={40} label="" /></div></div><p>{T('Don’t recolour the characters, and keep the stroke red.', 'Neprefarbuj znaky a nechaj ťah červený.')}</p></li>
+        <li><div class="plate dark-plate"><div class="th-dark" style="--ink:#ff7eb6"><Logo height={40} label="" /></div></div><p>{T('Don’t recolour the letters, and keep the half-disc red.', 'Neprefarbuj písmená a nechaj polkruh červený.')}</p></li>
         <li><div class="plate dark-plate"><div class="th-dark" style="filter:drop-shadow(3px 4px 2px #000) drop-shadow(0 0 8px #f2282c)"><Logo height={40} label="" /></div></div><p>{T('Don’t add shadows, glows or bevels.', 'Nepridávaj tiene, žiaru ani skosenie.')}</p></li>
         <li><div class="plate dark-plate"><div class="th-dark" style="transform:rotate(-12deg)"><Logo height={40} label="" /></div></div><p>{T('Don’t rotate or animate the logo.', 'Neotáčaj ani neanimuj logo.')}</p></li>
         <li><div class="plate busy"><div class="th-paper"><Logo height={40} label="" /></div></div><p>{T('Don’t place it on busy images without a plate.', 'Neumiestňuj ho na rušné obrázky bez podkladu.')}</p></li>
@@ -224,7 +216,7 @@ const downloads = [
         ))}
       </div>
       <h3>{T('Field pencils', 'Farbičky oblastí')}</h3>
-      <p class="note">{T('Six Carbon colours tag which discipline a project belongs to: card bars, tag outlines, chip selection. They never fill a page and never touch the logo. In the art chapter to come, magenta and teal take the lead the way blue does now, while the logo keeps its one red stroke.', 'Šesť farieb Carbon označuje, do ktorej disciplíny projekt patrí: pásiky kariet, obrysy štítkov, výber filtrov. Nikdy nevypĺňajú stránku a nikdy sa nedotýkajú loga. V nadchádzajúcej umeleckej kapitole prevezme vedenie magenta a tyrkysová tak, ako teraz modrá, ale logo si ponechá jeden červený ťah.')}</p>
+      <p class="note">{T('Six Carbon colours tag which discipline a project belongs to: card bars, tag outlines, chip selection. They never fill a page and never touch the logo. In the art chapter to come, magenta and teal take the lead the way blue does now, while the logo keeps its one red half-disc.', 'Šesť farieb Carbon označuje, do ktorej disciplíny projekt patrí: pásiky kariet, obrysy štítkov, výber filtrov. Nikdy nevypĺňajú stránku a nikdy sa nedotýkajú loga. V nadchádzajúcej umeleckej kapitole prevezme vedenie magenta a tyrkysová tak, ako teraz modrá, ale logo si ponechá jeden červený polkruh.')}</p>
       <div class="swatches pencils">
         {pencils.map((c) => (
           <div class={`sw c-${c.color}`}>
@@ -301,12 +293,12 @@ const downloads = [
       <div class="sec-head"><p class="eyebrow">11</p><h2 id="h-applications">{T('Applications', 'Aplikácie')}</h2>
         <p>{T('Where the identity shows up outside the page itself.', 'Kde sa identita objavuje mimo samotnej stránky.')}</p></div>
       <div class="apps">
-        <figure><div class="tab-mock"><img src="/favicon.svg" alt="" width="16" height="16" /><span>iairu · Ondrej Špánik</span></div><figcaption>{T('Favicon: the い alone; it switches to black on light systems, the red stroke stays red.', 'Favicon: samotné い; na svetlých systémoch sa prepne na čierne, červený ťah zostáva červený.')}</figcaption></figure>
-        <figure><img class="appicon" src="/android-chrome-192x192.png" alt={T('iairu app icon', 'Ikona aplikácie iairu')} width="96" height="96" loading="lazy" /><figcaption>{T('App icon: the い on black, 10% padding; the maskable version has 22%.', 'Ikona aplikácie: い na čiernom pozadí, 10 % okraj; maskovateľná verzia 22 %.')}</figcaption></figure>
+        <figure><div class="tab-mock"><img src="/favicon.svg" alt="" width="16" height="16" /><span>iairu · Ondrej Špánik</span></div><figcaption>{T('Favicon: the mark alone; it switches to black on light systems, the half-disc stays red.', 'Favicon: samotný symbol; na svetlých systémoch sa prepne na čierne, polkruh zostáva červený.')}</figcaption></figure>
+        <figure><img class="appicon" src="/android-chrome-192x192.png" alt={T('iairu app icon', 'Ikona aplikácie iairu')} width="96" height="96" loading="lazy" /><figcaption>{T('App icon: the mark on black, 13% padding; the maskable version has 25%.', 'Ikona aplikácie: symbol na čiernom pozadí, 13 % okraj; maskovateľná verzia 25 %.')}</figcaption></figure>
         <figure class="wide"><img src={`/img/brand/og-${lang}.jpg`} alt={T('Share image: iairu logo, “Prompt engineer & maker.” and the list of fields', 'Obrázok na zdieľanie: logo iairu, „Prompt inžinier a maker.“ a zoznam oblastí')} width="1200" height="630" loading="lazy" /><figcaption>{T('Share image: shown when a page is linked on social networks and in chats.', 'Obrázok na zdieľanie: zobrazí sa, keď niekto pošle odkaz na sociálnej sieti alebo v chate.')}</figcaption></figure>
       </div>
       <h3 class="art-h">{T('When the art comes back', 'Keď sa umenie vráti')}</h3>
-      <p class="note">{T('The mark is a drawing, not a picture: a brush い with one red stroke and a gust behind it. Drawn with a brush, cut from paper, embroidered or modelled in Blender, it stays recognisable as long as those rules hold. That is how the identity moves from security back to art without being replaced.', 'Symbol je konštrukcia, nie obrázok: dve nožičky, každá raz prerušená, horný kus v červenej čiapke. Nakreslený štetcom, vystrihnutý z papiera, vyšitý alebo vymodelovaný v Blenderi zostane rozpoznateľný, kým platia tieto pravidlá. Tak sa identita presunie od bezpečnosti späť k umeniu bez toho, aby ju bolo treba nahradiť.')}</p>
+      <p class="note">{T('The mark is a construction, not a picture: circles cut into arcs, with one red half-disc. Drawn with a brush, cut from paper or modelled in Blender, it stays recognisable as long as those rules hold. Drawn with a brush, cut from paper, embroidered or modelled in Blender, it stays recognisable as long as those rules hold. That is how the identity moves from security back to art without being replaced.', 'Symbol je konštrukcia, nie obrázok: kruhy rozrezané na oblúky s jedným červeným polkruhom. Nakreslený štetcom, vystrihnutý z papiera, vyšitý alebo vymodelovaný v Blenderi zostane rozpoznateľný, kým platia tieto pravidlá. Tak sa identita presunie od bezpečnosti späť k umeniu bez toho, aby ju bolo treba nahradiť.')}</p>
     </div>
   </section>
 
