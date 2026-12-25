@@ -2,12 +2,14 @@
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 
-/* The night workbench on IBM Carbon colours: IBM blue is the primary voice, a deeper cobalt blue
-   the structural one, over neutral-gray surfaces. Six Carbon field hues tag each discipline. */
+/* iairu 2027: three colours only. Black and white carry everything, red (#f2282c) is the single accent.
+   Greys are black or white at reduced opacity; strokes are thin and semi-transparent. The old hue
+   variables stay as names so components keep working, but all of them resolve to red, white or black. */
 :root {
-  --bg: #161616; --bg2: #262626; --bg3: #393939; --ink: #f4f4f4; --soft: #c6c6c6; --line: #393939; --line2: #525252;
-  --blue: #78a9ff; --cobalt: #4589ff; --magenta: #ff7eb6; --cyan: #33b1ff; --teal: #3ddbd9; --yellow: #f1c21b;
-  --on-accent: #001141; --focus: #78a9ff; --margin-shade: rgb(0 0 0 / .32);
+  --red: #f2282c;
+  --bg: #000000; --bg2: #0b0b0b; --bg3: #161616; --ink: #ffffff; --soft: rgb(255 255 255 / .68); --line: rgb(255 255 255 / .16); --line2: rgb(255 255 255 / .3); --outline: rgb(255 255 255 / .24);
+  --accent: #f2282c; --accent-fill: #f2282c;
+  --on-accent: #ffffff; --focus: #f2282c; --margin-shade: rgb(255 255 255 / .02);
   --shadow: 0 18px 40px -22px rgb(0 0 0 / .9);
   --font: 'IBM Plex Sans Variable', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -16,10 +18,10 @@
   color-scheme: dark;
 }
 :root[data-theme='light'] {
-  --bg: #ffffff; --bg2: #f4f4f4; --bg3: #e0e0e0; --ink: #161616; --soft: #525252; --line: #e0e0e0; --line2: #a8a8a8;
-  --blue: #0f62fe; --cobalt: #0043ce; --magenta: #d02670; --cyan: #0072c3; --teal: #005d5d; --yellow: #8a6a00;
-  --on-accent: #ffffff; --focus: #0f62fe; --margin-shade: rgb(0 0 0 / .05);
-  --shadow: 0 16px 34px -22px rgb(20 30 40 / .4);
+  --bg: #ffffff; --bg2: #f6f6f6; --bg3: #ececec; --ink: #000000; --soft: rgb(0 0 0 / .64); --line: rgb(0 0 0 / .14); --line2: rgb(0 0 0 / .28); --outline: rgb(0 0 0 / .22);
+  --accent: #000000; --accent-fill: #f2282c;
+  --on-accent: #ffffff; --focus: #f2282c; --margin-shade: rgb(0 0 0 / .02);
+  --shadow: 0 16px 34px -22px rgb(0 0 0 / .3);
   color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -49,16 +51,16 @@ h1 { font-size: clamp(2.5rem, 1.4rem + 5vw, 5.2rem); font-weight: 700; letter-sp
 h2 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.8rem); }
 h3 { font-size: clamp(1.15rem, 1.05rem + .5vw, 1.45rem); line-height: 1.2; }
 p { margin: 0 0 1em; text-wrap: pretty; }
-a { color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
-::selection { background: var(--blue); color: var(--on-accent); }
-html { scrollbar-color: var(--line2) var(--bg); caret-color: var(--blue); }
+::selection { background: var(--accent); color: var(--on-accent); }
+html { scrollbar-color: var(--line2) var(--bg); caret-color: var(--red); }
 .icon { display: inline-block; vertical-align: -.12em; flex: none; }
 code, kbd { font-family: var(--mono); font-size: .9em; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--blue); color: var(--on-accent); padding: .6rem 1rem; z-index: 300; font-weight: 600; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: .6rem 1rem; z-index: 300; font-weight: 600; }
 .skip:focus { left: 8px; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
 .narrow { width: min(100% - 2 * var(--gutter), 780px); margin-inline: auto; }
@@ -73,8 +75,8 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
 .split { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: center; }
 
 /* field colour hooks */
-.c-blue { --c: var(--blue); } .c-cobalt { --c: var(--cobalt); } .c-magenta { --c: var(--magenta); }
-.c-cyan { --c: var(--cyan); } .c-teal { --c: var(--teal); } .c-yellow { --c: var(--yellow); }
+.c-blue { --c: var(--accent); } .c-cobalt { --c: var(--accent-fill); } .c-magenta { --c: var(--accent-fill); }
+.c-cyan { --c: var(--ink); } .c-teal { --c: var(--soft); } .c-yellow { --c: var(--accent-fill); }
 
 /* buttons: base sizing and colours; frame, shading and hover glow are set further down */
 .btn {
@@ -84,10 +86,10 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
   border-radius: 2px; transition: background-color .15s, border-color .15s, color .15s;
 }
 .btn:hover { --bg-b: color-mix(in srgb, var(--ink) 82%, var(--bg)); text-decoration: none; }
-.btn.primary { --bg-b: var(--blue); --fg-b: var(--on-accent); --bd-b: var(--blue); }
-.btn.primary:hover { --bg-b: color-mix(in srgb, var(--blue) 80%, var(--ink)); --bd-b: var(--bg-b); }
+.btn.primary { --bg-b: var(--accent); --fg-b: var(--on-accent); --bd-b: var(--accent); }
+.btn.primary:hover { --bg-b: color-mix(in srgb, var(--accent) 80%, var(--ink)); --bd-b: var(--bg-b); }
 .btn.ghost { --bg-b: transparent; --fg-b: var(--ink); --bd-b: var(--line2); }
-.btn.ghost:hover { --fg-b: var(--ink); --bg-b: var(--bg3); --bd-b: var(--blue); }
+.btn.ghost:hover { --fg-b: var(--ink); --bg-b: var(--bg3); --bd-b: var(--accent); }
 .btn.sm { min-height: 38px; padding: .55em .85em; font-size: .85rem; }
 
 /* chips and tags */
@@ -95,7 +97,7 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
 .tag.lang { font: 500 .72rem/1 var(--mono); }
 .tag.lang::before { content: ''; width: .6em; height: .6em; background: currentColor; border-radius: 50%; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-.star { color: var(--yellow); }
+.star { color: var(--accent-fill); }
 
 /* prose for markdown docs */
 .prose { max-width: 78ch; }
@@ -111,100 +113,69 @@ code, kbd { font-family: var(--mono); font-size: .9em; }
 .prose th { background: var(--bg3); font-weight: 600; font-size: .9rem; }
 .prose img { max-width: 100%; height: auto; }
 .prose a:has(> img) { display: inline-block; padding-block: 2px; } /* README badges: 24px targets */
-[data-theme="light"] a code { color: var(--cobalt); } /* link blue on the code well is under 4.5:1 in light */
+[data-theme="light"] a code { color: var(--accent-fill); } /* link blue on the code well is under 4.5:1 in light */
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
 
-/* Star-field backdrop: one of six generated pictures, picked at random per visit, fading out
-   downwards. Azure in the dark theme, sepia in the light theme (see scripts/make-sky.py). */
-.sky { position: absolute; top: 0; left: 0; right: 0; height: min(78vh, 720px); z-index: -1; pointer-events: none;
-  background: center top / cover no-repeat; opacity: .26;
-  -webkit-mask-image: linear-gradient(180deg, #000 0, rgb(0 0 0 / .65) 38%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, rgb(0 0 0 / .65) 38%, transparent 100%); }
-:root[data-theme='light'] .sky { opacity: .34; }
-@media (max-width: 700px) { .sky { background-size: auto 100%; height: min(60vh, 520px); } }
-:root[data-theme='dark'][data-sky='1'] .sky { background-image: url('/img/sky/dark-1.jpg'); }
-:root[data-theme='dark'][data-sky='2'] .sky { background-image: url('/img/sky/dark-2.jpg'); }
-:root[data-theme='dark'][data-sky='3'] .sky { background-image: url('/img/sky/dark-3.jpg'); }
-:root[data-theme='dark'][data-sky='4'] .sky { background-image: url('/img/sky/dark-4.jpg'); }
-:root[data-theme='dark'][data-sky='5'] .sky { background-image: url('/img/sky/dark-5.jpg'); }
-:root[data-theme='dark'][data-sky='6'] .sky { background-image: url('/img/sky/dark-6.jpg'); }
-:root[data-theme='light'][data-sky='1'] .sky { background-image: url('/img/sky/light-1.jpg'); }
-:root[data-theme='light'][data-sky='2'] .sky { background-image: url('/img/sky/light-2.jpg'); }
-:root[data-theme='light'][data-sky='3'] .sky { background-image: url('/img/sky/light-3.jpg'); }
-:root[data-theme='light'][data-sky='4'] .sky { background-image: url('/img/sky/light-4.jpg'); }
-:root[data-theme='light'][data-sky='5'] .sky { background-image: url('/img/sky/light-5.jpg'); }
-:root[data-theme='light'][data-sky='6'] .sky { background-image: url('/img/sky/light-6.jpg'); }
-html:not([data-sky]) .sky { background-image: url('/img/sky/dark-1.jpg'); }
-:root[data-theme='light']:not([data-sky]) .sky { background-image: url('/img/sky/light-1.jpg'); }
+/* no backdrop picture: plain black or white */
+.sky { display: none; }
 
 /* a modal (search, image viewer) is open: freeze the page behind it */
 html.modal-open { overflow: hidden; }
 img[data-zoom], a[data-zoom] { cursor: zoom-in; }
 
-/* AION 2 inspired framing: double gray borders, chamfered corners. Elements with no inner padding get a double top rule only (class added in Base.astro). */
-.card, .panel, .plate, .sw, .el, .bar-card, .toc a, .apps figure, .list > li > a, .portrait, .note, .remark, .side-nav, .toc, .construct, .clear, .jump a, .brands a, .hero-img, .gal a {
-  border: 4px double var(--line2) !important;
-  border-radius: 0 !important;
-  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+/* thin, semi-transparent strokes everywhere: one hairline on every framed element, square corners, no shading */
+.card, .panel, .plate, .sw, .el, .bar-card, .toc a, .apps figure, .list > li > a, .portrait, .note, .remark, .side-nav, .toc, .construct, .clear, .jump a, .brands a, .hero-img, .gal a, .thumb, .vid video, .brands span, .shard-card, .toc li > a, .doc-pager a {
+  border: 1px solid var(--outline) !important; border-radius: 0 !important; clip-path: none !important; background-image: none !important; box-shadow: none !important;
 }
-.tag { border-width: 3px !important; border-style: double !important; border-radius: 0 !important; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
-/* one button style: double rule with an inner hairline (inset shadow) and two cut corners; hover fills the inside with a soft glow. Nothing moves and there is no outer shadow. */
-.btn { --bg-b: var(--bg2); --fg-b: var(--ink); border: 3px double var(--line2); border-radius: 0; letter-spacing: .04em; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--blue) 18%, transparent), transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent); transition: box-shadow .15s, border-color .15s, color .15s, background-color .15s; }
-.btn:hover { --bg-b: var(--bg2); --fg-b: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 60%, transparent), inset 0 0 16px color-mix(in srgb, var(--blue) 40%, transparent); }
-.btn.primary { --bg-b: var(--blue); --fg-b: var(--on-accent); background-image: linear-gradient(180deg, color-mix(in srgb, var(--blue) 90%, #fff), var(--blue)); border-color: color-mix(in srgb, var(--blue) 55%, #fff);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent), inset 0 0 0 2px rgb(255 255 255 / .35); }
-.btn.primary:hover { --bg-b: var(--blue); --fg-b: var(--on-accent); border-color: color-mix(in srgb, var(--blue) 55%, #fff);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent), inset 0 0 0 2px rgb(255 255 255 / .5), inset 0 0 14px rgb(255 255 255 / .55); }
-.btn.ghost { border: 0; box-shadow: none; background-image: none; --fg-b: var(--ink); --bg-b: color-mix(in srgb, var(--ink) 9%, transparent); }
-.btn.ghost:hover { --fg-b: var(--ink); --bg-b: color-mix(in srgb, var(--ink) 13%, transparent); box-shadow: inset 0 0 16px color-mix(in srgb, var(--blue) 40%, transparent); }
+.tag { border: 1px solid var(--line2) !important; border-radius: 0 !important; clip-path: none; background-image: none; }
+.btn { --bg-b: transparent; --fg-b: var(--ink); border: 1px solid var(--line2); border-radius: 0; letter-spacing: .02em; clip-path: none; background-image: none; box-shadow: none; }
+.btn:hover { --bg-b: rgb(242 40 44 / .12); --fg-b: var(--ink); border-color: var(--red); box-shadow: none; }
+.btn.primary { --bg-b: var(--red); --fg-b: #000000; border-color: var(--red); background-image: none; box-shadow: none; }
+.btn.primary:hover { --bg-b: rgb(242 40 44 / .82); --fg-b: #000000; border-color: var(--red); box-shadow: none; }
+.btn.ghost { border: 1px solid var(--line); box-shadow: none; background-image: none; --fg-b: var(--ink); --bg-b: transparent; }
+.btn.ghost:hover { --bg-b: rgb(242 40 44 / .1); border-color: var(--red); box-shadow: none; }
 .btn .shard { width: 1.1em; height: 1.1em; flex: none; }
-.hdr, .tabs { border-bottom-width: 4px !important; border-bottom-style: double !important; }
-.ftr { border-top-width: 4px !important; border-top-style: double !important; }
-.aion-top { border-width: 4px 0 0 0 !important; border-style: double !important; clip-path: none !important; }
+.hdr, .tabs { border-bottom: 1px solid var(--line) !important; background-image: none; }
+.ftr { border-top: 1px solid var(--line) !important; background-image: none; }
+.aion-top { border-width: 1px !important; clip-path: none !important; } /* class is added by Base.astro to padding-less elements; every card keeps a full outline */
+.band { background-image: none; }
+hr, .specimen, .dl { border-image: none; border-color: var(--line); }
+.bar-card { border-top: 1px solid var(--red) !important; }
+.el figcaption, .specimen .row, .voice > div, .sw .chips span { background-image: none; box-shadow: none; }
 
-/* shaded main logo: top-lit gradients in the logo colours (defs live in Base.astro). Paper and dark plates use fixed values. */
-:is(.hdr, .hero-logo, #logo) .logo .arms { fill: url(#ia-arms); }
-:is(.hdr, .hero-logo, #logo) .logo .arms path { stroke: rgb(255 255 255 / .6); stroke-width: .5; }
-:is(.hdr, .hero-logo, #logo) .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem); }
-:is(.hdr, .hero-logo, #logo) .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot); }
-:is(.hdr, .hero-logo, #logo) .logo g[stroke="currentColor"] { stroke: url(#ia-ink); }
-body .th-paper .logo .arms { fill: url(#ia-arms-p) !important; }
-body .th-paper .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem-p) !important; }
-body .th-paper .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot-p) !important; }
-body .th-paper .logo g[stroke="currentColor"] { stroke: url(#ia-ink-p) !important; }
-body .th-dark .logo .arms { fill: url(#ia-arms-d) !important; }
-body .th-dark .logo g[stroke="var(--blue)"] { stroke: url(#ia-stem-d) !important; }
-body .th-dark .logo g[fill="var(--cobalt)"] { fill: url(#ia-dot-d) !important; }
-body .th-dark .logo g[stroke="currentColor"] { stroke: url(#ia-ink-d) !important; }
+/* headings and labels: flat colour (white or black), red for eyebrow labels */
+h1, h2, h3, .s-display, .s-head, .s-glyph, .el figcaption strong, .shard-card strong, .sw .nm, .bar-card strong, .dl a > :first-child,
+.specimen .k, .plate figcaption, .sw .hex, .bar-card .mono { background-image: none; -webkit-text-fill-color: currentColor; }
+h1, h2, h3 { color: var(--ink); }
+.eyebrow, .toc a > :first-child, .s-label { background-image: none; -webkit-text-fill-color: currentColor; color: var(--red); }
 
-/* top-lit shading across the site, same recipe as the logo */
-/* top-lit shading, taken from the logo: lighter at the top, the true colour in the middle, a blue-tinted foot */
-h1,h2,h3{background-image:linear-gradient(180deg,color-mix(in srgb,var(--ink) 62%,var(--bg)) 0%,var(--ink) 48%,color-mix(in srgb,var(--ink) 68%,var(--blue)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink)}
-.eyebrow,.toc a>:first-child{background-image:linear-gradient(180deg,color-mix(in srgb,var(--blue) 40%,#fff),var(--blue) 55%,var(--cobalt));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.plate:not(.busy),.sw,.el,.bar-card,.apps figure,.construct,.clear,.toc a,.shard-card,.panel,.card{background-image:linear-gradient(180deg,rgb(255 255 255/.075) 0%,rgb(255 255 255/0) 42%,color-mix(in srgb,var(--blue) 9%,transparent) 100%)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.14),inset 0 -1px 0 rgb(0 0 0/.18)}
-.band{background-image:linear-gradient(180deg,rgb(255 255 255/.035),transparent 30%,color-mix(in srgb,var(--blue) 5%,transparent))}
-.hdr{background-image:linear-gradient(180deg,rgb(255 255 255/.07),transparent 55%,color-mix(in srgb,var(--blue) 8%,transparent))}
-.ftr{background-image:linear-gradient(180deg,color-mix(in srgb,var(--blue) 6%,transparent),transparent 60%)}
-.sw .chips span{box-shadow:inset 0 20px 18px -12px rgb(255 255 255/.34),inset 0 -20px 18px -12px rgb(0 0 0/.28)}
-.tag{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--soft)) 22%,transparent),transparent 60%)}
-.bar-card{border-top-color:var(--c)}
-.el figcaption,.specimen .row{background-image:linear-gradient(180deg,rgb(0 0 0/.1),transparent 40%)}
-.voice>div{background-image:linear-gradient(180deg,rgb(255 255 255/.05),transparent 35%)}
-hr,.specimen,.dl{border-image:linear-gradient(90deg,transparent,var(--line2) 12%,var(--line2) 88%,transparent) 1}
+/* everything is lowercase */
+body, input, textarea, select, button { text-transform: lowercase; }
+.group-label, .doc-pager .dir, .fp-facts dt, .eyebrow, .s-label { text-transform: lowercase !important; }
+a { text-decoration-color: var(--red); }
+:root[data-theme='light'] a { color: var(--ink); }
+::selection { background: var(--red); color: #fff; }
 
-.s-display,.s-head,.s-glyph,.el figcaption strong,.shard-card strong,.sw .nm,.bar-card strong,.dl a>:first-child{background-image:linear-gradient(180deg,color-mix(in srgb,var(--ink) 62%,var(--bg)) 0%,var(--ink) 48%,color-mix(in srgb,var(--ink) 68%,var(--blue)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.s-label{background-image:linear-gradient(180deg,color-mix(in srgb,var(--blue) 40%,#fff),var(--blue) 55%,var(--cobalt));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.specimen .k,.plate figcaption,.sw .hex,.bar-card .mono{background-image:linear-gradient(180deg,color-mix(in srgb,var(--soft) 70%,var(--ink)),var(--soft) 55%,color-mix(in srgb,var(--soft) 65%,var(--blue)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.paper-plate figcaption{-webkit-text-fill-color:currentColor;background-image:none}
+/* logo: black or white wordmark by theme, red half-circle fixed */
+.logo .wm { fill: currentColor; }
+.logo .dot { fill: #f2282c; }
 
 /* shard mark concept (brand book) */
 .shard-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.shard-card{border:3px double var(--line2);background-color:var(--bg);padding:1.4rem;display:grid;gap:1rem;justify-items:center;text-align:center}
+.shard-card{border:1px solid var(--outline);background-color:var(--bg);padding:1.4rem;display:grid;gap:1rem;justify-items:center;text-align:center}
 .shard-card p{margin:0;color:var(--soft);font-size:.92rem}
 .shard-card strong{display:block;margin-bottom:.2rem}
 .shard-stage{display:grid;place-items:center;width:100%;min-height:190px}
 .shard-lockup{display:flex;align-items:center;gap:.5rem;font:600 2.4rem/1 var(--font);letter-spacing:-.03em;color:var(--ink)}
-.shard-lockup svg{width:2.6rem;height:2.6rem;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--blue) 70%,transparent))}
-.shard-solo{width:132px;height:132px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--blue) 80%,transparent))}
+.shard-lockup svg{width:2.6rem;height:2.6rem;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 70%,transparent))}
+.shard-solo{width:132px;height:132px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 80%,transparent))}
 .shard-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+
+/* tap targets: at least 24px high for footer links and tags (WCAG 2.2 target size) */
+.ftr li a, .ftr .mail, .ftr .small a { display: inline-flex; align-items: center; min-height: 28px; }
+.tag, button.tag, a.tag { min-height: 26px; }
+
+/* light theme: red is 4.1:1 on white (3.8:1 on the grey bands), too low for small text, so small red text turns black there and keeps a red marker instead */
+:root[data-theme='light'] .eyebrow, :root[data-theme='light'] .s-label, :root[data-theme='light'] .star, :root[data-theme='light'] .tag { color: var(--ink); }
+:root[data-theme='light'] .tag { --c: var(--ink); }
+:root[data-theme='light'] .eyebrow::before { content: ''; display: inline-block; width: .5em; height: .5em; margin-right: .5em; background: #f2282c; vertical-align: .05em; }
