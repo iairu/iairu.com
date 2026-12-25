@@ -102,7 +102,7 @@ const raw = [
     progress: { value: 75, last: '2026-12-08', basis: {
       en: 'My own estimate, counted against the plan for a first full release: the rebuilt app with subtasks, mind maps, five views, habits, sync and 23 languages is out on dolisty.app; remaining work is polish, the Android build and wider testing. Renamed from twodolisty and rebranded.',
       sk: 'Môj vlastný odhad voči plánu prvého úplného vydania: prestavaná aplikácia s podúlohami, myšlienkovými mapami, piatimi zobrazeniami, návykmi, synchronizáciou a 23 jazykmi je na dolisty.app; ostáva doladenie, build pre Android a širšie testovanie. Premenované z twodolisty a nová identita.' } } },
-  { id: 'notepadex', repo: 'notepadex', rank: 1, image: `${P}/notepadex.png`, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust'], lang: 'Rust',
+  { id: 'notepadex', repo: 'notepadex', rank: 1, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust'], lang: 'Rust',
     app: { os: 'Windows', category: 'DeveloperApplication', license: 'GPL-3.0' },
     title: 'NotepadEX', tag: { en: 'The notepad, extended: Notepad++ in Rust', sk: 'Poznámkový blok, rozšírený: Notepad++ v Ruste' },
     desc: { en: 'Notepad++ rebuilt in Rust: the same menus, dialogs and shortcuts, as free software under GPL-3.0. Windows first. The goal is that Notepad++ users cannot tell it apart, then plugins, themes and more platforms.', sk: 'Notepad++ prestavaný v Ruste: rovnaké menu, dialógy a skratky, ako slobodný softvér pod GPL-3.0. Najprv Windows. Cieľom je, aby ho používatelia Notepad++ nerozoznali, potom pluginy, témy a ďalšie platformy.' },
