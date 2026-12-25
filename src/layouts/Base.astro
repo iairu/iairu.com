@@ -15,7 +15,7 @@ import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-no
 // path: this page's path after /<lang>/ (used for the language switch and hreflang)
 const { lang = 'en', title, description = SITE_DESCRIPTION[lang], path = '', crumbs = [], image, imageAlt, noindex = false, type = 'website', modified } = Astro.props;
 const T = ui[lang];
-const full = title ? `${title} · ${person.nick}` : `${person.full}: ${lang === 'sk' ? 'prompt inžinier a maker' : 'prompt engineer & maker'}`;
+const full = title ? `${title} · ${person.nick}` : `iairu: ${lang === 'sk' ? 'prompt inžinier a maker' : 'prompt engineer & maker'} (${person.full})`;
 const desc = seoDesc(description);
 const origin = Astro.site?.origin ?? '';
 const canonical = origin + `/${lang}/${path}`;
@@ -44,7 +44,7 @@ const ld = {
     <title>{full}</title>
     <meta name="description" content={desc} />
     <meta name="author" content={person.name} />
-    <meta name="theme-color" content="#161616" />
+    <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark light" />
     <link rel="preload" href={plexSans} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plexMono} as="font" type="font/woff2" crossorigin />
@@ -96,7 +96,6 @@ const ld = {
     <Footer lang={lang} />
     <Search lang={lang} />
     <Lightbox lang={lang} />
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ia-arms" gradientUnits="userSpaceOnUse" x1="4" y1="2" x2="22" y2="26"><stop offset="0" style="stop-color:color-mix(in srgb,var(--blue) 35%,#fff)"/><stop offset="0.5" style="stop-color:var(--blue)"/><stop offset="1" style="stop-color:var(--cobalt)"/></linearGradient><linearGradient id="ia-stem" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="26"><stop offset="0" style="stop-color:color-mix(in srgb,var(--blue) 40%,#fff)"/><stop offset="0.55" style="stop-color:var(--blue)"/><stop offset="1" style="stop-color:var(--cobalt)"/></linearGradient><linearGradient id="ia-dot" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="6"><stop offset="0" style="stop-color:color-mix(in srgb,var(--cobalt) 55%,#fff)"/><stop offset="1" style="stop-color:var(--cobalt)"/></linearGradient><linearGradient id="ia-ink" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="26"><stop offset="0" style="stop-color:color-mix(in srgb,var(--ink) 60%,var(--bg))"/><stop offset="0.5" style="stop-color:var(--ink)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--ink) 70%,var(--blue))"/></linearGradient><linearGradient id="ia-arms-p" gradientUnits="userSpaceOnUse" x1="4" y1="2" x2="22" y2="26"><stop offset="0" stop-color="#abc8ff"/><stop offset="0.5" stop-color="#0f62fe"/><stop offset="1" stop-color="#0043ce"/></linearGradient><linearGradient id="ia-stem-p" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="26"><stop offset="0" stop-color="#9fc0ff"/><stop offset="0.55" stop-color="#0f62fe"/><stop offset="1" stop-color="#0043ce"/></linearGradient><linearGradient id="ia-dot-p" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="6"><stop offset="0" stop-color="#7398e4"/><stop offset="1" stop-color="#0043ce"/></linearGradient><linearGradient id="ia-ink-p" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="26"><stop offset="0" stop-color="#737373"/><stop offset="0.5" stop-color="#161616"/><stop offset="1" stop-color="#142d5c"/></linearGradient><linearGradient id="ia-arms-d" gradientUnits="userSpaceOnUse" x1="4" y1="2" x2="22" y2="26"><stop offset="0" stop-color="#d0e1ff"/><stop offset="0.5" stop-color="#78a9ff"/><stop offset="1" stop-color="#4589ff"/></linearGradient><linearGradient id="ia-stem-d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="26"><stop offset="0" stop-color="#c9ddff"/><stop offset="0.55" stop-color="#78a9ff"/><stop offset="1" stop-color="#4589ff"/></linearGradient><linearGradient id="ia-dot-d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="6"><stop offset="0" stop-color="#99beff"/><stop offset="1" stop-color="#4589ff"/></linearGradient><linearGradient id="ia-ink-d" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="26"><stop offset="0" stop-color="#9b9b9b"/><stop offset="0.5" stop-color="#f4f4f4"/><stop offset="1" stop-color="#cfdef7"/></linearGradient></defs></svg>
     <script>
       // elements without inner padding get a double top rule only (AION 2 framing)
       const framed = '.card,.panel,.plate,.sw,.el,.bar-card,.toc a,.apps figure,.list > li > a,.portrait,.note,.remark,.side-nav,.toc,.construct,.clear,.jump a,.brands a,.hero-img,.gal a';
@@ -108,7 +107,7 @@ const ld = {
     <script>
       const root = document.documentElement;
       const meta = document.querySelector('meta[name=theme-color]');
-      const paint = () => meta?.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#ffffff' : '#161616');
+      const paint = () => meta?.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#ffffff' : '#000000');
       paint();
       document.getElementById('theme-toggle')?.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
