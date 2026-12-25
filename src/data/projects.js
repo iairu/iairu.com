@@ -71,7 +71,7 @@ const raw = [
   { id: 'tables-cms', repo: 'tables-cms', fields: ['software'], interests: ['web', 'automation'],
     title: 'TABLES CMS', tag: { en: 'CMS that deploys to a static site', sk: 'CMS nasadzovaný ako statický web' },
     desc: { en: 'A CMS app with extensions that deploys into a static Vercel site, or exports JSON for Gatsby. Includes a collaboration server for editing together.', sk: 'CMS aplikácia s rozšíreniami, ktorá sa nasadzuje do statického Vercel webu alebo exportuje JSON pre Gatsby. Obsahuje kolaboračný server pre spoločné úpravy.' } },
-  { id: 'findacat', repo: 'findacat', lang: 'PHP', fields: ['software'], interests: ['web', 'data'], image: `${P}/findacat.png`,
+  { id: 'findacat', repo: 'findacat-neo', lang: 'PHP', fields: ['software'], interests: ['web', 'data'], image: `${P}/findacat.png`,
     title: 'findacat.iairu.com', tag: { en: 'Cat pedigrees and inbreeding calculator', sk: 'Rodokmene mačiek a kalkulačka inbreedingu' },
     desc: { en: 'Helps people find and manage cats and their pedigrees, and calculates the inbreeding coefficient of a pair to judge whether mating is a good idea. Built with Laravel.', sk: 'Pomáha nájsť a spravovať mačky a ich rodokmene a vypočíta koeficient inbreedingu páru, aby bolo jasné, či je párenie dobrý nápad. Postavené na Laraveli.' },
     links: [{ label: 'findacat.iairu.com', href: 'https://findacat.iairu.com' }] },
@@ -94,7 +94,7 @@ const raw = [
   { id: 'csrutils', repo: 'CSRutils', fields: ['systems'], interests: ['infra'], image: `${P}/csrutils.png`,
     title: 'CSRutils', tag: { en: 'Pick a safe csr-active-config', sk: 'Výber bezpečného csr-active-config' },
     desc: { en: 'Utilities that help work out the right SIP / csr-active-config value for your use case without leaving the system exposed.', sk: 'Nástroje, ktoré pomôžu nájsť správnu hodnotu SIP / csr-active-config pre tvoj prípad bez toho, aby zostal systém odkrytý.' } },
-  { id: 'dolisty', image: `${P}/dolisty.png`, fields: ['software'], interests: ['web', 'automation'], year: 2026, tools: ['Windows', 'Linux', 'Android', 'Web'],
+  { id: 'dolisty', repo: 'dolisty', rank: 3, image: `${P}/dolisty.png`, fields: ['software'], interests: ['web', 'automation'], year: 2026, tools: ['Windows', 'Linux', 'Android', 'Web'],
     app: { os: 'Windows, Linux, Android, Web', category: 'ProductivityApplication', license: 'MIT' },
     title: 'Dolisty', tag: { en: 'The to-do list where finishing feels like something', sk: 'To-do zoznam, v ktorom dokončenie niečo znamená' },
     desc: { en: 'A free, open-source to-do app for Windows, Linux, Android and the web (formerly twodolisty). Nested subtasks, a mind map for every task, list, board, calendar, matrix and timeline views, habits, karma and private end-to-end encrypted sync, with no account.', sk: 'Bezplatná to-do aplikácia s otvoreným kódom pre Windows, Linux, Android a web (predtým twodolisty). Vnorené podúlohy, myšlienková mapa ku každej úlohe, zobrazenia zoznam, tabuľa, kalendár, matica a časová os, návyky, karma a súkromná šifrovaná synchronizácia bez účtu.' },
@@ -102,7 +102,7 @@ const raw = [
     progress: { value: 75, last: '2026-12-08', basis: {
       en: 'My own estimate, counted against the plan for a first full release: the rebuilt app with subtasks, mind maps, five views, habits, sync and 23 languages is out on dolisty.app; remaining work is polish, the Android build and wider testing. Renamed from twodolisty and rebranded.',
       sk: 'Môj vlastný odhad voči plánu prvého úplného vydania: prestavaná aplikácia s podúlohami, myšlienkovými mapami, piatimi zobrazeniami, návykmi, synchronizáciou a 23 jazykmi je na dolisty.app; ostáva doladenie, build pre Android a širšie testovanie. Premenované z twodolisty a nová identita.' } } },
-  { id: 'notepadex', image: `${P}/notepadex.png`, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust'], lang: 'Rust',
+  { id: 'notepadex', repo: 'notepadex', rank: 1, image: `${P}/notepadex.png`, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust'], lang: 'Rust',
     app: { os: 'Windows', category: 'DeveloperApplication', license: 'GPL-3.0' },
     title: 'NotepadEX', tag: { en: 'The notepad, extended: Notepad++ in Rust', sk: 'Poznámkový blok, rozšírený: Notepad++ v Ruste' },
     desc: { en: 'Notepad++ rebuilt in Rust: the same menus, dialogs and shortcuts, as free software under GPL-3.0. Windows first. The goal is that Notepad++ users cannot tell it apart, then plugins, themes and more platforms.', sk: 'Notepad++ prestavaný v Ruste: rovnaké menu, dialógy a skratky, ako slobodný softvér pod GPL-3.0. Najprv Windows. Cieľom je, aby ho používatelia Notepad++ nerozoznali, potom pluginy, témy a ďalšie platformy.' },
@@ -110,13 +110,27 @@ const raw = [
     progress: { value: 75, last: '2026-12-08', basis: {
       en: 'My own estimate against the parity goal: the editor core and the main Notepad++ menus, dialogs and shortcuts are in place; remaining are the long tail of parity features (Find in Files, Document Map, Function List, macros, sessions, preferences) and a first public release. Still early development.',
       sk: 'Môj vlastný odhad voči cieľu parity: jadro editora a hlavné menu, dialógy a skratky Notepad++ sú hotové; ostáva dlhý chvost funkcií (Hľadať v súboroch, Mapa dokumentu, Zoznam funkcií, makrá, relácie, nastavenia) a prvé verejné vydanie. Stále skorý vývoj.' } } },
-  { id: 'honeypot-ids', repo: 'presshaven/presshaven', lang: 'Lua', fields: ['systems', 'software'], interests: ['infra'], image: `${P}/presshaven.png`,
+  { id: 'honeypot-ids', repo: 'presshaven/presshaven', rank: 2, lang: 'Lua', fields: ['systems', 'software'], interests: ['infra'], image: `${P}/presshaven.png`,
     title: 'presshaven.io', tag: { en: 'Honeypot digital twin', sk: 'Digitálne dvojča honeypotu' },
     desc: { en: 'A honeypot digital-twin environment for more than just WooCommerce: bait services that record what attackers try, with observability dashboards and an autonomous attacker agent used to test how well the decoys hold up.', sk: 'Prostredie digitálneho dvojčaťa honeypotu nielen pre WooCommerce: návnadové služby, ktoré zaznamenajú, čo útočníci skúšajú, s observability dashboardmi a autonómnym útočníckym agentom na testovanie, ako dobre návnady obstoja.' },
     links: [{ label: 'presshaven.io', href: 'https://presshaven.io' }],
     progress: { value: 70, last: '2026-12-03', basis: {
       en: 'Counted in workstreams: attack simulation, observability dashboards, documentation site and the 12-run decoy sweep are done (4 of 6); the full attacker-agent sweep and the final report are still open. Roughly 180 commits between 23 October and 3 December, production deploys almost daily.',
       sk: 'Počítané v pracovných celkoch: simulácia útokov, observability dashboardy, dokumentačný web a 12-behový decoy sweep sú hotové (4 zo 6); plný sweep útočníckeho agenta a záverečná správa ostávajú. Približne 180 commitov od 23. októbra do 3. decembra, produkčné nasadenia takmer denne.' } } },
+  { id: 'tpfanctrl3', repo: 'TPFanCtrl3', lang: 'Rust', year: 2026, fields: ['software', 'systems'], interests: ['infra', 'automation'], tools: ['Windows', 'Linux'],
+    title: 'TPFanCtrl3', tag: { en: 'Fast, native fan control for business laptops', sk: 'Rýchle, natívne ovládanie ventilátorov pre biznis notebooky' },
+    desc: { en: 'Fan control for business laptops on Windows and Linux, written in Rust: the successor of TPFanCtrl2, with fan curves, profiles, sensors and history, in a professional and a basic mode.', sk: 'Ovládanie ventilátorov pre biznis notebooky na Windowse a Linuxe, napísané v Ruste: nástupca TPFanCtrl2 s krivkami ventilátorov, profilmi, senzormi a históriou, v profesionálnom a základnom režime.' },
+    links: [{ label: 'GitHub', href: 'https://github.com/iairu/TPFanCtrl3' }],
+    progress: { value: 60, last: '2026-12-23', basis: {
+      en: 'My own estimate: a working release with installers exists and the main modes are in place; hardware coverage on more laptop models and polish remain. New project, active in late December.',
+      sk: 'Môj vlastný odhad: funguje vydanie s inštalátormi a hlavné režimy sú hotové; ostáva pokrytie ďalších modelov notebookov a doladenie. Nový projekt, aktívny koncom decembra.' } } },
+  { id: 'richcord', repo: 'richcord', lang: 'C#', year: 2026, fields: ['software'], interests: ['automation'], tools: ['.NET 8', 'WPF', 'Windows'],
+    title: 'Richcord', tag: { en: 'Rich presence for Discord', sk: 'Rich presence pre Discord' },
+    desc: { en: 'A Windows tray app that shows what you are working on as your Discord status: it scans your PC and turns open apps into rich presence. Built with .NET 8 and WPF, Apache-2.0.', sk: 'Aplikácia v systémovej lište Windowsu, ktorá zobrazuje, na čom pracuješ, ako tvoj stav na Discorde: prehľadá PC a z otvorených aplikácií vytvorí rich presence. Postavené na .NET 8 a WPF, Apache-2.0.' },
+    links: [{ label: 'GitHub', href: 'https://github.com/iairu/richcord' }],
+    progress: { value: 50, last: '2026-12-23', basis: {
+      en: 'My own estimate: releases, CI, docs and a privacy policy are in place; remaining are broader app detection and polish. New project, active in late December.',
+      sk: 'Môj vlastný odhad: vydania, CI, dokumentácia a zásady súkromia sú hotové; ostáva širšie rozpoznávanie aplikácií a doladenie. Nový projekt, aktívny koncom decembra.' } } },
   { id: 'glagolitic', repo: 'glagolitic', fields: ['software', 'design'], interests: ['web', 'visual'], image: `${P}/glagolitic.png`,
     title: 'Glagolitic converter', tag: { en: 'Latin to Glagolitic script', sk: 'Latinka na hlaholiku' },
     desc: { en: 'A converter between Latin and Glagolitic script, the oldest Slavic alphabet, built with Svelte.', sk: 'Prevodník medzi latinkou a hlaholikou, najstarším slovanským písmom, postavený na Svelte.' } },
@@ -204,7 +218,7 @@ const raw = [
     title: 'Save the Princess', tag: { en: 'Street Fighter style browser game', sk: 'Prehliadačová hra v štýle Street Fighter' },
     desc: { en: 'Vanilla JavaScript fighting game inspired by Street Fighter. First JavaScript project, built on the MVC pattern. Playable in the browser.', sk: 'Bojová hra vo vanilla JavaScripte inšpirovaná Street Fighterom. Prvý JavaScript projekt postavený na MVC. Dá sa hrať v prehliadači.' },
     links: [{ label: { en: 'Play', sk: 'Hrať' }, href: '/_dev/save-the-princess/game.html' }, { label: { en: 'Documentation (PDF)', sk: 'Dokumentácia (PDF)' }, href: '/dl/save-the-princess.pdf', only: 'sk' }] },
-  { id: 'quantum', repo: 'QUANTUM_GAME', lang: 'JavaScript', year: 2026, fields: ['software', 'art3d'], interests: ['games', 'learning', 'visual'], image: `${P}/quantum.png`, tools: ['WebGL'],
+  { id: 'quantum', repo: 'quantum_game', lang: 'JavaScript', year: 2026, fields: ['software', 'art3d'], interests: ['games', 'learning', 'visual'], image: `${P}/quantum.png`, tools: ['WebGL'],
     title: { en: 'Psi in the quantum world', sk: 'Psi v kvantovom svete' }, tag: { en: '3D browser game that teaches quantum mechanics', sk: '3D prehliadačová hra, ktorá učí kvantovú mechaniku' },
     desc: { en: 'You are Psíčko, the quantum state ψ, exploring Hilbert Island. Eight portals lead to levels with Euler, Bloch, Feynman, Dirac, Rabi, Bell and Bohr: amplitudes and phase, spin measurement, the Bloch sphere, interference, bra-ket notation, resonance, entanglement and interpretations. A codex collects every symbol along the way. In Slovak, playable in the browser.', sk: 'Si Psíčko, kvantový stav ψ, a skúmaš Hilbertov ostrov. Osem portálov vedie do levelov s Eulerom, Blochom, Feynmanom, Diracom, Rabim, Bellom a Bohrom: amplitúda a fáza, meranie spinu, Blochova guľa, interferencia, bra-ket zápis, rezonancia, previazanosť a interpretácie. Kódex zbiera všetky symboly po ceste. Hrá sa v prehliadači.' },
     links: [{ label: { en: 'Play', sk: 'Hrať' }, href: 'https://quantum.iairu.com' }, { label: { en: 'Majorana Interactive Slides', sk: 'Majorana Interactive Slides' }, href: 'https://majorana.iairu.com' }] },
@@ -349,5 +363,5 @@ export function facet(list, pick) {
   return m;
 }
 
-/** Projects with a progress bar: the ones worked on lately, most recent activity first. */
-export const inFocus = projects.filter((p) => p.progress).sort((a, b) => b.progress.last.localeCompare(a.progress.last) || b.progress.value - a.progress.value);
+/** Projects with a progress bar: hand-ranked ones first (rank 1 = biggest investment), then the rest by most recent activity. */
+export const inFocus = projects.filter((p) => p.progress).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || b.progress.last.localeCompare(a.progress.last) || b.progress.value - a.progress.value);
