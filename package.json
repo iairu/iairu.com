@@ -6,6 +6,8 @@
   "description": "Portfolio of Ondrej \"iairu\" Špánik: prompt engineer and 3D artist bridging code, electronics and 3D models into working objects.",
   "scripts": {
     "dev": "astro dev",
+    "check:brand": "node scripts/check-brand.mjs",
+    "prebuild": "node scripts/check-brand.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "sync:repos": "node scripts/sync-repos.mjs",
