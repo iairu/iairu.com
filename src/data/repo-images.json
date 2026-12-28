@@ -8,5 +8,8 @@
   "castlecall": { "repo": "castlecall", "path": "logo.png" },
   "privateshare": { "repo": "PrivateShare", "path": "readme_images/gui.png" },
   "honeypot-ids": { "repo": "presshaven/presshaven", "path": "ids/eshop_seed/site/hero.jpg" },
-  "llm-rag-dspy": { "repo": "llm-rag-dspy-playground", "path": "1_AI-POSTUP.drawio.png", "crop": [0, 0, 1001, 563] }
+  "llm-rag-dspy": { "repo": "llm-rag-dspy-playground", "path": "1_AI-POSTUP.drawio.png", "crop": [0, 0, 1001, 563] },
+  "notepadex": { "repo": "notepadex", "path": "docs/images/main-light.webp" },
+  "tpfanctrl3": { "repo": "TPFanCtrl3", "path": "docs/professional.png" },
+  "richcord": { "repo": "richcord", "path": "assets/screenshot-1.png" }
 }
