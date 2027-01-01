@@ -131,6 +131,11 @@ const raw = [
     progress: { value: 50, last: '2026-12-23', basis: {
       en: 'My own estimate: releases, CI, docs and a privacy policy are in place; remaining are broader app detection and polish. New project, active in late December.',
       sk: 'Môj vlastný odhad: vydania, CI, dokumentácia a zásady súkromia sú hotové; ostáva širšie rozpoznávanie aplikácií a doladenie. Nový projekt, aktívny koncom decembra.' } } },
+  { id: 'open-mincho-font', repo: 'OpenMinchoFont', lang: 'Python', year: 2026, fields: ['design', 'software'], interests: ['visual'], tools: ['Python'],
+    app: { os: 'Windows, macOS, Linux', category: 'DesignApplication', license: 'Arphic Public License' },
+    title: 'Open Mincho Mono', tag: { en: 'An open monospaced Mincho pixel font for code', sk: 'Otvorený monospace pixelový font Mincho pre kód' },
+    desc: { en: 'An openly licensed stand-in for MS Mincho in text and code: crisp one-pixel strokes at small sizes, smooth outlines at large ones, in three families (smooth, Crisp, Pixel) with bold and italic. Covers Latin, Cyrillic, Vietnamese, Hindi, Japanese, Korean and Chinese, built only from open fonts.', sk: 'Otvorene licencovaná náhrada MS Mincho pre text a kód: ostré jednopixelové ťahy v malých veľkostiach, hladké obrysy vo veľkých, v troch rodinách (hladká, Crisp, Pixel) s tučným a kurzívou. Pokrýva latinku, cyrilicku, vietnamčinu, hindčinu, japončinu, kórejčinu a čínštinu, postavený len z otvorených fontov.' },
+    links: [{ label: 'GitHub', href: 'https://github.com/iairu/OpenMinchoFont' }] },
   { id: 'glagolitic', repo: 'glagolitic', fields: ['software', 'design'], interests: ['web', 'visual'], image: `${P}/glagolitic.png`,
     title: 'Glagolitic converter', tag: { en: 'Latin to Glagolitic script', sk: 'Latinka na hlaholiku' },
     desc: { en: 'A converter between Latin and Glagolitic script, the oldest Slavic alphabet, built with Svelte.', sk: 'Prevodník medzi latinkou a hlaholikou, najstarším slovanským písmom, postavený na Svelte.' } },
