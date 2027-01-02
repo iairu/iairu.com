@@ -100,6 +100,8 @@ async function fixSitemap(dist, metas, log) {
     });
     xml = xml.replace(/ xmlns:news="[^"]+"| xmlns:video="[^"]+"/g, '');
     await writeFile(p, xml);
+    // the conventional, most-guessed location: a single-file site, so sitemap.xml is a plain copy of sitemap-0.xml
+    if (f === 'sitemap-0.xml') await writeFile(join(dist, 'sitemap.xml'), xml);
     log(`sitemap: ${dropped} non-indexable URLs dropped, ${lm} lastmod, ${im} images`);
   }
 }

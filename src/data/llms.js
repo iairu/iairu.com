@@ -39,7 +39,7 @@ export function llmsIndex() {
   out.push('', '## Write-ups and documentation', '');
   for (const d of docsFor('en')) out.push(`- [${d.title}](${abs(lhref('en', `docs/${d.slug}/`))}): ${one(d.desc || tr(CATEGORIES[d.category], 'en'))}`);
   for (const d of staticDocsFor('en')) out.push(`- [${d.title}](${abs(d.href)}): ${one(d.desc)}`);
-  out.push('', '## Optional', '', `- [Slovak site](${ORIGIN}/sk/): the same portfolio in Slovak`, `- [Sitemap](${ORIGIN}/sitemap-index.xml)`, '');
+  out.push('', '## Optional', '', `- [Slovak site](${ORIGIN}/sk/): the same portfolio in Slovak`, `- [Sitemap](${ORIGIN}/sitemap.xml)`, '');
   return out.join('\n');
 }
 
