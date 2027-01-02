@@ -34,8 +34,16 @@ const appLd = p.app && {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, author: { '@id': `${origin}/#person` },
   ...(p.image ? { image: origin + p.image } : {}), ...(p.progress ? { releaseNotes: tr(p.progress.basis, lang) } : {}),
 };
+const keywords = [...p.fields.map((f) => tr(fields[f].label, lang)), ...(p.tools ?? []), ...(p.language ? [p.language] : [])];
+// Every project is described as a work: source-code repositories as SoftwareSourceCode, everything else as CreativeWork
+const workLd = !p.app && {
+  '@type': p.repoUrl ? 'SoftwareSourceCode' : 'CreativeWork', '@id': `${pageUrl}#work`, name: title, headline: tr(p.tag, lang), description: tr(p.desc, lang), url: pageUrl,
+  inLanguage: lang, keywords: keywords.join(', '), dateCreated: String(p.year), author: { '@id': `${origin}/#person` }, creator: { '@id': `${origin}/#person` }, mainEntityOfPage: pageUrl,
+  ...(p.updated ? { dateModified: p.updated } : {}), ...(p.image ? { image: origin + p.image } : {}),
+  ...(p.repoUrl ? { codeRepository: p.repoUrl, ...(p.language ? { programmingLanguage: p.language } : {}) } : {}),
+};
 ---
-<Base lang={lang} path={`projects/${p.id}/`} title={seoTitle} description={seoDesc(tr(p.desc, lang), T(`A ${p.year} project by Ondrej "iairu" Špánik.`, `Projekt Ondreja „iairu“ Špánika z roku ${p.year}.`))} image={p.image} modified={p.updated || undefined}
+<Base lang={lang} path={`projects/${p.id}/`} ld={workLd ? [workLd] : []} title={seoTitle} description={seoDesc(tr(p.desc, lang), T(`A ${p.year} project by Ondrej "iairu" Špánik.`, `Projekt Ondreja „iairu“ Špánika z roku ${p.year}.`))} image={p.image} modified={p.updated || undefined}
   crumbs={[{ label: ui[lang].nav.projects, href: lhref(lang, 'projects/') }, { label: title }]}>
   {appLd && <script slot="head" type="application/ld+json" set:html={JSON.stringify(appLd)} />}
   <article class={`block c-${color}`}>

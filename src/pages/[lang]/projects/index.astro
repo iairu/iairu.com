@@ -4,7 +4,7 @@ import ProjectCard from '../../../components/ProjectCard.astro';
 import { LANGS, ui } from '../../../data/i18n.js';
 import { fields, interests, presets } from '../../../data/site.js';
 import { projects, facet, repoSnapshotDate } from '../../../data/projects.js';
-import { tr } from '../../../data/util.js';
+import { tr, lhref } from '../../../data/util.js';
 import Icon from '../../../components/Icon.astro';
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -39,8 +39,11 @@ const ui_ = {
   tryRemove: T('Try removing one of these:', 'Skús odstrániť niektorý z týchto filtrov:'),
   anyLang: T('Any language', 'Ľubovoľný jazyk'),
 };
+const origin = Astro.site?.origin ?? '';
+const listLd = { '@type': 'ItemList', '@id': `${origin}/${lang}/projects/#list`, numberOfItems: projects.length, itemListOrder: 'https://schema.org/ItemListOrderDescending',
+  itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: tr(p.title, lang), url: `${origin}${lhref(lang, `projects/${p.id}/`)}` })) };
 ---
-<Base lang={lang} path="projects/" title={ui[lang].nav.projects}
+<Base lang={lang} path="projects/" title={ui[lang].nav.projects} pageType="CollectionPage" ld={[listLd]}
   description={T(`${projects.length} projects by iairu, ordered by GitHub stars: AI tools, web apps, security research, electronics and 3D. Filter by field, language or need.`, `${projects.length} projektov od iairu podľa hviezdičiek na GitHube: AI nástroje, weby, bezpečnostný výskum, elektronika a 3D. Filtruj podľa oblasti či jazyka.`)}
   crumbs={[{ label: ui[lang].nav.projects }]}>
   <section class="block head">
