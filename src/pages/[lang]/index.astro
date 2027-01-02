@@ -7,10 +7,6 @@ import { LANGS } from "../../data/i18n.js";
 import { fields, person, links } from "../../data/site.js";
 import { projects, inFocus, facet, byId } from "../../data/projects.js";
 import { tr, lhref } from "../../data/util.js";
-import minchoRegular from "../../assets/mincho/regular.svg?raw";
-import minchoBold from "../../assets/mincho/bold.svg?raw";
-import minchoItalic from "../../assets/mincho/italic.svg?raw";
-import minchoBoldItalic from "../../assets/mincho/bold-italic.svg?raw";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
@@ -22,12 +18,14 @@ const top = projects.filter((p) => !notTop.has(p.id)).slice(0, 6);
 const notFocus = new Set(["quiz", "nightjar-gift", "richcord", "iairu-com"]);
 const focus = inFocus.filter((p) => !notFocus.has(p.id));
 const mincho = byId["open-mincho-font"];
+const minchoSvg = import.meta.glob("../../assets/mincho/*.svg", { query: "?raw", import: "default", eager: true });
+const minchoSizes = [16, 22, 32, 48];
 const minchoModes = [
-    { svg: minchoRegular, name: T("Regular", "Normálny") },
-    { svg: minchoBold, name: T("Bold", "Tučný") },
-    { svg: minchoItalic, name: T("Italic", "Kurzíva") },
-    { svg: minchoBoldItalic, name: T("Bold italic", "Tučná kurzíva") },
-];
+    { id: "regular", name: T("Regular", "Normálny") },
+    { id: "bold", name: T("Bold", "Tučný") },
+    { id: "italic", name: T("Italic", "Kurzíva") },
+    { id: "bold-italic", name: T("Bold italic", "Tučná kurzíva") },
+].map((m) => ({ ...m, rows: minchoSizes.map((n) => ({ n, svg: minchoSvg[`../../assets/mincho/${m.id}-${n}.svg`] })) }));
 const minchoLangs = T(
     "English, Slovak, Russian, Vietnamese, Hindi, Japanese, Chinese, Korean",
     "angličtina, slovenčina, ruština, vietnamčina, hindčina, japončina, čínština, kórejčina",
@@ -100,8 +98,8 @@ const counts = facet(projects, (p) => p.fields);
                 </h2>
                 <p>
                     {T(
-                        "An open, monospaced stand-in for MS Mincho with crisp one-pixel strokes, covering 238 languages. Below is the Pixel font in all four modes, drawn at true size (22 px), one font pixel per screen pixel.",
-                        "Otvorená monospace náhrada MS Mincho s ostrými jednopixelovými ťahmi, ktorá pokrýva 238 jazykov. Nižšie je font Pixel vo všetkých štyroch režimoch, nakreslený v skutočnej veľkosti (22 px), jeden pixel fontu na jeden pixel obrazovky.",
+                        "An open, monospaced stand-in for MS Mincho with crisp one-pixel strokes, covering 238 languages. Below is the Pixel font in all four modes, each at 16, 22, 32 and 48 px and drawn at true size, one font pixel per screen pixel.",
+                        "Otvorená monospace náhrada MS Mincho s ostrými jednopixelovými ťahmi, ktorá pokrýva 238 jazykov. Nižšie je font Pixel vo všetkých štyroch režimoch, každý vo veľkostiach 16, 22, 32 a 48 px a nakreslený v skutočnej veľkosti, jeden pixel fontu na jeden pixel obrazovky.",
                     )}
                 </p>
             </div>
@@ -109,7 +107,12 @@ const counts = facet(projects, (p) => p.fields);
                 {minchoModes.map((m) => (
                     <figure class="sample">
                         <figcaption>{m.name}</figcaption>
-                        <div class="pix" set:html={m.svg} />
+                        {m.rows.map((r) => (
+                            <div class="row">
+                                <span class="px">{r.n} px</span>
+                                <div class="pix" set:html={r.svg} />
+                            </div>
+                        ))}
                     </figure>
                 ))}
             </div>
@@ -413,7 +416,7 @@ const counts = facet(projects, (p) => p.fields);
     }
     /* the font specimens: pixel-exact SVGs in the ink colour, so they follow the theme */
     .mincho-grid {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
     }
     .sample {
         margin: 0;
@@ -427,6 +430,17 @@ const counts = facet(projects, (p) => p.fields);
         font: 500 0.72rem var(--mono);
         letter-spacing: 0.06em;
         text-transform: uppercase;
+        color: var(--soft);
+    }
+    .row + .row {
+        margin-top: 0.9rem;
+        padding-top: 0.7rem;
+        border-top: 1px dashed var(--line);
+    }
+    .px {
+        display: block;
+        margin-bottom: 0.35rem;
+        font: 500 0.68rem var(--mono);
         color: var(--soft);
     }
     .pix {
