@@ -5,6 +5,7 @@ import { ui, LANGS } from './i18n.js';
 import { projects } from './projects.js';
 import { docsFor, staticDocsFor, CATEGORIES } from './docs.js';
 import { tr, lhref } from './util.js';
+import { faq } from './faq.js';
 
 export const ORIGIN = (process.env.SITE_URL || 'https://iairu.com').replace(/\/$/, '');
 const abs = (p) => (/^https?:/.test(p) ? p : ORIGIN + p);
@@ -31,7 +32,9 @@ export function llmsIndex() {
   out.push(`- [Full text of this site for LLMs](${ORIGIN}/llms-full.txt): every project and write-up in one file`, '');
   out.push('## Fields of expertise', '');
   for (const f of Object.values(fields)) out.push(`- ${tr(f.label, 'en')}: ${tr(f.hint, 'en')}`);
-  out.push('', '## Projects', '');
+  out.push('', '## Latest work', '');
+  for (const id of ['notepadex', 'dolisty', 'open-mincho-font']) { const p = projects.find((x) => x.id === id); out.push(`- [${tr(p.title, 'en')}](${abs(lhref('en', `projects/${p.id}/`))}): ${one(tr(p.desc, 'en'))}`); }
+  out.push('', '## All projects', '');
   for (const p of projects) out.push(`- [${tr(p.title, 'en')}](${abs(lhref('en', `projects/${p.id}/`))}): ${one(tr(p.tag, 'en'))}. ${one(tr(p.desc, 'en'))}`);
   out.push('', '## Write-ups and documentation', '');
   for (const d of docsFor('en')) out.push(`- [${d.title}](${abs(lhref('en', `docs/${d.slug}/`))}): ${one(d.desc || tr(CATEGORIES[d.category], 'en'))}`);
@@ -59,6 +62,7 @@ export function llmsFull() {
     if (p.repoUrl) out.push(`Source: ${p.repoUrl}`);
     out.push('', `${one(tr(p.tag, 'en'))}. ${one(tr(p.desc, 'en'))}`);
     if (p.long) out.push('', one(tr(p.long, 'en')));
+    for (const i of faq[p.id]?.items ?? []) out.push('', `Q: ${tr(i.q, 'en')}`, `A: ${tr(i.a, 'en')}`);
     for (const s of p.story ?? []) out.push('', `**${one(tr(s.h, 'en'))}.** ${one(tr(s.p, 'en'))}`);
     out.push('');
   }
