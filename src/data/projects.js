@@ -15,6 +15,7 @@ const thumbs = (k) => G(k).map((g) => g.thumb);
 const alts = (k) => G(k).map((g) => g.alt);
 
 // progress: { value: 0-100, last: 'YYYY-MM-DD' (latest GitHub commit / Vercel deploy), basis: why that number }
+// A finished project has { value: 100, state: 'finished' | 'updates', finished: 'YYYY-MM' } and shows one line instead of a bar.
 // Only projects with real activity in roughly the last three weeks carry one. The percentage is a judgement,
 // not a measurement, so every value says how it was derived. Re-check it when the project moves.
 // layf paintings, flattened from the episode and asset PSDs in the animation backup (public/img/projects/layf): [file, alt]
@@ -94,22 +95,22 @@ const raw = [
   { id: 'csrutils', repo: 'CSRutils', fields: ['systems'], interests: ['infra'], image: `${P}/csrutils.png`,
     title: 'CSRutils', tag: { en: 'Pick a safe csr-active-config', sk: 'Výber bezpečného csr-active-config' },
     desc: { en: 'Utilities that help work out the right SIP / csr-active-config value for your use case without leaving the system exposed.', sk: 'Nástroje, ktoré pomôžu nájsť správnu hodnotu SIP / csr-active-config pre tvoj prípad bez toho, aby zostal systém odkrytý.' } },
-  { id: 'dolisty', repo: 'dolisty', rank: 3, image: `${P}/dolisty.png`, fields: ['software'], interests: ['web', 'automation'], year: 2026, tools: ['Windows', 'Linux', 'Android', 'Web'],
-    app: { os: 'Windows, Linux, Android, Web', category: 'ProductivityApplication', license: 'MIT' },
+  { id: 'dolisty', repo: 'dolisty', rank: 3, image: `${P}/dolisty-brand.png`, fields: ['software'], interests: ['web', 'automation'], year: 2026, tools: ['Windows', 'macOS', 'Linux', 'Android', 'iPhone', 'Web'],
+    app: { os: 'Windows, macOS, Linux, Android, iOS, Web', category: 'ProductivityApplication', license: 'MIT' },
     title: 'Dolisty', tag: { en: 'The to-do list where finishing feels like something', sk: 'To-do zoznam, v ktorom dokončenie niečo znamená' },
-    desc: { en: 'A free, open-source to-do app for Windows, Linux, Android and the web (formerly twodolisty). Nested subtasks, a mind map for every task, list, board, calendar, matrix and timeline views, habits, karma and private end-to-end encrypted sync, with no account.', sk: 'Bezplatná to-do aplikácia s otvoreným kódom pre Windows, Linux, Android a web (predtým twodolisty). Vnorené podúlohy, myšlienková mapa ku každej úlohe, zobrazenia zoznam, tabuľa, kalendár, matica a časová os, návyky, karma a súkromná šifrovaná synchronizácia bez účtu.' },
+    desc: { en: 'A free, open-source to-do app for Windows, Mac, Linux, Android, iPhone and the web (formerly twodolisty). Nested subtasks, a mind map for every task, list, board, calendar, matrix and timeline views, habits, karma and private end-to-end encrypted sync, with no account.', sk: 'Bezplatná to-do aplikácia s otvoreným kódom pre Windows, Mac, Linux, Android, iPhone a web (predtým twodolisty). Vnorené podúlohy, myšlienková mapa ku každej úlohe, zobrazenia zoznam, tabuľa, kalendár, matica a časová os, návyky, karma a súkromná šifrovaná synchronizácia bez účtu.' },
     links: [{ label: 'dolisty.app', href: 'https://dolisty.app' }],
-    progress: { value: 75, last: '2026-12-08', basis: {
-      en: 'My own estimate, counted against the plan for a first full release: the rebuilt app with subtasks, mind maps, five views, habits, sync and 23 languages is out on dolisty.app; remaining work is polish, the Android build and wider testing. Renamed from twodolisty and rebranded.',
-      sk: 'Môj vlastný odhad voči plánu prvého úplného vydania: prestavaná aplikácia s podúlohami, myšlienkovými mapami, piatimi zobrazeniami, návykmi, synchronizáciou a 23 jazykmi je na dolisty.app; ostáva doladenie, build pre Android a širšie testovanie. Premenované z twodolisty a nová identita.' } } },
-  { id: 'notepadex', repo: 'notepadex', rank: 1, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust'], lang: 'Rust',
-    app: { os: 'Windows', category: 'DeveloperApplication', license: 'GPL-3.0' },
-    title: 'NotepadEX', tag: { en: 'The notepad, extended: Notepad++ in Rust', sk: 'Poznámkový blok, rozšírený: Notepad++ v Ruste' },
-    desc: { en: 'Notepad++ rebuilt in Rust: the same menus, dialogs and shortcuts, as free software under GPL-3.0. Windows first. The goal is that Notepad++ users cannot tell it apart, then plugins, themes and more platforms.', sk: 'Notepad++ prestavaný v Ruste: rovnaké menu, dialógy a skratky, ako slobodný softvér pod GPL-3.0. Najprv Windows. Cieľom je, aby ho používatelia Notepad++ nerozoznali, potom pluginy, témy a ďalšie platformy.' },
+    progress: { value: 75, last: '2027-01-02', basis: {
+      en: 'My own estimate, counted against the plan for a first full release: the rebuilt app with subtasks, mind maps, five views, habits, sync and 25 languages is out on dolisty.app, now with Mac and phone apps; remaining work is the app stores, polish and wider testing. Renamed from twodolisty and rebranded.',
+      sk: 'Môj vlastný odhad voči plánu prvého úplného vydania: prestavaná aplikácia s podúlohami, myšlienkovými mapami, piatimi zobrazeniami, návykmi, synchronizáciou a 25 jazykmi je na dolisty.app, už aj s aplikáciami pre Mac a telefóny; ostávajú obchody s aplikáciami, doladenie a širšie testovanie. Premenované z twodolisty a nová identita.' } } },
+  { id: 'notepadex', repo: 'notepadex', rank: 1, image: `${P}/notepadex-brand.png`, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust', 'Windows', 'macOS', 'Linux', 'Web'], lang: 'Rust',
+    app: { os: 'Windows, macOS, Linux, Web', category: 'DeveloperApplication', license: 'GPL-3.0' },
+    title: 'NotepadEX', tag: { en: 'The notepad, extended and rebuilt in Rust', sk: 'Poznámkový blok, rozšírený a prestavaný v Ruste' },
+    desc: { en: 'A fast, native code editor with the classic Notepad++ menus, dialogs and shortcuts, rebuilt in Rust. In public beta for Windows, macOS, Linux and the browser, with git, language servers, a terminal, Markdown notes and diagrams built in. Free software under GPL-3.0.', sk: 'Rýchly natívny editor kódu s klasickými menu, dialógmi a skratkami Notepad++, prestavaný v Ruste. Vo verejnej bete pre Windows, macOS, Linux a prehliadač, so vstavaným gitom, jazykovými servermi, terminálom, Markdown poznámkami a diagramami. Slobodný softvér pod GPL-3.0.' },
     links: [{ label: 'notepadex.com', href: 'https://www.notepadex.com' }],
-    progress: { value: 75, last: '2026-12-08', basis: {
-      en: 'My own estimate against the parity goal: the editor core and the main Notepad++ menus, dialogs and shortcuts are in place; remaining are the long tail of parity features (Find in Files, Document Map, Function List, macros, sessions, preferences) and a first public release. Still early development.',
-      sk: 'Môj vlastný odhad voči cieľu parity: jadro editora a hlavné menu, dialógy a skratky Notepad++ sú hotové; ostáva dlhý chvost funkcií (Hľadať v súboroch, Mapa dokumentu, Zoznam funkcií, makrá, relácie, nastavenia) a prvé verejné vydanie. Stále skorý vývoj.' } } },
+    progress: { value: 75, last: '2027-01-02', basis: {
+      en: 'My own estimate on the way to version 1.0. NotepadEX is in public beta, with downloads for Windows, macOS and Linux and a web app, and new versions come out often. What remains is the rest of the Notepad++ and Zed features, signed builds and polish.',
+      sk: 'Môj vlastný odhad na ceste k verzii 1.0. NotepadEX je vo verejnej bete, na stiahnutie pre Windows, macOS a Linux a ako webová aplikácia, a nové verzie vychádzajú často. Ostávajú zvyšné funkcie Notepad++ a Zed, podpísané buildy a doladenie.' } } },
   { id: 'honeypot-ids', repo: 'presshaven/presshaven', rank: 2, lang: 'Lua', fields: ['systems', 'software'], interests: ['infra'], image: `${P}/presshaven.png`,
     title: 'presshaven.io', tag: { en: 'Honeypot digital twin', sk: 'Digitálne dvojča honeypotu' },
     desc: { en: 'A honeypot digital-twin environment for more than just WooCommerce: bait services that record what attackers try, with observability dashboards and an autonomous attacker agent used to test how well the decoys hold up.', sk: 'Prostredie digitálneho dvojčaťa honeypotu nielen pre WooCommerce: návnadové služby, ktoré zaznamenajú, čo útočníci skúšajú, s observability dashboardmi a autonómnym útočníckym agentom na testovanie, ako dobre návnady obstoja.' },
@@ -121,9 +122,9 @@ const raw = [
     title: 'TPFanCtrl3', tag: { en: 'Fast, native fan control for business laptops', sk: 'Rýchle, natívne ovládanie ventilátorov pre biznis notebooky' },
     desc: { en: 'Fan control for business laptops on Windows and Linux, written in Rust: the successor of TPFanCtrl2, with fan curves, profiles, sensors and history, in a professional and a basic mode.', sk: 'Ovládanie ventilátorov pre biznis notebooky na Windowse a Linuxe, napísané v Ruste: nástupca TPFanCtrl2 s krivkami ventilátorov, profilmi, senzormi a históriou, v profesionálnom a základnom režime.' },
     links: [{ label: 'GitHub', href: 'https://github.com/iairu/TPFanCtrl3' }],
-    progress: { value: 60, last: '2026-12-23', basis: {
-      en: 'My own estimate: a working release with installers exists and the main modes are in place; hardware coverage on more laptop models and polish remain. New project, active in late December.',
-      sk: 'Môj vlastný odhad: funguje vydanie s inštalátormi a hlavné režimy sú hotové; ostáva pokrytie ďalších modelov notebookov a doladenie. Nový projekt, aktívny koncom decembra.' } } },
+    progress: { value: 100, state: 'updates', finished: '2026-12', basis: {
+      en: 'The app is complete and receives quarterly updates.',
+      sk: 'Aplikácia je hotová a dostáva štvrťročné aktualizácie.' } } },
   { id: 'richcord', repo: 'richcord', lang: 'C#', year: 2026, fields: ['software'], interests: ['automation'], tools: ['.NET 8', 'WPF', 'Windows'],
     title: 'Richcord', tag: { en: 'Rich presence for Discord', sk: 'Rich presence pre Discord' },
     desc: { en: 'A Windows tray app that shows what you are working on as your Discord status: it scans your PC and turns open apps into rich presence. Built with .NET 8 and WPF, Apache-2.0.', sk: 'Aplikácia v systémovej lište Windowsu, ktorá zobrazuje, na čom pracuješ, ako tvoj stav na Discorde: prehľadá PC a z otvorených aplikácií vytvorí rich presence. Postavené na .NET 8 a WPF, Apache-2.0.' },
@@ -131,11 +132,11 @@ const raw = [
     progress: { value: 50, last: '2026-12-23', basis: {
       en: 'My own estimate: releases, CI, docs and a privacy policy are in place; remaining are broader app detection and polish. New project, active in late December.',
       sk: 'Môj vlastný odhad: vydania, CI, dokumentácia a zásady súkromia sú hotové; ostáva širšie rozpoznávanie aplikácií a doladenie. Nový projekt, aktívny koncom decembra.' } } },
-  { id: 'open-mincho-font', repo: 'OpenMinchoFont', lang: 'Python', year: 2026, fields: ['design', 'software'], interests: ['visual'], tools: ['Python'],
+  { id: 'open-mincho-font', repo: 'open-mincho-mono', image: `${P}/open-mincho-brand.png`, lang: 'Python', year: 2026, fields: ['design', 'software'], interests: ['visual'], tools: ['Python'],
     app: { os: 'Windows, macOS, Linux', category: 'DesignApplication', license: 'Arphic Public License' },
     title: 'Open Mincho Mono', tag: { en: 'An open monospaced Mincho pixel font for code', sk: 'Otvorený monospace pixelový font Mincho pre kód' },
     desc: { en: 'An openly licensed stand-in for MS Mincho in text and code: crisp one-pixel strokes at small sizes, smooth outlines at large ones, in three families (smooth, Crisp, Pixel) with bold and italic. Covers Latin, Cyrillic, Vietnamese, Hindi, Japanese, Korean and Chinese, built only from open fonts.', sk: 'Otvorene licencovaná náhrada MS Mincho pre text a kód: ostré jednopixelové ťahy v malých veľkostiach, hladké obrysy vo veľkých, v troch rodinách (hladká, Crisp, Pixel) s tučným a kurzívou. Pokrýva latinku, cyrilicku, vietnamčinu, hindčinu, japončinu, kórejčinu a čínštinu, postavený len z otvorených fontov.' },
-    links: [{ label: 'GitHub', href: 'https://github.com/iairu/OpenMinchoFont' }] },
+    links: [{ label: 'openmincho.com', href: 'https://openmincho.com' }] },
   { id: 'glagolitic', repo: 'glagolitic', fields: ['software', 'design'], interests: ['web', 'visual'], image: `${P}/glagolitic.png`,
     title: 'Glagolitic converter', tag: { en: 'Latin to Glagolitic script', sk: 'Latinka na hlaholiku' },
     desc: { en: 'A converter between Latin and Glagolitic script, the oldest Slavic alphabet, built with Svelte.', sk: 'Prevodník medzi latinkou a hlaholikou, najstarším slovanským písmom, postavený na Svelte.' } },
@@ -161,14 +162,12 @@ const raw = [
   { id: 'usb-caps', repo: 'smvit-usbcaps-project-website', fields: ['hardware', 'systems'], interests: ['maker', 'infra'],
     title: 'USB-caps', tag: { en: 'Smart USB-TTL serial converter', sk: 'Inteligentný USB-TTL prevodník' },
     desc: { en: 'Advanced USB-TTL serial converter with automatic detection, BLE-based protection against USB Killers and a wireless terminal. Documentation site of the hardware project.', sk: 'Pokročilý USB-TTL sériový prevodník s automatickou detekciou, ochranou pred USB Killerom cez BLE a bezdrôtovým terminálom. Dokumentačný web hardvérového projektu.' } },
-  { id: 'nightjar-gift', repo: 'ST-017-PromoSite', lang: 'Astro', fields: ['hardware', 'art3d', 'software'], interests: ['maker', 'visual', 'web', 'audio'], featured: true, image: '/img/nightjar-gift.png',
-    title: 'NightJar.Gift', tag: { en: 'A CNC-carved nightjar that sings', sk: 'CNC vyrezaný lelek, ktorý spieva' },
-    desc: { en: 'A wooden nightjar with a button on its back: hold it and the bird sings its churring night call, let go and it sleeps. CAD model, CNC toolpaths, board v1 to v8, documentation and the promo site, all in the open.', sk: 'Drevený lelek s tlačidlom na chrbte: podrž ho a vták zaspieva svoj vrčivý nočný hlas, pusti a zaspí. CAD model, CNC dráhy, dosky v1 až v8, dokumentácia a promo web, všetko otvorene.' },
-    long: { en: 'NightJar.Gift is the project that sums up this portfolio: a 3D model becomes toolpaths, toolpaths become two halves of beech, and a circuit with no microcontroller and no firmware sits inside. It is built for the course Systems Thinking in IT and Digital Fabrication at FIIT STU. Every board revision, dead end and fix is documented.', sk: 'NightJar.Gift je projekt, ktorý zhŕňa celé toto portfólio: 3D model sa mení na dráhy nástroja, dráhy na dve polovice buku a vnútri je obvod bez mikrokontroléra a bez firmvéru. Vzniká v predmete Systémové myslenie v IT a digitálna fabrikácia na FIIT STU. Každá verzia dosky, slepá ulička a oprava je zdokumentovaná.' },
-    links: [{ label: 'nightjar.gift', href: 'https://nightjar.gift' }, { label: { en: 'Documentation (KNIFES)', sk: 'Dokumentácia (KNIFES)' }, href: 'https://knifes.nightjar.gift', only: 'en' }, { label: { en: 'Watch', sk: 'Pozeriť' }, href: 'https://www.youtube.com/watch?v=6mqjNdsBB7U' }, { label: { en: 'NightJar Status Presentation', sk: 'NightJar Status Presentation' }, href: 'https://slides.nightjar.gift' }],
-    progress: { value: 90, last: '2026-12-02', basis: {
-      en: 'Counted against the course deliverables: CAD model, CNC toolpaths, boards v1 to v8, documentation, promo site and final presentation are all in place (about 9 of 10); what remains is the last polish and the handover. The promo site restyle landed on 2 December, the final presentation on 30 November.',
-      sk: 'Počítané podľa výstupov predmetu: CAD model, CNC dráhy, dosky v1 až v8, dokumentácia, promo web a záverečná prezentácia sú hotové (asi 9 z 10); zostáva posledné doladenie a odovzdanie. Reštyle promo webu pristál 2. decembra, záverečná prezentácia 30. novembra.' } } },
+  { id: 'nightjar-gift', repo: 'PRJ-042-PromoSite', lang: 'Astro', fields: ['hardware', 'art3d', 'software'], interests: ['maker', 'visual', 'web', 'audio'], featured: true, image: '/img/nightjar.png',
+    title: 'Nightjar Gift', tag: { en: 'A wooden bird that sings back when you whistle', sk: 'Drevený vták, ktorý odpovedá spevom na pískanie' },
+    desc: { en: 'A wooden nightjar with a micro:bit inside. Press the button on top and it listens for a minute: whistle, and the bird sings back. It runs on two AAA batteries and switches itself off.', sk: 'Drevený lelek s micro:bitom vo vnútri. Stlač tlačidlo navrchu a minútu počúva: zapískaj a vták ti zaspieva. Beží na dve AAA batérie a sám sa vypne.' },
+    long: { en: 'Nightjar Gift sums up this portfolio: 3D modelling, CNC, electronics, firmware and a website in one object you can hold. Two students made it for the course Systems Thinking in IT and Digital Fabrication at FIIT STU. The first prototype ran on an ESP32; the micro:bit replaced it because it is cheaper and easier to get. Every step is written up in the documentation.', sk: 'Nightjar Gift zhŕňa celé toto portfólio: 3D modelovanie, CNC, elektronika, firmvér a web v jednom predmete, ktorý sa dá chytiť do ruky. Vytvorili ho dvaja študenti v predmete Systémové myslenie v IT a digitálna fabrikácia na FIIT STU. Prvý prototyp bežal na ESP32; micro:bit ho nahradil, lebo je lacnejší a ľahšie dostupný. Každý krok je opísaný v dokumentácii.' },
+    links: [{ label: 'nightjar.gift', href: 'https://nightjar.gift' }, { label: { en: 'Documentation (KNIFES)', sk: 'Dokumentácia (KNIFES)' }, href: 'https://knifes.nightjar.gift', only: 'en' }, { label: { en: 'Watch', sk: 'Pozeriť' }, href: 'https://www.youtube.com/watch?v=6mqjNdsBB7U' }, { label: { en: 'Status presentation', sk: 'Prezentácia o stave projektu' }, href: 'https://slides.nightjar.gift' }],
+    progress: { value: 100, state: 'finished', finished: '2026-12' } },
   { id: 'angular-dotnet', repo: 'angular-dotnet-docker-boilerplate', fields: ['software', 'systems'], interests: ['web', 'infra'], image: `${P}/angulardotnet.png`,
     title: 'Angular + .NET boilerplate', tag: { en: 'Full-stack starter with Docker', sk: 'Full-stack základ s Dockerom' },
     desc: { en: 'Tested template: Angular front end, .NET C# back end, Docker and an Nginx reverse proxy so one port serves both.', sk: 'Otestovaná šablóna: Angular frontend, .NET C# backend, Docker a Nginx reverse proxy, aby oba bežali cez jeden port.' } },
@@ -298,8 +297,7 @@ const raw = [
     gallery: srcs('illustration'), thumbs: thumbs('illustration'), alts: alts('illustration') },
   { id: 'sketches', year: 2024, fields: ['design', 'art3d'], interests: ['visual'], tools: ['Procreate', 'Clip Studio Paint'],
     title: { en: 'Sketches', sk: 'Skice' }, tag: { en: 'From the ayu_animations account', sk: 'Z účtu ayu_animations' },
-    desc: { en: 'Sketches related to my animation Instagram account ayu_animations.', sk: 'Skice súvisiace s mojím animačným Instagram účtom ayu_animations.' },
-    links: [{ label: 'Instagram ayu_animations', href: 'https://www.instagram.com/ayu_animations' }],
+    desc: { en: 'Sketches related to my animations, published as ayu_animations.', sk: 'Skice súvisiace s mojimi animáciami, zverejnené ako ayu_animations.' },
     gallery: srcs('sketches'), thumbs: thumbs('sketches'), alts: alts('sketches') },
   { id: 'environment-paintings', year: 2022, fields: ['design', 'art3d'], interests: ['visual'], tools: ['Procreate', 'Clip Studio Paint'],
     title: { en: 'Environment paintings', sk: 'Maľby prostredí' }, tag: { en: 'Background art for my animation', sk: 'Pozadia pre moju animáciu' },
@@ -310,7 +308,7 @@ const raw = [
     desc: { en: 'Acrylic and oil on canvas, focused on expressionism and portraits, plus hand-built costumes and props from fabric and EVA foam.', sk: 'Akryl a olej na plátne so zameraním na expresionizmus a portréty, plus ručne vyrobené kostýmy a rekvizity z látky a EVA peny.' } },
   { id: 'layf-animation', year: 2016, fields: ['art3d', 'design'], interests: ['visual'], image: `${P}/layf/cover.jpg`, tools: ['Blender', 'Clip Studio Paint'],
     title: { en: 'layf (animated series)', sk: 'layf (animovaný seriál)' }, tag: { en: 'In the making since 2016', sk: 'Vzniká od roku 2016' },
-    desc: { en: 'An animated series I have worked on extensively since early 2016, about the time I started learning Japanese (unrelated). Restarted from scratch in 2020 for artistic improvement and mostly on hiatus since 2021. Updates appear on the ayu_animations Instagram.', sk: 'Animovaný seriál, na ktorom intenzívne pracujem od začiatku roku 2016, približne v čase, keď som sa začal učiť japončinu (nesúvisí). V roku 2020 som ho začal úplne odznova kvôli umeleckému zlepšeniu a od roku 2021 je väčšinou pozastavený. Novinky sa objavujú na Instagrame ayu_animations.' },
+    desc: { en: 'An animated series I have worked on extensively since early 2016, about the time I started learning Japanese (unrelated). Restarted from scratch in 2020 for artistic improvement and mostly on hiatus since 2021.', sk: 'Animovaný seriál, na ktorom intenzívne pracujem od začiatku roku 2016, približne v čase, keď som sa začal učiť japončinu (nesúvisí). V roku 2020 som ho začal úplne odznova kvôli umeleckému zlepšeniu a od roku 2021 je väčšinou pozastavený.' },
     long: { en: 'Two runs of the same idea. The first ran from 2016 to 2019: short everyday scenes from a childhood in Slovakia, drawn frame by frame, with 15 episodes finished and many more planned. The 2020 restart redrew the world from scratch, which is where the environment paintings and sketches on this site come from.', sk: 'Dva behy jedného nápadu. Prvý trval od roku 2016 do 2019: krátke každodenné scény z detstva na Slovensku, kreslené po políčkach, s 15 dokončenými epizódami a mnohými ďalšími v pláne. Reštart v roku 2020 prekreslil svet od základov, odtiaľ pochádzajú aj maľby prostredí a skice na tejto stránke.' },
     story: [
       { h: { en: 'Finished: the first 15 episodes', sk: 'Dokončené: prvých 15 epizód' },
@@ -361,6 +359,11 @@ export const projects = raw.map((p) => {
 
 export const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
+/** Hand-picked work, best first. Shown on the home page and at the top of the project list's default order. */
+export const picks = ['nightjar-gift', 'notepadex', 'honeypot-ids', 'dolisty', 'tpfanctrl3', 'findacat'].map((id) => byId[id]);
+/** Default order of the project list: the picks, then by stars. */
+export const ordered = [...picks, ...projects.filter((p) => !picks.includes(p))];
+
 /** Count items per key for a facet, only counting keys present. */
 export function facet(list, pick) {
   const m = new Map();
@@ -369,4 +372,4 @@ export function facet(list, pick) {
 }
 
 /** Projects with a progress bar: hand-ranked ones first (rank 1 = biggest investment), then the rest by most recent activity. */
-export const inFocus = projects.filter((p) => p.progress).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || b.progress.last.localeCompare(a.progress.last) || b.progress.value - a.progress.value);
+export const inFocus = projects.filter((p) => p.progress).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || (b.progress.last ?? b.progress.finished).localeCompare(a.progress.last ?? a.progress.finished) || b.progress.value - a.progress.value);

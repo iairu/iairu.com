@@ -30,7 +30,7 @@ const isHome = here === lhref(lang);
 <nav class="tabs" aria-label="Main">
   <div class="glass" aria-hidden="true"></div>
   <div class="tabs-scroll wrap">
-    <a href={lhref(lang)} aria-current={isHome ? 'page' : undefined}>{T.nav.home}</a>
+    <a class="home" href={lhref(lang)} aria-current={isHome ? 'page' : undefined}>{T.nav.home}</a>
     {nav.map((n) => <a href={lhref(lang, n.path)} aria-current={active(n.path) ? 'page' : undefined}>{T.nav[n.key]}</a>)}
   </div>
 </nav>
@@ -52,7 +52,7 @@ const isHome = here === lhref(lang);
   .tools { display: flex; align-items: center; gap: .4rem; flex: none; }
   .langs { display: inline-flex; border: 1px solid var(--line2); }
   .langs a { font: 500 .72rem var(--mono); padding: .45rem .55rem; color: var(--soft); text-decoration: none; }
-  .langs a[aria-current='true'] { background: var(--accent); color: var(--on-accent); }
+  .langs a[aria-current='true'] { background: var(--ink); color: var(--bg); }
   .icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; background: none; border: 1px solid transparent; color: var(--ink); cursor: pointer; border-radius: 2px; }
   .icon-btn:hover { border-color: var(--line2); }
   :global(:root[data-theme='dark']) .ic-sun, :global(:root[data-theme='light']) .ic-moon { display: none; }
@@ -67,6 +67,12 @@ const isHome = here === lhref(lang);
   .tabs a[aria-current='page']::after { content: ''; position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 2px; background: var(--accent-fill); }
 
   @media (max-width: 640px) {
-    .langs { display: none; }
+    .bar { gap: .6rem; }
+    .langs a { display: inline-grid; place-items: center; min-width: 36px; min-height: 36px; padding: 0 .4rem; }
+    /* the logo already leads home; without that tab the other five fit a 360px screen */
+    .tabs .home { display: none; }
+    .tabs-scroll { justify-content: space-between; }
+    .tabs a { padding: 0 .1rem; font-size: clamp(.8rem, 3.7vw, .9rem); }
+    .tabs a[aria-current='page']::after { left: 0; right: 0; }
   }
 </style>

@@ -58,7 +58,7 @@ const S = [
   { lang: 'sk', title: 'Linux a HTTP', desc: 'Inštalácia Apache a WordPress: adresy, stránky a konfigurácia.', href: '/dl/linux-http.pdf', tag: 'PDF' },
   { lang: 'sk', title: 'Linux príkazy: tahák', desc: 'Jednostránkový prehľad bežných príkazov.', href: '/dl/linux-prikazy.svg', tag: 'SVG' },
   { lang: 'sk', title: 'Seminárna práca', desc: 'Písaná seminárna práca z FIIT STU.', href: '/dl/seminarka.pdf', tag: 'PDF' },
-  { lang: 'en', title: 'NightJar.Gift documentation (KNIFES)', desc: 'Build log, board versions and project management of the wooden nightjar.', href: 'https://knifes.nightjar.gift', tag: 'external' },
+  { lang: 'en', title: 'Nightjar Gift documentation (KNIFES)', desc: 'Build log, prototypes and project management of the wooden nightjar.', href: 'https://knifes.nightjar.gift', tag: 'external' },
 ];
 export const CATEGORIES = {
   guides: { en: 'Guides and logs', sk: 'Návody a zápisky' },

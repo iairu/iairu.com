@@ -1,36 +1,19 @@
 ---
 import Base from "../../layouts/Base.astro";
+import MinchoSamples from "../../components/MinchoSamples.astro";
 import CardFan from "../../components/CardFan.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import Icon from "../../components/Icon.astro";
 import { LANGS } from "../../data/i18n.js";
-import { fields, person, links } from "../../data/site.js";
-import { projects, inFocus, facet, byId } from "../../data/projects.js";
+import { fields, person } from "../../data/site.js";
+import { projects, picks, facet, byId } from "../../data/projects.js";
 import { tr, lhref } from "../../data/util.js";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const T = (en, sk) => (lang === "sk" ? sk : en);
-// not shown in the most-liked band (they stay in the full list)
-const notTop = new Set(["tables-cms", "apfs-fuse-freebsd", "aiv-logic-plugins", "coffee-machine"]);
-const top = projects.filter((p) => !notTop.has(p.id)).slice(0, 6);
-// hidden from "projects of focus" here; their pages and progress data stay
-const notFocus = new Set(["quiz", "nightjar-gift", "richcord", "iairu-com"]);
-const focus = inFocus.filter((p) => !notFocus.has(p.id));
 const mincho = byId["open-mincho-font"];
-const minchoSvg = import.meta.glob("../../assets/mincho/*.svg", { query: "?raw", import: "default", eager: true });
-const minchoSizes = [16, 22, 32, 48];
-const minchoModes = [
-    { id: "regular", name: T("Regular", "Normálny") },
-    { id: "bold", name: T("Bold", "Tučný") },
-    { id: "italic", name: T("Italic", "Kurzíva") },
-    { id: "bold-italic", name: T("Bold italic", "Tučná kurzíva") },
-].map((m) => ({ ...m, rows: minchoSizes.map((n) => ({ n, svg: minchoSvg[`../../assets/mincho/${m.id}-${n}.svg`] })) }));
-const minchoLangs = T(
-    "English, Slovak, Russian, Vietnamese, Hindi, Japanese, Chinese, Korean",
-    "angličtina, slovenčina, ruština, vietnamčina, hindčina, japončina, čínština, kórejčina",
-);
-const art = ["echo", "pain-sneaks-in", "bad-apple", "layf-animation", "zenit", "comics", "ghast"].map((i) => byId[i]);
+const art = ["echo", "layf-animation", "comics", "zenit"].map((i) => byId[i]);
 const counts = facet(projects, (p) => p.fields);
 ---
 
@@ -38,44 +21,39 @@ const counts = facet(projects, (p) => p.fields);
     lang={lang}
     path=""
     description={T(
-        'Ondrej "iairu" Špánik takes one challenge at a time and finishes it: prompt engineering, software, security, electronics, 3D and design, every project open.',
-        "Ondrej „iairu“ Špánik berie jednu výzvu naraz a dotiahne ju: prompt engineering, softvér, bezpečnosť, elektronika, 3D a dizajn, každý projekt otvorený.",
+        'Ondrej "iairu" Špánik is a prompt engineer and maker from Bratislava. See ' + projects.length + ' projects across AI, software, security, electronics, 3D and design.',
+        "Ondrej „iairu“ Špánik je prompt inžinier a maker z Bratislavy. Pozri si " + projects.length + " projektov: AI, softvér, bezpečnosť, elektronika, 3D a dizajn.",
     )}
 >
     <section class="hero">
         <div class="wrap">
-            <h1>{T("Total geek.", "Totálny geek.")}</h1>
+            <h1>
+                <span class="big">{T("Total geek.", "Totálny geek.")}</span>{" "}
+                <span class="who">{T('Ondrej "iairu" Špánik, prompt engineer and maker from Bratislava.', "Ondrej „iairu“ Špánik, prompt inžinier a maker z Bratislavy.")}</span>
+            </h1>
+            <div class="cta">
+                <a class="btn primary" href={lhref(lang, "projects/")}>{T("See projects", "Pozri projekty")}</a>
+                <a class="btn ghost" href={lhref(lang, "contact/")}>{T("Contact me", "Napíš mi")}</a>
+            </div>
         </div>
         <CardFan lang={lang} />
     </section>
 
-    <section class="block band lit corner" aria-labelledby="most-liked">
-        <img
-            class="corner-art"
-            src="/img/bio.png"
-            alt=""
-            width="700"
-            height="287"
-            loading="lazy"
-            decoding="async"
-        />
+    <section class="block band lit" aria-labelledby="most-liked">
         <div class="wrap">
             <div class="sec-head">
                 <h2 id="most-liked">
-                    {T(
-                        "What people on GitHub liked most",
-                        "Čo sa ľuďom na GitHube páčilo najviac",
-                    )}
+                    {T("Selected projects", "Vybrané projekty")}
                 </h2>
                 <p>
                     {T(
-                        "The full list is ordered the same way, and you can filter it.",
-                        "Celý zoznam je zoradený rovnako a dá sa filtrovať.",
+                        "The work I would show you first. The bars are my own estimate of how far each unfinished one is.",
+                        "Práce, ktoré by som ti ukázal ako prvé. Pruhy sú môj vlastný odhad, ako ďaleko je každá rozpracovaná.",
                     )}
                 </p>
             </div>
-            <div class="grid g3">
-                {top.map((p) => (
+            <div class="grid picks">
+                {picks.map((p) => (
                     <ProjectCard p={p} lang={lang} />
                 ))}
             </div>
@@ -98,59 +76,20 @@ const counts = facet(projects, (p) => p.fields);
                 </h2>
                 <p>
                     {T(
-                        "An open, monospaced stand-in for MS Mincho with crisp one-pixel strokes, covering 238 languages. Below is the Pixel font in all four modes, each at 16, 22, 32 and 48 px and drawn at true size, one font pixel per screen pixel.",
-                        "Otvorená monospace náhrada MS Mincho s ostrými jednopixelovými ťahmi, ktorá pokrýva 238 jazykov. Nižšie je font Pixel vo všetkých štyroch režimoch, každý vo veľkostiach 16, 22, 32 a 48 px a nakreslený v skutočnej veľkosti, jeden pixel fontu na jeden pixel obrazovky.",
+                        "An open, monospaced stand-in for MS Mincho with crisp one-pixel strokes, covering more than 200 languages. Every sample is drawn at true size.",
+                        "Otvorená monospace náhrada MS Mincho s ostrými jednopixelovými ťahmi, ktorá pokrýva viac ako 200 jazykov. Každá ukážka je v skutočnej veľkosti.",
                     )}
                 </p>
             </div>
-            <div class="grid mincho-grid">
-                {minchoModes.map((m) => (
-                    <figure class="sample">
-                        <figcaption>{m.name}</figcaption>
-                        {m.rows.map((r) => (
-                            <div class="row">
-                                <span class="px">{r.n} px</span>
-                                <div class="pix" set:html={r.svg} />
-                            </div>
-                        ))}
-                    </figure>
-                ))}
-            </div>
-            <p class="langs">
-                {T("Shown in", "Ukážka v jazykoch")}: {minchoLangs}. {T(
-                    "The italic styles only slant Latin and Cyrillic letters, so their cards show just those.",
-                    "Kurzíva šikmo kreslí len latinku a cyriliku, preto jej karty ukazujú len tie.",
-                )}
-            </p>
+            <MinchoSamples lang={lang} modes={["regular"]} />
             <p class="more cta">
                 <a class="btn primary" href={lhref(lang, "projects/open-mincho-font/")}>
                     {T("About the font", "O fonte")}
                 </a>
                 <a class="btn ghost" href={mincho.links[0].href} rel="noopener" target="_blank">
-                    GitHub <Icon name="ext" />
+                    openmincho.com <Icon name="ext" />
                 </a>
             </p>
-        </div>
-    </section>
-
-    <section class="block" aria-labelledby="focus">
-        <div class="wrap">
-            <div class="sec-head">
-                <h2 id="focus">
-                    {T("Projects of focus right now", "Projekty, na ktorých práve pracujem")}
-                </h2>
-                <p>
-                    {T(
-                        "What I have been committing to and deploying in the last weeks. The bars are my own estimate of how far each one is, with the reasoning on its page.",
-                        "Na čom som v posledných týždňoch pracoval a čo som nasadzoval. Pruhy sú môj vlastný odhad, ako ďaleko je každý projekt, s vysvetlením na jeho stránke.",
-                    )}
-                </p>
-            </div>
-            <div class="grid g3 focus">
-                {focus.map((p) => (
-                    <ProjectCard p={p} lang={lang} />
-                ))}
-            </div>
         </div>
     </section>
 
@@ -186,21 +125,6 @@ const counts = facet(projects, (p) => p.fields);
             </ul>
         </div>
     </section>
-
-    <!-- <section class="block nj" aria-labelledby="nj">
-    <div class="wrap split">
-      <div>
-        <h2 id="nj">NightJar.Gift: {T('a wooden nightjar that sings', 'drevený lelek, ktorý spieva')}</h2>
-        <p class="lead">{T('A 3D model became CNC toolpaths, then two halves of beech with a circuit that has no microcontroller and no firmware. Hold the button on its back and it churrs; let go and it sleeps.', '3D model sa stal dráhami pre CNC, potom dvoma polovicami buku s obvodom bez mikrokontroléra a bez firmvéru. Podrž tlačidlo na jeho chrbte a vrčí; pusti a zaspí.')}</p>
-        <p class="temp" role="note"><b>{T('Temporary model.', 'Dočasný model.')}</b> {T('The 3D bird above is a stand-in, not the final version of the model.', 'Trojrozmerný lelok vyššie je zástupný, nie konečná verzia modelu.')}</p>
-        <div class="cta">
-          <a class="btn primary" href={lhref(lang, 'projects/nightjar-gift/')}>{T('Read the story', 'Prečítať príbeh')}</a>
-          <a class="btn ghost" href={links.nightjar} rel="noopener" target="_blank">nightjar.gift <Icon name="ext" /></a>
-        </div>
-      </div>
-      <img class="lel-img" src="/img/nightjar-gift.png" alt={T('NightJar.Gift promo picture', 'Promo obrázok NightJar.Gift')} loading="lazy" width="1200" height="630" data-zoom />
-    </div>
-  </section> -->
 
     <section class="block band" aria-labelledby="art">
         <div class="wrap">
@@ -286,7 +210,7 @@ const counts = facet(projects, (p) => p.fields);
         position: relative;
         padding-left: 0.55em;
         margin: 0;
-        max-width: 7ch;
+        max-width: 24rem;
         font-size: clamp(2.2rem, 6vw, 4.4rem);
         line-height: 1.04;
         letter-spacing: -0.025em;
@@ -299,8 +223,26 @@ const counts = facet(projects, (p) => p.fields);
         top: 0.12em;
         bottom: 0.12em;
         width: 0.22em;
-        background: var(--accent);
-        transform: skewX(var(--shear));
+        background: var(--accent-fill);
+    }
+    .hero .big {
+        display: block;
+        max-width: 7ch;
+    }
+    .hero .who {
+        display: block;
+        margin-top: 0.8rem;
+        font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: 0;
+        color: var(--soft);
+    }
+    .hero .cta {
+        margin: 1.2rem 0 clamp(1rem, 2.5vw, 2rem);
+    }
+    .picks {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     }
     .hero :global(.fan) {
         --cw: clamp(130px, 14vw, 180px);
@@ -321,7 +263,7 @@ const counts = facet(projects, (p) => p.fields);
             --cw: 104px;
         }
     }
-    /* seven compact art cards: four per row on wide screens, wrapping down to one column */
+    /* four compact art cards: four per row on wide screens, wrapping down to one column */
     .art5 {
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
     }
@@ -339,37 +281,6 @@ const counts = facet(projects, (p) => p.fields);
     }
     /* the most-starred band: flat, no corner glow */
     .band.lit { background: var(--bg2); }
-    /* the desk illustration (the workbench itself) leans on the right rail and fades up into the band */
-    .band.corner {
-        isolation: isolate;
-        overflow: hidden;
-    }
-    .corner-art {
-        position: absolute;
-        right: max(
-            6px,
-            calc(
-                (100% - min(100% - 2 * var(--gutter), var(--maxw))) / 2 -
-                    clamp(8px, 2.5vw, 32px)
-            )
-        );
-        bottom: 0;
-        z-index: -1;
-        pointer-events: none;
-        display: block;
-        width: min(46vw, 560px);
-        height: auto;
-        opacity: 0.42;
-        -webkit-mask-image: linear-gradient(
-            to top left,
-            #000 30%,
-            transparent 78%
-        );
-        mask-image: linear-gradient(to top left, #000 30%, transparent 78%);
-    }
-    :global(:root[data-theme="dark"]) .corner-art {
-        filter: invert(0.9) hue-rotate(180deg);
-    }
     .fields {
         list-style: none;
         padding: 0;
@@ -416,70 +327,6 @@ const counts = facet(projects, (p) => p.fields);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
-    }
-    /* the font specimens: pixel-exact SVGs in the ink colour, so they follow the theme */
-    .mincho-grid {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
-    }
-    .sample {
-        margin: 0;
-        background: var(--bg2);
-        border: 1px solid var(--line);
-        padding: 0.9rem 1rem 1.1rem;
-        min-width: 0;
-    }
-    .sample figcaption {
-        margin-bottom: 0.7rem;
-        font: 500 0.72rem var(--mono);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--soft);
-    }
-    .row + .row {
-        margin-top: 0.9rem;
-        padding-top: 0.7rem;
-        border-top: 1px dashed var(--line);
-    }
-    .px {
-        display: block;
-        margin-bottom: 0.35rem;
-        font: 500 0.68rem var(--mono);
-        color: var(--soft);
-    }
-    .pix {
-        overflow-x: auto;
-    }
-    .pix :global(svg.mincho) {
-        display: block;
-        /* true size: one font pixel is one CSS pixel, never scaled (the width and height attributes carry it) */
-        width: auto;
-        height: auto;
-        max-width: none;
-        color: var(--ink);
-    }
-    .langs {
-        margin: 1rem 0 0;
-        color: var(--soft);
-        font-size: 0.9rem;
-    }
-    .nj { background: none; }
-    .lel-img {
-        border: 1px solid var(--line);
-        width: 100%;
-        height: auto;
-    }
-    .temp {
-        border: 1px dashed var(--accent-fill);
-        padding: 0.6rem 0.9rem;
-        font-size: 0.9rem;
-        line-height: 1.5;
-        color: var(--soft);
-        max-width: 52ch;
-        margin-bottom: 1.4rem;
-    }
-    .temp b {
-        color: var(--accent-fill);
-        font-weight: 600;
     }
     .center {
         text-align: center;

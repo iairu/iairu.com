@@ -27,10 +27,10 @@ Success for a visit, in order:
 ## Operating Context
 
 - Visitors land on `/` (redirected by browser language) or deep-link into `/en/...` and `/sk/...`.
-- The project list is ordered by GitHub stars (snapshot in `src/data/repos.json`, refreshed with `npm run sync:repos`) and filtered on the client by field, interest, preset and starred, with filter state kept in the URL.
+- The project list starts with hand-picked work (`picks` in `src/data/projects.js`, also shown on the home page), then follows GitHub stars (snapshot in `src/data/repos.json`, refreshed with `npm run sync:repos`). It shows 12 projects at a time and filtered on the client by field, interest, preset and starred, with filter state kept in the URL.
 - Project detail pages link to the GitHub repo and live sites where they exist.
 - Write-ups (`src/content/docs/`) mix technical notes (iptables, IPv4 calc, AHK), a thesis, recipes and a Balkan travel log. Each is written in one language, and a note says so.
-- Art & 3D has its own section; a three.js hero viewer shows the Nightjar STL models (lazy-loaded).
+- Art & 3D has its own section; the home page opens with a fan of random project cards.
 - Site search runs from a static `search.json` per language.
 
 ## Capabilities and Constraints
@@ -50,7 +50,7 @@ Success for a visit, in order:
 
 ## Evidence on Hand
 
-- 56 real projects with GitHub star/language snapshots (`src/data/projects.js`, `src/data/repos.json`, `src/data/repo-images.json`).
+- 64 real projects with GitHub star/language snapshots (`src/data/projects.js`, `src/data/repos.json`, `src/data/repo-images.json`).
 - Project, art and repo imagery in `public/img/projects`, `public/img/art`, `public/img/repos`.
 - Nightjar 3D models (`public/models/*.stl`) and the live product at nightjar.gift / knifes.nightjar.gift.
 - 32 write-up files (16 topics × language variants) in `src/content/docs/`.

@@ -12,8 +12,6 @@ export const person = {
 export const links = {
   github: 'https://github.com/iairu',
   linkedin: 'https://www.linkedin.com/in/iairu',
-  instagram: 'https://instagram.com/spanik11',
-  animationInstagram: 'https://www.instagram.com/ayu_animations',
   messenger: 'https://m.me/iairu',
   innovatrics: 'https://www.innovatrics.com',
   nightjar: 'https://nightjar.gift',

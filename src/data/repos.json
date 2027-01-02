@@ -171,15 +171,15 @@
    "topics": []
   },
   {
-   "name": "OpenMinchoFont",
-   "url": "https://github.com/iairu/OpenMinchoFont",
+   "name": "open-mincho-mono",
+   "url": "https://github.com/iairu/open-mincho-mono",
    "stars": 1,
    "language": "Python",
    "fork": false,
    "archived": false,
    "pushed": "2027-01-01",
    "created": "2026-12-31",
-   "description": "Open monospaced Mincho pixel font for code, in the spirit of MS Mincho. Three families (smooth, Crisp and one-pixel Pixel) in regular, bold, italic and bold italic. Covers 238 languages, including Slovak, Vietnamese, Russian, Hindi, Chinese, Japanese and Korean. Built only from openly licensed fonts.",
+   "description": "Open monospaced Mincho pixel font for code, in the spirit of MS Mincho. Three families (smooth, Crisp and one-pixel Pixel) in regular, bold, italic and bold italic. Covers more than 200 languages, including Slovak, Vietnamese, Russian, Hindi, Chinese, Japanese and Korean. Built only from openly licensed fonts.",
    "homepage": null,
    "topics": []
   },
@@ -309,8 +309,8 @@
    "topics": []
   },
   {
-   "name": "ST-017-PromoSite",
-   "url": "https://github.com/iairu/ST-017-PromoSite",
+   "name": "PRJ-042-PromoSite",
+   "url": "https://github.com/iairu/PRJ-042-PromoSite",
    "stars": 0,
    "language": "Astro",
    "fork": false,
