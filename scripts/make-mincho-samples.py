@@ -11,7 +11,7 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
 SRC = sys.argv[1]
-PPEM = int(sys.argv[2]) if len(sys.argv) > 2 else 16
+PPEM = int(sys.argv[2]) if len(sys.argv) > 2 else 22
 OUT = os.path.join(os.path.dirname(__file__), '..', 'src', 'assets', 'mincho')
 os.makedirs(OUT, exist_ok=True)
 
