@@ -114,7 +114,8 @@ const L = lang === 'sk'
 </script>
 
 <style>
-  .lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .94); color: #f4f4f4; overflow: hidden; }
+  /* the viewer is black in both themes, so it pins the dark theme's colours for everything inside it */
+  .lb { --ink: #ffffff; --accent: #f2282c; color-scheme: dark; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .94); color: #f4f4f4; overflow: hidden; }
   .lb[open] { display: block; animation: fade .18s ease-out; }
   .lb::backdrop { background: #000; }
   @keyframes fade { from { opacity: 0; } }
@@ -132,7 +133,7 @@ const L = lang === 'sk'
   .bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 1rem; padding: .7rem max(1rem, env(safe-area-inset-right)) calc(.7rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); background: linear-gradient(0deg, rgb(3 6 9 / .92), transparent); font: 400 .8rem/1.4 var(--mono); }
   .cap { flex: 1; margin: 0; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: #d3dde4; }
   .n { color: #c6c6c6; white-space: nowrap; }
-  .orig { color: var(--accent); white-space: nowrap; padding: .6rem 0; }
+  .bar .orig { /* two classes, to win over the light theme's link colour */ color: var(--accent); white-space: nowrap; padding: .6rem 0; }
   @media (max-width: 640px) {
     /* thumbs-reach layout: arrows move to the lower corners, swipe is the main gesture */
     .prev, .next { top: auto; bottom: calc(60px + env(safe-area-inset-bottom)); transform: none; width: 44px; height: 44px; opacity: .85; }
