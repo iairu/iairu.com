@@ -15,6 +15,7 @@ const thumbs = (k) => G(k).map((g) => g.thumb);
 const alts = (k) => G(k).map((g) => g.alt);
 
 // progress: { value: 0-100, last: 'YYYY-MM-DD' (latest GitHub commit / Vercel deploy), basis: why that number }
+// A finished project has { value: 100, state: 'finished' | 'updates', finished: 'YYYY-MM' } and shows one line instead of a bar.
 // Only projects with real activity in roughly the last three weeks carry one. The percentage is a judgement,
 // not a measurement, so every value says how it was derived. Re-check it when the project moves.
 // layf paintings, flattened from the episode and asset PSDs in the animation backup (public/img/projects/layf): [file, alt]
@@ -121,9 +122,9 @@ const raw = [
     title: 'TPFanCtrl3', tag: { en: 'Fast, native fan control for business laptops', sk: 'Rýchle, natívne ovládanie ventilátorov pre biznis notebooky' },
     desc: { en: 'Fan control for business laptops on Windows and Linux, written in Rust: the successor of TPFanCtrl2, with fan curves, profiles, sensors and history, in a professional and a basic mode.', sk: 'Ovládanie ventilátorov pre biznis notebooky na Windowse a Linuxe, napísané v Ruste: nástupca TPFanCtrl2 s krivkami ventilátorov, profilmi, senzormi a históriou, v profesionálnom a základnom režime.' },
     links: [{ label: 'GitHub', href: 'https://github.com/iairu/TPFanCtrl3' }],
-    progress: { value: 60, last: '2026-12-23', basis: {
-      en: 'My own estimate: a working release with installers exists and the main modes are in place; hardware coverage on more laptop models and polish remain. New project, active in late December.',
-      sk: 'Môj vlastný odhad: funguje vydanie s inštalátormi a hlavné režimy sú hotové; ostáva pokrytie ďalších modelov notebookov a doladenie. Nový projekt, aktívny koncom decembra.' } } },
+    progress: { value: 100, state: 'updates', finished: '2026-12', basis: {
+      en: 'The app is complete and receives quarterly updates.',
+      sk: 'Aplikácia je hotová a dostáva štvrťročné aktualizácie.' } } },
   { id: 'richcord', repo: 'richcord', lang: 'C#', year: 2026, fields: ['software'], interests: ['automation'], tools: ['.NET 8', 'WPF', 'Windows'],
     title: 'Richcord', tag: { en: 'Rich presence for Discord', sk: 'Rich presence pre Discord' },
     desc: { en: 'A Windows tray app that shows what you are working on as your Discord status: it scans your PC and turns open apps into rich presence. Built with .NET 8 and WPF, Apache-2.0.', sk: 'Aplikácia v systémovej lište Windowsu, ktorá zobrazuje, na čom pracuješ, ako tvoj stav na Discorde: prehľadá PC a z otvorených aplikácií vytvorí rich presence. Postavené na .NET 8 a WPF, Apache-2.0.' },
@@ -161,14 +162,12 @@ const raw = [
   { id: 'usb-caps', repo: 'smvit-usbcaps-project-website', fields: ['hardware', 'systems'], interests: ['maker', 'infra'],
     title: 'USB-caps', tag: { en: 'Smart USB-TTL serial converter', sk: 'Inteligentný USB-TTL prevodník' },
     desc: { en: 'Advanced USB-TTL serial converter with automatic detection, BLE-based protection against USB Killers and a wireless terminal. Documentation site of the hardware project.', sk: 'Pokročilý USB-TTL sériový prevodník s automatickou detekciou, ochranou pred USB Killerom cez BLE a bezdrôtovým terminálom. Dokumentačný web hardvérového projektu.' } },
-  { id: 'nightjar-gift', repo: 'ST-017-PromoSite', lang: 'Astro', fields: ['hardware', 'art3d', 'software'], interests: ['maker', 'visual', 'web', 'audio'], featured: true, image: '/img/nightjar-gift.png',
-    title: 'NightJar.Gift', tag: { en: 'A CNC-carved nightjar that sings', sk: 'CNC vyrezaný lelek, ktorý spieva' },
-    desc: { en: 'A wooden nightjar with a button on its back: hold it and the bird sings its churring night call, let go and it sleeps. CAD model, CNC toolpaths, board v1 to v8, documentation and the promo site, all in the open.', sk: 'Drevený lelek s tlačidlom na chrbte: podrž ho a vták zaspieva svoj vrčivý nočný hlas, pusti a zaspí. CAD model, CNC dráhy, dosky v1 až v8, dokumentácia a promo web, všetko otvorene.' },
-    long: { en: 'NightJar.Gift is the project that sums up this portfolio: a 3D model becomes toolpaths, toolpaths become two halves of beech, and a circuit with no microcontroller and no firmware sits inside. It is built for the course Systems Thinking in IT and Digital Fabrication at FIIT STU. Every board revision, dead end and fix is documented.', sk: 'NightJar.Gift je projekt, ktorý zhŕňa celé toto portfólio: 3D model sa mení na dráhy nástroja, dráhy na dve polovice buku a vnútri je obvod bez mikrokontroléra a bez firmvéru. Vzniká v predmete Systémové myslenie v IT a digitálna fabrikácia na FIIT STU. Každá verzia dosky, slepá ulička a oprava je zdokumentovaná.' },
-    links: [{ label: 'nightjar.gift', href: 'https://nightjar.gift' }, { label: { en: 'Documentation (KNIFES)', sk: 'Dokumentácia (KNIFES)' }, href: 'https://knifes.nightjar.gift', only: 'en' }, { label: { en: 'Watch', sk: 'Pozeriť' }, href: 'https://www.youtube.com/watch?v=6mqjNdsBB7U' }, { label: { en: 'NightJar Status Presentation', sk: 'NightJar Status Presentation' }, href: 'https://slides.nightjar.gift' }],
-    progress: { value: 90, last: '2026-12-02', basis: {
-      en: 'Counted against the course deliverables: CAD model, CNC toolpaths, boards v1 to v8, documentation, promo site and final presentation are all in place (about 9 of 10); what remains is the last polish and the handover. The promo site restyle landed on 2 December, the final presentation on 30 November.',
-      sk: 'Počítané podľa výstupov predmetu: CAD model, CNC dráhy, dosky v1 až v8, dokumentácia, promo web a záverečná prezentácia sú hotové (asi 9 z 10); zostáva posledné doladenie a odovzdanie. Reštyle promo webu pristál 2. decembra, záverečná prezentácia 30. novembra.' } } },
+  { id: 'nightjar-gift', repo: 'ST-017-PromoSite', lang: 'Astro', fields: ['hardware', 'art3d', 'software'], interests: ['maker', 'visual', 'web', 'audio'], featured: true, image: '/img/nightjar.png',
+    title: 'Nightjar Gift', tag: { en: 'A wooden bird that sings back when you whistle', sk: 'Drevený vták, ktorý odpovedá spevom na pískanie' },
+    desc: { en: 'A wooden nightjar with a micro:bit inside. Press the button on top and it listens for a minute: whistle, and the bird sings back. It runs on two AAA batteries and switches itself off.', sk: 'Drevený lelek s micro:bitom vo vnútri. Stlač tlačidlo navrchu a minútu počúva: zapískaj a vták ti zaspieva. Beží na dve AAA batérie a sám sa vypne.' },
+    long: { en: 'Nightjar Gift sums up this portfolio: 3D modelling, CNC, electronics, firmware and a website in one object you can hold. Two students made it for the course Systems Thinking in IT and Digital Fabrication at FIIT STU. The first prototype ran on an ESP32; the micro:bit replaced it because it is cheaper and easier to get. Every step is written up in the documentation.', sk: 'Nightjar Gift zhŕňa celé toto portfólio: 3D modelovanie, CNC, elektronika, firmvér a web v jednom predmete, ktorý sa dá chytiť do ruky. Vytvorili ho dvaja študenti v predmete Systémové myslenie v IT a digitálna fabrikácia na FIIT STU. Prvý prototyp bežal na ESP32; micro:bit ho nahradil, lebo je lacnejší a ľahšie dostupný. Každý krok je opísaný v dokumentácii.' },
+    links: [{ label: 'nightjar.gift', href: 'https://nightjar.gift' }, { label: { en: 'Documentation (KNIFES)', sk: 'Dokumentácia (KNIFES)' }, href: 'https://knifes.nightjar.gift', only: 'en' }, { label: { en: 'Watch', sk: 'Pozeriť' }, href: 'https://www.youtube.com/watch?v=6mqjNdsBB7U' }, { label: { en: 'Status presentation', sk: 'Prezentácia o stave projektu' }, href: 'https://slides.nightjar.gift' }],
+    progress: { value: 100, state: 'finished', finished: '2026-12' } },
   { id: 'angular-dotnet', repo: 'angular-dotnet-docker-boilerplate', fields: ['software', 'systems'], interests: ['web', 'infra'], image: `${P}/angulardotnet.png`,
     title: 'Angular + .NET boilerplate', tag: { en: 'Full-stack starter with Docker', sk: 'Full-stack základ s Dockerom' },
     desc: { en: 'Tested template: Angular front end, .NET C# back end, Docker and an Nginx reverse proxy so one port serves both.', sk: 'Otestovaná šablóna: Angular frontend, .NET C# backend, Docker a Nginx reverse proxy, aby oba bežali cez jeden port.' } },
@@ -373,4 +372,4 @@ export function facet(list, pick) {
 }
 
 /** Projects with a progress bar: hand-ranked ones first (rank 1 = biggest investment), then the rest by most recent activity. */
-export const inFocus = projects.filter((p) => p.progress).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || b.progress.last.localeCompare(a.progress.last) || b.progress.value - a.progress.value);
+export const inFocus = projects.filter((p) => p.progress).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || (b.progress.last ?? b.progress.finished).localeCompare(a.progress.last ?? a.progress.finished) || b.progress.value - a.progress.value);

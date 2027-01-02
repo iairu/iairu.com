@@ -1,28 +1,34 @@
 ---
-// Accessible progress bar for a project that is being worked on.
+// Accessible progress bar for a project that is being worked on, or one line for a finished one.
 // The value is an editorial estimate (see `progress.basis` in src/data/projects.js), so the label says "estimate".
 import { tr } from '../data/util.js';
 const { p, lang, compact = false } = Astro.props;
-const { value, last, basis } = p.progress;
+const { value, last, basis, state, finished } = p.progress;
 const T = (en, sk) => (lang === 'sk' ? sk : en);
 const name = tr(p.title, lang);
 const label = T(`Estimated progress of ${name}`, `Odhadovaný postup projektu ${name}`);
 const text = T(`${value} percent, estimate`, `${value} percent, odhad`);
+// a finished project: 'Finished December 2026' instead of a bar
+const when = finished && new Date(`${finished}-01T00:00:00Z`).toLocaleDateString(lang === 'sk' ? 'sk-SK' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <div class={`progress${compact ? ' compact' : ''}`}>
-  <p class="ph">
+  {state ? <p class="ph">
+    <span class="what"><span class="live" aria-hidden="true"></span>{state === 'updates' ? T('Finished, quarterly updates', 'Dokončené, štvrťročné aktualizácie') : T('Finished', 'Dokončené')}</span>
+    <time class="num" datetime={finished}>{when}</time>
+  </p> : <Fragment><p class="ph">
     <span class="what"><span class="live" aria-hidden="true"></span>{T('In progress', 'Rozpracované')}</span>
     <span class="num">{value} %</span>
   </p>
   <div class="track" role="progressbar" aria-label={label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={value} aria-valuetext={text}>
     <span class="fill" style={`width:${value}%`}></span>
   </div>
-  {!compact && <p class="note">{T('Last commit', 'Posledný commit')} <time datetime={last}>{last}</time> · {T('estimate', 'odhad')}</p>}
+  {!compact && <p class="note">{T('Last commit', 'Posledný commit')} <time datetime={last}>{last}</time> · {T('estimate', 'odhad')}</p>}</Fragment>}
   {basis && !compact && <p class="basis">{tr(basis, lang)}</p>}
 </div>
 <style>
   .progress { display: flex; flex-direction: column; gap: .35rem; margin: .5rem 0 .3rem; --pc: var(--c, var(--accent)); }
   .ph { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font: 500 .72rem var(--mono); letter-spacing: .04em; color: var(--soft); }
+  time.num { white-space: nowrap; }
   .num { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
   .what { display: inline-flex; align-items: center; gap: .5em; }
   .live { width: 6px; height: 6px; background: var(--pc); display: inline-block; }

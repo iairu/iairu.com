@@ -5,7 +5,7 @@ import CardFan from "../../components/CardFan.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import Icon from "../../components/Icon.astro";
 import { LANGS } from "../../data/i18n.js";
-import { fields, person, links } from "../../data/site.js";
+import { fields, person } from "../../data/site.js";
 import { projects, picks, facet, byId } from "../../data/projects.js";
 import { tr, lhref } from "../../data/util.js";
 
@@ -134,21 +134,6 @@ const counts = facet(projects, (p) => p.fields);
             </ul>
         </div>
     </section>
-
-    <!-- <section class="block nj" aria-labelledby="nj">
-    <div class="wrap split">
-      <div>
-        <h2 id="nj">NightJar.Gift: {T('a wooden nightjar that sings', 'drevený lelek, ktorý spieva')}</h2>
-        <p class="lead">{T('A 3D model became CNC toolpaths, then two halves of beech with a circuit that has no microcontroller and no firmware. Hold the button on its back and it churrs; let go and it sleeps.', '3D model sa stal dráhami pre CNC, potom dvoma polovicami buku s obvodom bez mikrokontroléra a bez firmvéru. Podrž tlačidlo na jeho chrbte a vrčí; pusti a zaspí.')}</p>
-        <p class="temp" role="note"><b>{T('Temporary model.', 'Dočasný model.')}</b> {T('The 3D bird above is a stand-in, not the final version of the model.', 'Trojrozmerný lelok vyššie je zástupný, nie konečná verzia modelu.')}</p>
-        <div class="cta">
-          <a class="btn primary" href={lhref(lang, 'projects/nightjar-gift/')}>{T('Read the story', 'Prečítať príbeh')}</a>
-          <a class="btn ghost" href={links.nightjar} rel="noopener" target="_blank">nightjar.gift <Icon name="ext" /></a>
-        </div>
-      </div>
-      <img class="lel-img" src="/img/nightjar-gift.png" alt={T('NightJar.Gift promo picture', 'Promo obrázok NightJar.Gift')} loading="lazy" width="1200" height="630" data-zoom />
-    </div>
-  </section> -->
 
     <section class="block band" aria-labelledby="art">
         <div class="wrap">
@@ -382,25 +367,6 @@ const counts = facet(projects, (p) => p.fields);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
-    }
-    .nj { background: none; }
-    .lel-img {
-        border: 1px solid var(--line);
-        width: 100%;
-        height: auto;
-    }
-    .temp {
-        border: 1px dashed var(--accent-fill);
-        padding: 0.6rem 0.9rem;
-        font-size: 0.9rem;
-        line-height: 1.5;
-        color: var(--soft);
-        max-width: 52ch;
-        margin-bottom: 1.4rem;
-    }
-    .temp b {
-        color: var(--accent-fill);
-        font-weight: 600;
     }
     .center {
         text-align: center;
