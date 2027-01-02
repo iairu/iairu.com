@@ -39,16 +39,7 @@ const counts = facet(projects, (p) => p.fields);
         <CardFan lang={lang} />
     </section>
 
-    <section class="block band lit corner" aria-labelledby="most-liked">
-        <img
-            class="corner-art"
-            src="/img/bio.png"
-            alt=""
-            width="700"
-            height="287"
-            loading="lazy"
-            decoding="async"
-        />
+    <section class="block band lit" aria-labelledby="most-liked">
         <div class="wrap">
             <div class="sec-head">
                 <h2 id="most-liked">
@@ -290,37 +281,6 @@ const counts = facet(projects, (p) => p.fields);
     }
     /* the most-starred band: flat, no corner glow */
     .band.lit { background: var(--bg2); }
-    /* the desk illustration (the workbench itself) leans on the right rail and fades up into the band */
-    .band.corner {
-        isolation: isolate;
-        overflow: hidden;
-    }
-    .corner-art {
-        position: absolute;
-        right: max(
-            6px,
-            calc(
-                (100% - min(100% - 2 * var(--gutter), var(--maxw))) / 2 -
-                    clamp(8px, 2.5vw, 32px)
-            )
-        );
-        bottom: 0;
-        z-index: -1;
-        pointer-events: none;
-        display: block;
-        width: min(46vw, 560px);
-        height: auto;
-        opacity: 0.42;
-        -webkit-mask-image: linear-gradient(
-            to top left,
-            #000 30%,
-            transparent 78%
-        );
-        mask-image: linear-gradient(to top left, #000 30%, transparent 78%);
-    }
-    :global(:root[data-theme="dark"]) .corner-art {
-        filter: invert(0.9) hue-rotate(180deg);
-    }
     .fields {
         list-style: none;
         padding: 0;
