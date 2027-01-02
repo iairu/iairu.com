@@ -18,6 +18,9 @@ const T = (en, sk) => (lang === "sk" ? sk : en);
 // not shown in the most-liked band (they stay in the full list)
 const notTop = new Set(["tables-cms", "apfs-fuse-freebsd", "aiv-logic-plugins"]);
 const top = projects.filter((p) => !notTop.has(p.id)).slice(0, 6);
+// hidden from "projects of focus" here; their pages and progress data stay
+const notFocus = new Set(["quiz", "nightjar-gift", "richcord", "iairu-com"]);
+const focus = inFocus.filter((p) => !notFocus.has(p.id));
 const mincho = byId["open-mincho-font"];
 const minchoModes = [
     { svg: minchoRegular, name: T("Regular", "Normálny") },
@@ -138,7 +141,7 @@ const counts = facet(projects, (p) => p.fields);
                 </p>
             </div>
             <div class="grid g3 focus">
-                {inFocus.map((p) => (
+                {focus.map((p) => (
                     <ProjectCard p={p} lang={lang} />
                 ))}
             </div>
