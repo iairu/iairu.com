@@ -44,5 +44,5 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
-Sitemap: https://iairu.com/sitemap-index.xml
+Sitemap: https://iairu.com/sitemap.xml
 # Plain-text overview for language models: https://iairu.com/llms.txt
