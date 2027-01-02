@@ -22,6 +22,9 @@ SIZES = {
   48: ['Open Mincho', '다람쥐 헌 쳇바퀴'],
 }
 
+# the italic fonts only slant Latin and Cyrillic, so other scripts would repeat the upright cards: leave them out
+ITALIC = {**SIZES, 32: ['Príliš žltý kôň úpel', 'Съешь ещё этих булок'], 48: ['Open Mincho']}
+
 def render(style, font_file, size, lines):
     f = ImageFont.truetype(os.path.join(SRC, font_file + '.ttf'), size, layout_engine=ImageFont.Layout.RAQM)
     asc, desc = f.getmetrics()
@@ -47,5 +50,5 @@ def render(style, font_file, size, lines):
     print(style, size, w, im.height, len(svg))
 
 for style, file in STYLES.items():
-    for size, lines in SIZES.items():
+    for size, lines in (ITALIC if 'italic' in style else SIZES).items():
         render(style, file, size, lines)

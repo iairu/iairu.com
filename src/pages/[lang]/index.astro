@@ -117,7 +117,10 @@ const counts = facet(projects, (p) => p.fields);
                 ))}
             </div>
             <p class="langs">
-                {T("Shown in", "Ukážka v jazykoch")}: {minchoLangs}.
+                {T("Shown in", "Ukážka v jazykoch")}: {minchoLangs}. {T(
+                    "The italic styles only slant Latin and Cyrillic letters, so their cards show just those.",
+                    "Kurzíva šikmo kreslí len latinku a cyriliku, preto jej karty ukazujú len tie.",
+                )}
             </p>
             <p class="more cta">
                 <a class="btn primary" href={lhref(lang, "projects/open-mincho-font/")}>
