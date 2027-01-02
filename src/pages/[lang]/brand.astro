@@ -34,7 +34,7 @@ const sections = [['logo', T('Logo', 'Logo')], ['space', T('Clear space', 'Voľn
     <div class="wrap">
       <p class="eyebrow">{T('Brand book · 2027', 'Brand manuál · 2027')}</p>
       <h1>{T('small, plain, one red.', 'malé, jednoduché, jedna červená.')}</h1>
-      <p class="lead">{T('One lowercase wordmark with a single red half-circle. Everything else is black or white; red appears once, on purpose.', 'Jedno malé písmo s jedným červeným polkruhom. Všetko ostatné je čierne alebo biele; červená sa objaví raz, zámerne.')}</p>
+      <p class="lead">{T('One lowercase wordmark with a single red half-circle. Everything else is black or white; red is saved for the one thing that matters.', 'Jedno malé písmo s jedným červeným polkruhom. Všetko ostatné je čierne alebo biele; červená patrí len tomu najdôležitejšiemu.')}</p>
       <div class="hero-logo" aria-hidden="true"><Logo height={96} /></div>
       <nav class="toc" aria-label={T('Brand book sections', 'Časti brand manuálu')}>
         <ol>{sections.map(([id, l], i) => <li><a href={`#${id}`}><span>{String(i + 1).padStart(2, '0')}</span>{l}</a></li>)}</ol>
@@ -78,9 +78,9 @@ const sections = [['logo', T('Logo', 'Logo')], ['space', T('Clear space', 'Voľn
           <dl class="mono"><dt>hex</dt><dd>{c.hex.toUpperCase()}</dd><dt>rgb</dt><dd>{c.rgb}</dd><dt>hsl</dt><dd>{c.hsl}</dd></dl></div>
       ))}</div>
       <h3>{T('Tints', 'Odtiene')}</h3>
-      <div class="ramp"><div class="ramp-row" style="background:#fff">{steps.map((s) => <span style={`background:rgb(242 40 44 / ${s / 100});color:${s >= 60 ? '#fff' : '#000'}`}>{s}%</span>)}</div>
-        <div class="ramp-row" style="background:#fff">{steps.map((s) => <span style={`background:rgb(0 0 0 / ${s / 100});color:${s >= 40 ? '#fff' : '#000'}`}>{s}%</span>)}</div>
-        <div class="ramp-row" style="background:#000">{steps.map((s) => <span style={`background:rgb(255 255 255 / ${s / 100});color:#000`}>{s}%</span>)}</div></div>
+      <div class="ramp"><div class="ramp-row" style="background:#fff">{steps.map((s) => <span style={`background:rgb(242 40 44 / ${s / 100});color:#000`}>{s}%</span>)}</div>
+        <div class="ramp-row" style="background:#fff">{steps.map((s) => <span style={`background:rgb(0 0 0 / ${s / 100});color:${s >= 60 ? '#fff' : '#000'}`}>{s}%</span>)}</div>
+        <div class="ramp-row" style="background:#000">{steps.map((s) => <span style={`background:rgb(255 255 255 / ${s / 100});color:${s >= 60 ? '#000' : '#fff'}`}>{s}%</span>)}</div></div>
       <h3>{T('Contrast', 'Kontrast')}</h3>
       <p>{T('Red on white is 4.1:1: fine for large text and graphics, not for small copy. Set small text in black or white.', 'Červená na bielej má 4,1:1: v poriadku pre veľký text a grafiku, nie pre malý text. Malý text píš čierne alebo biele.')}</p>
       <div class="pairs">{pairs.map(([bg, fg]) => (
@@ -135,11 +135,11 @@ const sections = [['logo', T('Logo', 'Logo')], ['space', T('Clear space', 'Voľn
 </Base>
 
 <style>
-  .eyebrow { font: 500 .74rem var(--mono); letter-spacing: .12em; color: var(--red); margin: 0 0 .6rem; }
+  .eyebrow { font: 500 .74rem var(--mono); letter-spacing: .12em; color: var(--ink); margin: 0 0 .6rem; }
   .hero-logo { margin: 2rem 0; }
   .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.5rem 0 0; }
   .toc a { display: flex; gap: .6rem; padding: .5rem .8rem; text-decoration: none; color: var(--ink); font: 500 .85rem var(--mono); }
-  .toc a span { color: var(--red); }
+  .toc a span { color: var(--soft); }
   .plate { overflow: hidden; display: flex; align-items: center; justify-content: center; padding: clamp(1.5rem, 5vw, 3.5rem); margin: 0; position: relative; min-height: 190px; border: 1px solid var(--line); }
   .plate img { width: min(100%, 300px); height: auto; }
   .plate.light { background: #fff; } .plate.dark { background: #000; }
@@ -153,7 +153,7 @@ const sections = [['logo', T('Logo', 'Logo')], ['space', T('Clear space', 'Voľn
   .swatch { padding: 1.4rem; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; }
   .swatch strong { font-size: 1.6rem; letter-spacing: -.03em; }
   .swatch dl { margin: 0; display: grid; grid-template-columns: 3rem 1fr; gap: .2rem .6rem; font-size: .82rem; }
-  .swatch dt { opacity: .6; } .swatch dd { margin: 0; }
+  .swatch dt { font-weight: 500; } .swatch dd { margin: 0; }
   .ramp { display: grid; gap: .6rem; }
   .ramp-row { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--line); }
   .ramp-row span { padding: .6rem; font: .75rem var(--mono); min-height: 64px; display: flex; align-items: flex-end; }

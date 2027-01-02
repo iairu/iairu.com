@@ -102,14 +102,14 @@ const raw = [
     progress: { value: 75, last: '2026-12-08', basis: {
       en: 'My own estimate, counted against the plan for a first full release: the rebuilt app with subtasks, mind maps, five views, habits, sync and 23 languages is out on dolisty.app; remaining work is polish, the Android build and wider testing. Renamed from twodolisty and rebranded.',
       sk: 'Môj vlastný odhad voči plánu prvého úplného vydania: prestavaná aplikácia s podúlohami, myšlienkovými mapami, piatimi zobrazeniami, návykmi, synchronizáciou a 23 jazykmi je na dolisty.app; ostáva doladenie, build pre Android a širšie testovanie. Premenované z twodolisty a nová identita.' } } },
-  { id: 'notepadex', repo: 'notepadex', rank: 1, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust'], lang: 'Rust',
-    app: { os: 'Windows', category: 'DeveloperApplication', license: 'GPL-3.0' },
+  { id: 'notepadex', repo: 'notepadex', rank: 1, fields: ['software', 'systems'], interests: ['automation'], year: 2026, tools: ['Rust', 'Windows', 'macOS', 'Linux', 'Web'], lang: 'Rust',
+    app: { os: 'Windows, macOS, Linux, Web', category: 'DeveloperApplication', license: 'GPL-3.0' },
     title: 'NotepadEX', tag: { en: 'The notepad, extended: Notepad++ in Rust', sk: 'Poznámkový blok, rozšírený: Notepad++ v Ruste' },
-    desc: { en: 'Notepad++ rebuilt in Rust: the same menus, dialogs and shortcuts, as free software under GPL-3.0. Windows first. The goal is that Notepad++ users cannot tell it apart, then plugins, themes and more platforms.', sk: 'Notepad++ prestavaný v Ruste: rovnaké menu, dialógy a skratky, ako slobodný softvér pod GPL-3.0. Najprv Windows. Cieľom je, aby ho používatelia Notepad++ nerozoznali, potom pluginy, témy a ďalšie platformy.' },
+    desc: { en: 'A fast, native code editor with the classic Notepad++ menus, dialogs and shortcuts, rebuilt in Rust. In public beta for Windows, macOS, Linux and the browser, with git, language servers, a terminal, Markdown notes and diagrams built in. Free software under GPL-3.0.', sk: 'Rýchly natívny editor kódu s klasickými menu, dialógmi a skratkami Notepad++, prestavaný v Ruste. Vo verejnej bete pre Windows, macOS, Linux a prehliadač, so vstavaným gitom, jazykovými servermi, terminálom, Markdown poznámkami a diagramami. Slobodný softvér pod GPL-3.0.' },
     links: [{ label: 'notepadex.com', href: 'https://www.notepadex.com' }],
-    progress: { value: 75, last: '2026-12-08', basis: {
-      en: 'My own estimate against the parity goal: the editor core and the main Notepad++ menus, dialogs and shortcuts are in place; remaining are the long tail of parity features (Find in Files, Document Map, Function List, macros, sessions, preferences) and a first public release. Still early development.',
-      sk: 'Môj vlastný odhad voči cieľu parity: jadro editora a hlavné menu, dialógy a skratky Notepad++ sú hotové; ostáva dlhý chvost funkcií (Hľadať v súboroch, Mapa dokumentu, Zoznam funkcií, makrá, relácie, nastavenia) a prvé verejné vydanie. Stále skorý vývoj.' } } },
+    progress: { value: 75, last: '2027-01-02', basis: {
+      en: 'My own estimate on the way to version 1.0. NotepadEX is in public beta, with downloads for Windows, macOS and Linux and a web app, and new versions come out often. What remains is the rest of the Notepad++ and Zed features, signed builds and polish.',
+      sk: 'Môj vlastný odhad na ceste k verzii 1.0. NotepadEX je vo verejnej bete, na stiahnutie pre Windows, macOS a Linux a ako webová aplikácia, a nové verzie vychádzajú často. Ostávajú zvyšné funkcie Notepad++ a Zed, podpísané buildy a doladenie.' } } },
   { id: 'honeypot-ids', repo: 'presshaven/presshaven', rank: 2, lang: 'Lua', fields: ['systems', 'software'], interests: ['infra'], image: `${P}/presshaven.png`,
     title: 'presshaven.io', tag: { en: 'Honeypot digital twin', sk: 'Digitálne dvojča honeypotu' },
     desc: { en: 'A honeypot digital-twin environment for more than just WooCommerce: bait services that record what attackers try, with observability dashboards and an autonomous attacker agent used to test how well the decoys hold up.', sk: 'Prostredie digitálneho dvojčaťa honeypotu nielen pre WooCommerce: návnadové služby, ktoré zaznamenajú, čo útočníci skúšajú, s observability dashboardmi a autonómnym útočníckym agentom na testovanie, ako dobre návnady obstoja.' },
@@ -298,8 +298,7 @@ const raw = [
     gallery: srcs('illustration'), thumbs: thumbs('illustration'), alts: alts('illustration') },
   { id: 'sketches', year: 2024, fields: ['design', 'art3d'], interests: ['visual'], tools: ['Procreate', 'Clip Studio Paint'],
     title: { en: 'Sketches', sk: 'Skice' }, tag: { en: 'From the ayu_animations account', sk: 'Z účtu ayu_animations' },
-    desc: { en: 'Sketches related to my animation Instagram account ayu_animations.', sk: 'Skice súvisiace s mojím animačným Instagram účtom ayu_animations.' },
-    links: [{ label: 'Instagram ayu_animations', href: 'https://www.instagram.com/ayu_animations' }],
+    desc: { en: 'Sketches related to my animations, published as ayu_animations.', sk: 'Skice súvisiace s mojimi animáciami, zverejnené ako ayu_animations.' },
     gallery: srcs('sketches'), thumbs: thumbs('sketches'), alts: alts('sketches') },
   { id: 'environment-paintings', year: 2022, fields: ['design', 'art3d'], interests: ['visual'], tools: ['Procreate', 'Clip Studio Paint'],
     title: { en: 'Environment paintings', sk: 'Maľby prostredí' }, tag: { en: 'Background art for my animation', sk: 'Pozadia pre moju animáciu' },
@@ -310,7 +309,7 @@ const raw = [
     desc: { en: 'Acrylic and oil on canvas, focused on expressionism and portraits, plus hand-built costumes and props from fabric and EVA foam.', sk: 'Akryl a olej na plátne so zameraním na expresionizmus a portréty, plus ručne vyrobené kostýmy a rekvizity z látky a EVA peny.' } },
   { id: 'layf-animation', year: 2016, fields: ['art3d', 'design'], interests: ['visual'], image: `${P}/layf/cover.jpg`, tools: ['Blender', 'Clip Studio Paint'],
     title: { en: 'layf (animated series)', sk: 'layf (animovaný seriál)' }, tag: { en: 'In the making since 2016', sk: 'Vzniká od roku 2016' },
-    desc: { en: 'An animated series I have worked on extensively since early 2016, about the time I started learning Japanese (unrelated). Restarted from scratch in 2020 for artistic improvement and mostly on hiatus since 2021. Updates appear on the ayu_animations Instagram.', sk: 'Animovaný seriál, na ktorom intenzívne pracujem od začiatku roku 2016, približne v čase, keď som sa začal učiť japončinu (nesúvisí). V roku 2020 som ho začal úplne odznova kvôli umeleckému zlepšeniu a od roku 2021 je väčšinou pozastavený. Novinky sa objavujú na Instagrame ayu_animations.' },
+    desc: { en: 'An animated series I have worked on extensively since early 2016, about the time I started learning Japanese (unrelated). Restarted from scratch in 2020 for artistic improvement and mostly on hiatus since 2021.', sk: 'Animovaný seriál, na ktorom intenzívne pracujem od začiatku roku 2016, približne v čase, keď som sa začal učiť japončinu (nesúvisí). V roku 2020 som ho začal úplne odznova kvôli umeleckému zlepšeniu a od roku 2021 je väčšinou pozastavený.' },
     long: { en: 'Two runs of the same idea. The first ran from 2016 to 2019: short everyday scenes from a childhood in Slovakia, drawn frame by frame, with 15 episodes finished and many more planned. The 2020 restart redrew the world from scratch, which is where the environment paintings and sketches on this site come from.', sk: 'Dva behy jedného nápadu. Prvý trval od roku 2016 do 2019: krátke každodenné scény z detstva na Slovensku, kreslené po políčkach, s 15 dokončenými epizódami a mnohými ďalšími v pláne. Reštart v roku 2020 prekreslil svet od základov, odtiaľ pochádzajú aj maľby prostredí a skice na tejto stránke.' },
     story: [
       { h: { en: 'Finished: the first 15 episodes', sk: 'Dokončené: prvých 15 epizód' },
@@ -360,6 +359,11 @@ export const projects = raw.map((p) => {
 }).sort((a, b) => b.stars - a.stars || (b.updated || `${b.year}`).localeCompare(a.updated || `${a.year}`) || a.id.localeCompare(b.id));
 
 export const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+
+/** Hand-picked work, best first. Shown on the home page and at the top of the project list's default order. */
+export const picks = ['nightjar-gift', 'notepadex', 'honeypot-ids', 'dolisty', 'tpfanctrl3', 'findacat'].map((id) => byId[id]);
+/** Default order of the project list: the picks, then by stars. */
+export const ordered = [...picks, ...projects.filter((p) => !picks.includes(p))];
 
 /** Count items per key for a facet, only counting keys present. */
 export function facet(list, pick) {

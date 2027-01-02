@@ -19,10 +19,13 @@ export function initFinder(root: HTMLElement) {
   const S = root.dataset;
   const inputs = root.querySelectorAll<HTMLInputElement>('input[type=checkbox]');
   const starred = { on: false };
+  const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+  const BATCH = 12;
+  let limit: number = Math.max(BATCH, Number(history.state?.limit) || 0); // kept in history, so Back returns to the same length
 
   const index: FinderIndex = JSON.parse(root.dataset.index!);
   const cardById = new Map<string, HTMLElement>(cards.map((c) => [c.dataset.id!, c]));
-  const allIds = index.order.stars;
+  const allIds = index.order.picked;
   const allSet = new Set(allIds);
 
   const selected = (f: Facet) => [...root.querySelectorAll<HTMLInputElement>(`input[name=${f}]:checked`)].map((i) => i.value);
@@ -59,7 +62,7 @@ export function initFinder(root: HTMLElement) {
   let appliedSort = '';
   function applyOrder(sort: string) {
     if (sort === appliedSort) return;
-    (index.order[sort] ?? index.order.stars).forEach((id, i) => { const c = cardById.get(id); if (c) c.style.order = String(i); });
+    (index.order[sort] ?? index.order.picked).forEach((id, i) => { const c = cardById.get(id); if (c) c.style.order = String(i); });
     appliedSort = sort;
   }
 
@@ -69,7 +72,10 @@ export function initFinder(root: HTMLElement) {
     applyOrder(sortEl.value);
     const show = matching(sel, text);
     let shown = 0;
-    for (const c of cards) { const ok = show.has(c.dataset.id!); c.hidden = !ok; if (ok) shown++; }
+    for (const id of index.order[sortEl.value] ?? allIds) { const ok = show.has(id); if (ok) shown++; const c = cardById.get(id); if (c) c.hidden = !ok || shown > limit; }
+    list.dataset.ready = '';
+    more.hidden = shown <= limit;
+    more.textContent = S.sMore!.replace('{n}', String(shown - limit));
 
     // availability counts: how many results each option would give with the other groups applied
     for (const f of FACETS) {
@@ -107,9 +113,9 @@ export function initFinder(root: HTMLElement) {
       for (const f of FACETS) if (sel[f].length) p.set(f, sel[f].join(','));
       if (text) p.set('q', q.value.trim());
       if (starred.on) p.set('starred', '1');
-      if (sortEl.value !== 'stars') p.set('sort', sortEl.value);
+      if (sortEl.value !== 'picked') p.set('sort', sortEl.value);
       const qs = p.toString();
-      history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash);
+      history.replaceState({ limit }, '', location.pathname + (qs ? `?${qs}` : '') + location.hash);
     }
   }
 
@@ -122,18 +128,35 @@ export function initFinder(root: HTMLElement) {
     }
     render();
   }
+  // a changed filter starts again from the first batch
+  const refresh = () => { limit = BATCH; render(); };
 
   // restore from URL
   const url = new URLSearchParams(location.search);
   const init: any = { starred: url.get('starred') === '1' };
   for (const f of FACETS) init[f] = (url.get(f) ?? '').split(',').filter(Boolean);
   q.value = url.get('q') ?? '';
-  sortEl.value = index.order[url.get('sort') ?? ''] ? url.get('sort')! : 'stars';
+  sortEl.value = index.order[url.get('sort') ?? ''] ? url.get('sort')! : 'picked';
   apply(init);
 
-  inputs.forEach((i) => i.addEventListener('change', () => render()));
-  q.addEventListener('input', () => render());
-  sortEl.addEventListener('change', () => render());
-  root.querySelectorAll<HTMLElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => { q.value = ''; apply(JSON.parse(b.dataset.preset!)); }));
-  root.querySelector('[data-clear]')!.addEventListener('click', () => { q.value = ''; sortEl.value = 'stars'; apply({}); });
+  inputs.forEach((i) => i.addEventListener('change', refresh));
+  q.addEventListener('input', refresh);
+  sortEl.addEventListener('change', refresh);
+  root.querySelectorAll<HTMLElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => { q.value = ''; limit = BATCH; apply(JSON.parse(b.dataset.preset!)); }));
+  root.querySelector('[data-clear]')!.addEventListener('click', () => { q.value = ''; sortEl.value = 'picked'; limit = BATCH; apply({}); });
+  more.addEventListener('click', () => {
+    const before = new Set(cards.filter((c) => !c.hidden));
+    limit += BATCH;
+    render();
+    // keyboard users continue at the first new card
+    const order = index.order[sortEl.value] ?? allIds;
+    const next = order.map((id) => cardById.get(id)).find((c) => c && !c.hidden && !before.has(c));
+    next?.querySelector<HTMLElement>('h3 a')?.focus({ preventScroll: true });
+  });
+  const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+  const setOpen = (v: boolean) => toggle.setAttribute('aria-expanded', String(v));
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  // "Filters & search" links point at #filters: open the panel for them
+  const fromHash = () => { if (location.hash === '#filters') setOpen(true); };
+  addEventListener('hashchange', fromHash); fromHash();
 }

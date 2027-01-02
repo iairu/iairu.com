@@ -16,12 +16,11 @@ const intro = () => [
   '',
   `> ${SITE_DESCRIPTION.en}`,
   '',
-  `${person.name} (online as "iairu", pronounced "Andrei") is a prompt engineer and maker based in ${person.location.en}. He studies computer science at FIIT STU, trained in graphic design at SUPTN Trenčín, and worked as a junior system and service delivery engineer at Innovatrics. His portfolio covers prompt engineering and AI, software and web, electronics and making, 3D and animation, graphic design, and Linux, network and security work. The site is bilingual (English and Slovak), has no tracking, and every project is linked to its source.`,
+  `${person.name} (online as "iairu", pronounced "Andrei") is a prompt engineer and maker based in ${person.location.en}. He studies information security full time at FIIT STU, trained in graphic design at SUPTN Trenčín, and worked as a junior system and service delivery engineer at Innovatrics. His portfolio covers prompt engineering and AI, software and web, electronics and making, 3D and animation, graphic design, and Linux, network and security work. The site is bilingual (English and Slovak), has no tracking, and every project is linked to its source.`,
   '',
   `- Contact: ${person.email}`,
   `- GitHub: ${links.github}`,
   `- LinkedIn: ${links.linkedin}`,
-  `- Instagram: ${links.instagram}`,
   '',
 ];
 

@@ -18,21 +18,22 @@ const work = [
   { c: 'cyan', t: 'Innovatrics', s: T('Junior System and Service Delivery Engineer', 'Junior systémový inžinier a inžinier doručovania služieb'), d: T('Delivery Team · part-time while studying · 1 year and 3 months', 'Delivery Team · popri štúdiu na čiastočný úväzok · 1 rok a 3 mesiace'), li: [T('Learned and set up virtual machines based on Linux and Windows Server', 'Učenie a nastavovanie virtuálnych strojov na báze Linuxu a Windows Servera'), T('Administration of clustering technologies similar to Kubernetes', 'Administrácia klastrových technológií podobných Kubernetes')], logo: '/img/montaigne/about/3.jpg', href: links.innovatrics },
 ];
 const edu = [
-  { c: 'cyan', t: 'FIIT STU', logo: '/img/montaigne/about/2.jpg', s: T('Computer science, bachelor (BC-INFO4), then master’s degree', 'Informatika, bakalár (BC-INFO4), potom magisterské štúdium'), d: T('Faculty of Informatics and Information Technologies STU, Bratislava · 2019 – now', 'Fakulta informatiky a informačných technológií STU, Bratislava · 2019 – dnes'), li: [T('Bachelor thesis: Find A Cat, a redesigned evidence system for cat pedigree databases', 'Bakalárska práca: Find A Cat, prepracovaný evidenčný systém pre databázy rodokmeňov mačiek'), T('Top 11% of students in the first two semesters (average 1.41)', 'Najlepších 11 % študentov po prvých dvoch semestroch (priemer 1,41)'), T('Foundations in C++, JavaScript and PHP; research, presentation and Linux work', 'Základy C++, JavaScriptu a PHP; rešerše, prezentácie a práca s Linuxom')] },
+  { c: 'cyan', t: 'FIIT STU', logo: '/img/montaigne/about/2.jpg', s: T('Computer science, bachelor (BC-INFO4), then a full-time master’s in information security', 'Informatika, bakalár (BC-INFO4), potom denné magisterské štúdium informačnej bezpečnosti'), d: T('Faculty of Informatics and Information Technologies STU, Bratislava · 2019 – now', 'Fakulta informatiky a informačných technológií STU, Bratislava · 2019 – dnes'), li: [T('Bachelor thesis: Find A Cat, a redesigned evidence system for cat pedigree databases', 'Bakalárska práca: Find A Cat, prepracovaný evidenčný systém pre databázy rodokmeňov mačiek'), T('Top 11% of students in the first two semesters (average 1.41)', 'Najlepších 11 % študentov po prvých dvoch semestroch (priemer 1,41)'), T('Foundations in C++, JavaScript and PHP; research, presentation and Linux work', 'Základy C++, JavaScriptu a PHP; rešerše, prezentácie a práca s Linuxom')] },
   { c: 'lime', t: 'SUPTN', s: T('Graphic design, 8261 M Propagation graphics', 'Grafický dizajn, 8261 M Propagačná grafika'), d: T('School of Art Industry Trenčín · 2015 – 2019', 'Škola umeleckého priemyslu Trenčín · 2015 – 2019'), li: [T('Conceptualising, realising and presenting original graphic and artistic work', 'Navrhovanie, realizácia a prezentácia vlastnej grafickej a umeleckej tvorby'), T('Typography, print media, the Adobe CC bundle', 'Typografia, tlačové médiá, balík Adobe CC')] },
   { c: 'copper', t: T('Ongoing', 'Aktuálne'), s: T('Systems Thinking in IT and Digital Fabrication', 'Systémové myslenie v IT a digitálna fabrikácia'), d: T('FIIT STU course · 2026/2027 · project NightJar.Gift', 'Predmet na FIIT STU · 2026/2027 · projekt NightJar.Gift'), li: [T('Taking an object from CAD to CNC to circuit to documentation, alone', 'Dotiahnuť objekt od CAD cez CNC a obvod až po dokumentáciu, sám')] },
 ];
 ---
 <Base lang={lang} path="about/" title={ui[lang].nav.about} pageType="ProfilePage"
-  description={T('About Ondrej "iairu" Špánik: graphic design school first, then computer science at FIIT STU, systems work at Innovatrics, and a CV to download.', 'O Ondrejovi „iairu“ Špánikovi: najprv škola grafického dizajnu, potom informatika na FIIT STU, systémová práca v Innovatrics a životopis na stiahnutie.')}
+  description={T('About Ondrej "iairu" Špánik: graphic design school first, then computer science and information security at FIIT STU, systems work at Innovatrics, and a CV to download.', 'O Ondrejovi „iairu“ Špánikovi: najprv škola grafického dizajnu, potom informatika na FIIT STU, systémová práca v Innovatrics a životopis na stiahnutie.')}
   crumbs={[{ label: ui[lang].nav.about }]}>
   <section class="block">
-    <h1 class="sr-only">{T('About Ondrej "iairu" Špánik', 'O Ondrejovi „iairu“ Špánikovi')}</h1>
-    <div class="wrap narrow">
-      <p class="lead summary">{T('Ondrej "iairu" Špánik is a prompt engineer and maker from Bratislava, Slovakia. He studies computer science at FIIT STU, trained in graphic design at SUPTN Trenčín, and has worked as a junior system and service delivery engineer at Innovatrics. He builds software, circuits, 3D models, animation and illustration, and publishes every project with its source.', 'Ondrej „iairu“ Špánik je prompt inžinier a maker z Bratislavy. Študuje informatiku na FIIT STU, vyštudoval grafický dizajn na SUPTN Trenčín a pracoval ako junior systémový inžinier a inžinier doručovania služieb v Innovatrics. Tvorí softvér, obvody, 3D modely, animácie a ilustrácie a každý projekt zverejňuje aj so zdrojovým kódom.')}</p>
-    </div>
-    <div class="wrap split">
-      <div class="pics" data-zoom-group><img class="portrait" data-zoom src="/img/bio.png" alt={T('Illustration by iairu', 'Ilustrácia od iairu')} width="700" height="287" /></div>
+    <div class="wrap split intro">
+      <div>
+        <h1 class="page-title">{T('About Ondrej "iairu" Špánik', 'O Ondrejovi „iairu“ Špánikovi')}</h1>
+        <p class="lead">{T('I am a prompt engineer and maker from Bratislava, Slovakia. I study information security full time at FIIT STU, trained in graphic design at SUPTN Trenčín, and worked as a junior system and service delivery engineer at Innovatrics.', 'Som prompt inžinier a maker z Bratislavy. Denne študujem informačnú bezpečnosť na FIIT STU, vyštudoval som grafický dizajn na SUPTN Trenčín a pracoval som ako junior systémový inžinier a inžinier doručovania služieb v Innovatrics.')}</p>
+        <p class="lead">{T('I build software, circuits, 3D models, animation and illustration. Most of the code is public on GitHub.', 'Tvorím softvér, obvody, 3D modely, animácie a ilustrácie. Väčšina kódu je verejná na GitHube.')}</p>
+      </div>
+      <img class="photo" src="/img/newpic1.jpg" alt={T('Ondrej Špánik in sunglasses and a dark jacket, in an underpass with graffiti', 'Ondrej Špánik v slnečných okuliaroch a tmavej bunde v podchode s grafitmi')} width="1440" height="1080" data-zoom />
     </div>
   </section>
 
@@ -74,9 +75,7 @@ const edu = [
 </Base>
 <style>
   .cta { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
-  .pics { display: grid; gap: 1rem; }
-  .pron { color: var(--accent-fill); font-size: .95rem; }
-  .portrait { border: 1px solid var(--line); padding: 1rem; background: var(--bg2); width: 100%; height: auto; }
+  .photo { width: 100%; height: auto; border: 1px solid var(--line); }
   .panel { --c: var(--accent); background: var(--bg2); border: 1px solid var(--line); padding: 1.3rem 1.3rem 1.5rem; }
   .panel h3 { color: var(--c); } .k { font-weight: 600; color: var(--soft); margin: 0 0 .3rem; } .d { color: var(--soft); font-size: .92rem; }
   ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; } li::marker { color: var(--c); }

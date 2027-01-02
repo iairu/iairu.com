@@ -1,4 +1,5 @@
 ---
+import MinchoSamples from '../../../components/MinchoSamples.astro';
 import Base from '../../../layouts/Base.astro';
 import ProjectCard from '../../../components/ProjectCard.astro';
 import ProjectThumb from '../../../components/ProjectThumb.astro';
@@ -88,6 +89,10 @@ const workLd = !p.app && {
         <div><dt>{T('Year', 'Rok')}</dt><dd class="num">{p.year}{p.updated ? ` · ${T('last push', 'posledný push')} ${p.updated}` : ''}</dd></div>
         {p.repoUrl && <div><dt>GitHub</dt><dd class="num"><span class="star"><Icon name="star" /> {p.stars}</span> <small>({repoSnapshotDate})</small></dd></div>}
       </dl>
+
+      {p.id === 'open-mincho-font' && (
+        <section class="samples" aria-labelledby="samples-h"><h2 id="samples-h">{T('Samples', 'Ukážky')}</h2><MinchoSamples lang={lang} /></section>
+      )}
 
       {p.story && (
         <section class="story" aria-label={T('The story so far', 'Doterajší príbeh')}>

@@ -6,18 +6,20 @@ const q = (en, sk) => ({ en, sk });
 
 export const faq = {
   notepadex: {
-    features: [q('Same menus, dialogs and shortcuts as Notepad++', 'Rovnaké menu, dialógy a skratky ako Notepad++'), q('Written in Rust', 'Napísané v Ruste'), q('Free software under GPL-3.0', 'Slobodný softvér pod GPL-3.0')],
+    features: [q('Classic Notepad++ menus, dialogs and shortcuts', 'Klasické menu, dialógy a skratky Notepad++'), q('Written in Rust', 'Napísané v Ruste'), q('Windows, macOS, Linux and a web app', 'Windows, macOS, Linux a webová aplikácia'), q('Git, language servers, a terminal and a debugger', 'Git, jazykové servery, terminál a debugger'), q('Markdown notes, diagrams and a log viewer', 'Markdown poznámky, diagramy a prehliadač logov'), q('Free software under GPL-3.0', 'Slobodný softvér pod GPL-3.0')],
     items: [
       { q: q('What is NotepadEX?', 'Čo je NotepadEX?'),
-        a: q('NotepadEX is Notepad++ rebuilt in Rust by Ondrej "iairu" Špánik. It keeps the same menus, dialogs and keyboard shortcuts, so Notepad++ users should not be able to tell it apart.', 'NotepadEX je Notepad++ prestavaný v Ruste od Ondreja „iairu“ Špánika. Má rovnaké menu, dialógy a klávesové skratky, takže používatelia Notepad++ by ho nemali rozoznať.') },
+        a: q('NotepadEX is a fast, native source code editor by Ondrej "iairu" Špánik. It rebuilds Notepad++ in Rust, with the familiar menus, dialogs and keyboard shortcuts, and adds git, language servers, a terminal, Markdown notes and diagrams.', 'NotepadEX je rýchly natívny editor zdrojového kódu od Ondreja „iairu“ Špánika. Je to Notepad++ prestavaný v Ruste so známymi menu, dialógmi a klávesovými skratkami a pridáva git, jazykové servery, terminál, Markdown poznámky a diagramy.') },
       { q: q('Is NotepadEX free?', 'Je NotepadEX zadarmo?'),
         a: q('Yes. NotepadEX is free software released under the GPL-3.0 licence, and its source code is on GitHub.', 'Áno. NotepadEX je slobodný softvér vydaný pod licenciou GPL-3.0 a jeho zdrojový kód je na GitHube.') },
       { q: q('Which platforms does NotepadEX support?', 'Aké platformy NotepadEX podporuje?'),
-        a: q('Windows comes first. Plugins, themes and more platforms are planned after Notepad++ parity is reached.', 'Najprv Windows. Pluginy, témy a ďalšie platformy sú v pláne po dosiahnutí parity s Notepad++.') },
+        a: q('NotepadEX runs on Windows, macOS and Linux, and as a web app in the browser.', 'NotepadEX beží na Windowse, macOS a Linuxe a ako webová aplikácia v prehliadači.') },
       { q: q('Is NotepadEX ready to use?', 'Je NotepadEX pripravený na používanie?'),
-        a: q('It is still in early development. The editor core and the main Notepad++ menus, dialogs and shortcuts are in place; Find in Files, Document Map, Function List, macros, sessions, preferences and a first public release are still to come.', 'Je stále v ranom vývoji. Jadro editora a hlavné menu, dialógy a skratky Notepad++ sú hotové; Hľadať v súboroch, Mapa dokumentu, Zoznam funkcií, makrá, relácie, nastavenia a prvé verejné vydanie ešte chýbajú.') },
+        a: q('Yes, as a public beta. NotepadEX can be downloaded now, and new versions come out often. The builds are not signed yet, so Windows and macOS ask before the first start.', 'Áno, ako verejná beta. NotepadEX sa dá stiahnuť už teraz a nové verzie vychádzajú často. Buildy ešte nie sú podpísané, preto sa Windows a macOS pred prvým spustením spýtajú.') },
+      { q: q('Does NotepadEX run Notepad++ plugins?', 'Fungujú v NotepadEX pluginy pre Notepad++?'),
+        a: q('Yes, on Windows. NotepadEX also supports Zed extensions, its own sandboxed plugins and Lua scripts.', 'Áno, na Windowse. NotepadEX podporuje aj rozšírenia pre Zed, vlastné izolované pluginy a skripty v jazyku Lua.') },
       { q: q('Where can I find NotepadEX?', 'Kde nájdem NotepadEX?'),
-        a: q('The website is notepadex.com and the source code is at github.com/iairu/notepadex.', 'Web je notepadex.com a zdrojový kód je na github.com/iairu/notepadex.') },
+        a: q('Downloads and the source code are at github.com/iairu/notepadex, and the website is notepadex.com.', 'Súbory na stiahnutie a zdrojový kód sú na github.com/iairu/notepadex a web je notepadex.com.') },
     ],
   },
   dolisty: {
