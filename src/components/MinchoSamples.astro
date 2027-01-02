@@ -1,5 +1,6 @@
 ---
-// Specimens of Open Mincho Mono: pixel-exact SVGs in the ink colour, one font pixel per CSS pixel.
+// Specimens of Open Mincho Mono: pixel-exact SVGs, one font pixel per CSS pixel,
+// white on the font's own blue (#14149c, as on openmincho.com) in both themes.
 const { lang, modes = ["regular", "bold", "italic", "bold-italic"] } = Astro.props;
 const T = (en, sk) => (lang === "sk" ? sk : en);
 const svgs = import.meta.glob("../assets/mincho/*.svg", { query: "?raw", import: "default", eager: true });
@@ -25,15 +26,16 @@ const samples = modes.map((id) => ({ name: names[id], rows: [16, 22, 32, 48].map
 </p>
 <style>
   .mincho-grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
-  .sample { margin: 0; background: var(--bg2); border: 1px solid var(--line); padding: .9rem 1rem 1.1rem; min-width: 0; }
-  .sample figcaption { margin-bottom: .7rem; font: 500 .72rem var(--mono); letter-spacing: .06em; color: var(--soft); }
-  .row + .row { margin-top: .9rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
-  .px { display: block; margin-bottom: .35rem; font: 500 .68rem var(--mono); color: var(--soft); }
+  .sample { margin: 0; background: #14149c; color: #fff; padding: .9rem 1rem 1.1rem; min-width: 0; }
+  .sample figcaption { margin-bottom: .7rem; font: 500 .72rem var(--mono); letter-spacing: .06em; }
+  .row + .row { margin-top: .9rem; padding-top: .7rem; border-top: 1px solid #fff; }
+  .px { display: block; margin-bottom: .35rem; font: 500 .68rem var(--mono); }
   /* never scaled: a sample wider than the card scrolls sideways */
   .pix { overflow-x: auto; }
-  .pix :global(svg.mincho) { display: block; width: auto; height: auto; max-width: none; color: var(--ink); }
+  .pix:focus-visible { outline-color: #fff; }
+  .pix :global(svg.mincho) { display: block; width: auto; height: auto; max-width: none; color: #fff; }
   .langs { margin: 1rem 0 0; color: var(--soft); font-size: .9rem; }
   /* phones: the card runs to the screen edges, so the 354px rows fit and the 410px 48 px sample is left out */
-  @media (max-width: 480px) { .sample { margin-inline: calc(-1 * var(--gutter) + 6px); padding-inline: 6px; border-inline: 0; } .pix { scrollbar-width: thin; } }
+  @media (max-width: 480px) { .sample { margin-inline: calc(-1 * var(--gutter) + 6px); padding-inline: 6px; } .pix { scrollbar-width: thin; } }
   @media (max-width: 430px) { .s48 { display: none; } }
 </style>

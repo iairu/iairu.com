@@ -29,6 +29,7 @@ The public brand book is at `/en/brand/`. This file covers how the site applies 
 - **Red is never small text.** It is 4.1:1 on white, under the 4.5:1 that small text needs. Text on a red button is black.
 - Keep red under about 10% of any screen. One primary button per group.
 - Dark and light follow the same rules. `--accent` is the ink colour in both (white on dark, black on light); `--accent-fill` and `--red` are red in both.
+- **Projects keep their own colours inside their own picture or sample.** The Open Mincho samples are white on the font's blue `#14149c`; the Nightjar, Dolisty and NotepadEX pictures use those brands. Those colours do not spread to the page around them.
 - Field classes (`.c-blue`, `.c-cyan` and so on) are kept as hooks from the earlier design. They all resolve to black or white. Do not give fields their own colours.
 
 ## Type

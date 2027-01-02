@@ -2,10 +2,10 @@
 """Renders the Open Mincho Mono Pixel samples on the homepage (src/assets/mincho/<style>-<size>.svg).
 
 Uses FreeType (through Pillow, 1-bit, no anti-aliasing) on the four Pixel fonts of
-https://github.com/iairu/OpenMinchoFont, exactly as a browser with smoothing off shows them: the font's own
+https://github.com/iairu/open-mincho-mono, exactly as a browser with smoothing off shows them: the font's own
 bitmaps where it has them and its hinted one-pixel strokes elsewhere. Every lit pixel becomes a rect run
 in currentColor, so the SVGs follow the site theme and are drawn at 1 CSS px per font pixel.
-Needs Pillow with raqm (Hindi shaping). Usage: python3 scripts/make-mincho-samples.py /path/to/OpenMinchoFont
+Needs Pillow with raqm (Hindi shaping). Usage: python3 scripts/make-mincho-samples.py /path/to/open-mincho-mono
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
