@@ -42,6 +42,7 @@ Safeguard: `npm run check:brand` (also run automatically as `prebuild`, and in C
 | Brand book (logo, colour, type, voice, downloads) | `src/pages/[lang]/brand.astro` → `/en/brand/`, assets in `public/img/brand` |
 | Logo component (theme-aware, `mark` / `label` props) | `src/components/Logo.astro` |
 | Post-build: WebP copies, image sizes + lazy loading, sitemap lastmod/images | `integrations/postbuild.mjs` |
+| GEO: `/llms.txt` and `/llms-full.txt` (built from the same data as the pages), AI-crawler rules in `public/robots.txt`, JSON-LD in `src/layouts/Base.astro` | `src/data/llms.js`, `src/pages/llms*.txt.ts` |
 | Legacy redirects, cache and security headers (Vercel) | `vercel.json` (also read by `astro.config.mjs`) |
 | Old static content kept at its old URLs | `public/dl`, `public/gfx/dl`, `public/dbs`, `public/strukshow-docs`, `public/_dev` |
 

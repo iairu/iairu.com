@@ -13,7 +13,7 @@ import plexSans from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-lat
 import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
 
 // path: this page's path after /<lang>/ (used for the language switch and hreflang)
-const { lang = 'en', title, description = SITE_DESCRIPTION[lang], path = '', crumbs = [], image, imageAlt, noindex = false, type = 'website', modified } = Astro.props;
+const { lang = 'en', title, description = SITE_DESCRIPTION[lang], path = '', crumbs = [], image, imageAlt, noindex = false, type = 'website', modified, pageType, ld: extraLd = [] } = Astro.props;
 const T = ui[lang];
 const full = title ? `${title} · ${person.nick}` : `iairu: ${lang === 'sk' ? 'prompt inžinier a maker' : 'prompt engineer & maker'} (${person.full})`;
 const desc = seoDesc(description);
@@ -21,18 +21,31 @@ const origin = Astro.site?.origin ?? '';
 const canonical = origin + `/${lang}/${path}`;
 const ogImage = origin + (image || `/img/brand/og-${lang}.jpg`);
 const ogAlt = imageAlt || (image ? (title || person.full) : (lang === 'sk' ? 'Logo iairu a text „Prompt inžinier a maker.“' : 'The iairu logo and the line “Prompt engineer & maker.”'));
+const about = lang === 'sk'
+  ? 'Ondrej „iairu“ Špánik je prompt inžinier a maker z Bratislavy: prompt engineering, softvér, bezpečnosť, elektronika, 3D a grafický dizajn. Vyslovuje sa „Andrej“.'
+  : 'Ondrej "iairu" Špánik is a prompt engineer and maker from Bratislava, Slovakia: prompt engineering, software, security, electronics, 3D and graphic design. Pronounced "Andrei".';
+const pageLd = { '@type': pageType || (type === 'article' ? 'Article' : 'WebPage'), '@id': `${canonical}#page`, url: canonical, name: full, description: desc, inLanguage: lang,
+  isPartOf: { '@id': `${origin}/#website` }, author: { '@id': `${origin}/#person` }, image: ogImage, primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+  ...(type === 'article' ? { headline: title, publisher: { '@id': `${origin}/#person` }, ...(modified ? { datePublished: modified } : {}) } : {}),
+  ...(pageType === 'ProfilePage' ? { mainEntity: { '@id': `${origin}/#person` } } : {}),
+  ...(modified ? { dateModified: modified } : {}) };
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Person', '@id': `${origin}/#person`, name: person.name, alternateName: person.nick, url: `${origin}/`, email: `mailto:${person.email}`,
-      jobTitle: lang === 'sk' ? 'Prompt inžinier a maker' : 'Prompt engineer and maker', image: `${origin}/img/newpic1.jpg`,
+    { '@type': 'Person', '@id': `${origin}/#person`, name: person.name, alternateName: [person.nick, person.full], url: `${origin}/`, email: `mailto:${person.email}`,
+      description: about, jobTitle: lang === 'sk' ? 'Prompt inžinier a maker' : 'Prompt engineer and maker', image: `${origin}/img/newpic1.jpg`,
+      homeLocation: { '@type': 'Place', name: person.location.en },
       address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
+      nationality: { '@type': 'Country', name: 'Slovakia' }, knowsLanguage: ['en', 'sk'],
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Faculty of Informatics and Information Technologies, Slovak University of Technology (FIIT STU)', url: links.fiit },
+        { '@type': 'EducationalOrganization', name: 'School of Art Industry Trenčín (SUPTN)', url: links.suptn },
+      ],
       knowsAbout: ['Prompt engineering', 'Artificial intelligence', 'Software development', 'Cybersecurity', 'Linux', 'Electronics', '3D modelling', 'Animation', 'Graphic design'],
-      sameAs: [links.github, links.linkedin] },
-    { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: 'iairu', alternateName: person.full, inLanguage: ['en', 'sk'], publisher: { '@id': `${origin}/#person` } },
-    { '@type': type === 'article' ? 'Article' : 'WebPage', '@id': `${canonical}#page`, url: canonical, name: full, description: desc, inLanguage: lang,
-      isPartOf: { '@id': `${origin}/#website` }, author: { '@id': `${origin}/#person` }, image: ogImage,
-      ...(type === 'article' ? { headline: title } : {}), ...(modified ? { dateModified: modified } : {}) },
+      sameAs: [links.github, links.linkedin, links.instagram] },
+    { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: 'iairu', alternateName: person.full, description: SITE_DESCRIPTION[lang], inLanguage: ['en', 'sk'], publisher: { '@id': `${origin}/#person` } },
+    pageLd,
+    ...extraLd,
   ],
 };
 ---
@@ -52,7 +65,8 @@ const ld = {
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${origin}/${l}/${path}`} />)}
     <link rel="alternate" hreflang="x-default" href={`${origin}/en/${path}`} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="iairu.com overview for language models" />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
