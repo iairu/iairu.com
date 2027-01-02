@@ -16,7 +16,7 @@ export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const T = (en, sk) => (lang === "sk" ? sk : en);
 // not shown in the most-liked band (they stay in the full list)
-const notTop = new Set(["tables-cms", "apfs-fuse-freebsd", "aiv-logic-plugins"]);
+const notTop = new Set(["tables-cms", "apfs-fuse-freebsd", "aiv-logic-plugins", "coffee-machine"]);
 const top = projects.filter((p) => !notTop.has(p.id)).slice(0, 6);
 // hidden from "projects of focus" here; their pages and progress data stay
 const notFocus = new Set(["quiz", "nightjar-gift", "richcord", "iairu-com"]);
@@ -100,8 +100,8 @@ const counts = facet(projects, (p) => p.fields);
                 </h2>
                 <p>
                     {T(
-                        "An open, monospaced stand-in for MS Mincho with crisp one-pixel strokes, covering 238 languages. Below is the Pixel font in all four modes, drawn pixel for pixel at 16 px.",
-                        "Otvorená monospace náhrada MS Mincho s ostrými jednopixelovými ťahmi, ktorá pokrýva 238 jazykov. Nižšie je font Pixel vo všetkých štyroch režimoch, nakreslený pixel po pixeli v 16 px.",
+                        "An open, monospaced stand-in for MS Mincho with crisp one-pixel strokes, covering 238 languages. Below is the Pixel font in all four modes, drawn at true size, one font pixel per screen pixel.",
+                        "Otvorená monospace náhrada MS Mincho s ostrými jednopixelovými ťahmi, ktorá pokrýva 238 jazykov. Nižšie je font Pixel vo všetkých štyroch režimoch, nakreslený v skutočnej veľkosti, jeden pixel fontu na jeden pixel obrazovky.",
                     )}
                 </p>
             </div>
@@ -413,7 +413,7 @@ const counts = facet(projects, (p) => p.fields);
     }
     /* the font specimens: pixel-exact SVGs in the ink colour, so they follow the theme */
     .mincho-grid {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
     }
     .sample {
         margin: 0;
@@ -429,10 +429,15 @@ const counts = facet(projects, (p) => p.fields);
         text-transform: uppercase;
         color: var(--soft);
     }
+    .pix {
+        overflow-x: auto;
+    }
     .pix :global(svg.mincho) {
         display: block;
-        width: 100%;
+        /* true size: one font pixel is one CSS pixel, never scaled (the width and height attributes carry it) */
+        width: auto;
         height: auto;
+        max-width: none;
         color: var(--ink);
     }
     .langs {
