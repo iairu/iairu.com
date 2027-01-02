@@ -7,11 +7,28 @@ import { LANGS } from "../../data/i18n.js";
 import { fields, person, links } from "../../data/site.js";
 import { projects, inFocus, facet, byId } from "../../data/projects.js";
 import { tr, lhref } from "../../data/util.js";
+import minchoRegular from "../../assets/mincho/regular.svg?raw";
+import minchoBold from "../../assets/mincho/bold.svg?raw";
+import minchoItalic from "../../assets/mincho/italic.svg?raw";
+import minchoBoldItalic from "../../assets/mincho/bold-italic.svg?raw";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params;
 const T = (en, sk) => (lang === "sk" ? sk : en);
-const top = projects.slice(0, 6);
+// not shown in the most-liked band (they stay in the full list)
+const notTop = new Set(["tables-cms", "apfs-fuse-freebsd", "aiv-logic-plugins"]);
+const top = projects.filter((p) => !notTop.has(p.id)).slice(0, 6);
+const mincho = byId["open-mincho-font"];
+const minchoModes = [
+    { svg: minchoRegular, name: T("Regular", "Normálny") },
+    { svg: minchoBold, name: T("Bold", "Tučný") },
+    { svg: minchoItalic, name: T("Italic", "Kurzíva") },
+    { svg: minchoBoldItalic, name: T("Bold italic", "Tučná kurzíva") },
+];
+const minchoLangs = T(
+    "English, Slovak, Russian, Vietnamese, Hindi, Japanese, Chinese, Korean",
+    "angličtina, slovenčina, ruština, vietnamčina, hindčina, japončina, čínština, kórejčina",
+);
 const art = ["echo", "pain-sneaks-in", "bad-apple", "layf-animation", "zenit", "comics", "ghast"].map((i) => byId[i]);
 const counts = facet(projects, (p) => p.fields);
 ---
@@ -67,6 +84,41 @@ const counts = facet(projects, (p) => p.fields);
                         `All ${projects.length} projects`,
                         `Všetkých ${projects.length} projektov`,
                     )}
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <section class="block mincho" aria-labelledby="mincho">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2 id="mincho">
+                    {T("Open Mincho Mono, a font I made", "Open Mincho Mono, font, ktorý som vytvoril")}
+                </h2>
+                <p>
+                    {T(
+                        "An open, monospaced stand-in for MS Mincho with crisp one-pixel strokes, covering 238 languages. Below is the Pixel font in all four modes, drawn pixel for pixel at 16 px.",
+                        "Otvorená monospace náhrada MS Mincho s ostrými jednopixelovými ťahmi, ktorá pokrýva 238 jazykov. Nižšie je font Pixel vo všetkých štyroch režimoch, nakreslený pixel po pixeli v 16 px.",
+                    )}
+                </p>
+            </div>
+            <div class="grid mincho-grid">
+                {minchoModes.map((m) => (
+                    <figure class="sample">
+                        <figcaption>{m.name}</figcaption>
+                        <div class="pix" set:html={m.svg} />
+                    </figure>
+                ))}
+            </div>
+            <p class="langs">
+                {T("Shown in", "Ukážka v jazykoch")}: {minchoLangs}.
+            </p>
+            <p class="more cta">
+                <a class="btn primary" href={lhref(lang, "projects/open-mincho-font/")}>
+                    {T("About the font", "O fonte")}
+                </a>
+                <a class="btn ghost" href={mincho.links[0].href} rel="noopener" target="_blank">
+                    GitHub <Icon name="ext" />
                 </a>
             </p>
         </div>
@@ -355,6 +407,35 @@ const counts = facet(projects, (p) => p.fields);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
+    }
+    /* the font specimens: pixel-exact SVGs in the ink colour, so they follow the theme */
+    .mincho-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    }
+    .sample {
+        margin: 0;
+        background: var(--bg2);
+        border: 1px solid var(--line);
+        padding: 0.9rem 1rem 1.1rem;
+        min-width: 0;
+    }
+    .sample figcaption {
+        margin-bottom: 0.7rem;
+        font: 500 0.72rem var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--soft);
+    }
+    .pix :global(svg.mincho) {
+        display: block;
+        width: 100%;
+        height: auto;
+        color: var(--ink);
+    }
+    .langs {
+        margin: 1rem 0 0;
+        color: var(--soft);
+        font-size: 0.9rem;
     }
     .nj { background: none; }
     .lel-img {
