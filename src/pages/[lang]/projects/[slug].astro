@@ -8,6 +8,7 @@ import { projects, repoSnapshotDate } from '../../../data/projects.js';
 import { readmeFor, readmeSyncDate } from '../../../data/readmes.js';
 import { tr, lhref, resolveHref, isExternal, seoDesc } from '../../../data/util.js';
 import Icon from '../../../components/Icon.astro';
+import { faq as faqData } from '../../../data/faq.js';
 import Progress from '../../../components/Progress.astro';
 
 export const getStaticPaths = () => LANGS.flatMap((lang) => projects.map((p) => ({ params: { lang, slug: p.id }, props: { p } })));
@@ -28,13 +29,16 @@ const origin = Astro.site?.origin ?? '';
 const pageUrl = `${origin}/${lang}/projects/${p.id}/`;
 const extUrl = p.links.find((l) => /^https?:/.test(l.href))?.href;
 // SoftwareApplication structured data for projects that are installable apps
+const keywords = [...p.fields.map((f) => tr(fields[f].label, lang)), ...(p.tools ?? []), ...(p.language ? [p.language] : [])];
+const fq = faqData[p.id];
+const faqLd = fq && { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, inLanguage: lang, mainEntity: fq.items.map((i) => ({ '@type': 'Question', name: tr(i.q, lang), acceptedAnswer: { '@type': 'Answer', text: tr(i.a, lang) } })) };
 const appLd = p.app && {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${pageUrl}#app`, name: title, url: extUrl ?? pageUrl, mainEntityOfPage: pageUrl,
   description: tr(p.desc, lang), applicationCategory: p.app.category, operatingSystem: p.app.os, inLanguage: lang, license: p.app.license,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, author: { '@id': `${origin}/#person` },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, isAccessibleForFree: true, author: { '@id': `${origin}/#person` }, creator: { '@id': `${origin}/#person` },
+  keywords: keywords.join(', '), ...(fq ? { featureList: fq.features.map((f) => tr(f, lang)) } : {}), ...(p.repoUrl ? { sameAs: [p.repoUrl], codeRepository: p.repoUrl } : {}), ...(p.updated ? { dateModified: p.updated } : {}), datePublished: String(p.year),
   ...(p.image ? { image: origin + p.image } : {}), ...(p.progress ? { releaseNotes: tr(p.progress.basis, lang) } : {}),
 };
-const keywords = [...p.fields.map((f) => tr(fields[f].label, lang)), ...(p.tools ?? []), ...(p.language ? [p.language] : [])];
 // Every project is described as a work: source-code repositories as SoftwareSourceCode, everything else as CreativeWork
 const workLd = !p.app && {
   '@type': p.repoUrl ? 'SoftwareSourceCode' : 'CreativeWork', '@id': `${pageUrl}#work`, name: title, headline: tr(p.tag, lang), description: tr(p.desc, lang), url: pageUrl,
@@ -43,7 +47,7 @@ const workLd = !p.app && {
   ...(p.repoUrl ? { codeRepository: p.repoUrl, ...(p.language ? { programmingLanguage: p.language } : {}) } : {}),
 };
 ---
-<Base lang={lang} path={`projects/${p.id}/`} ld={workLd ? [workLd] : []} title={seoTitle} description={seoDesc(tr(p.desc, lang), T(`A ${p.year} project by Ondrej "iairu" Špánik.`, `Projekt Ondreja „iairu“ Špánika z roku ${p.year}.`))} image={p.image} modified={p.updated || undefined}
+<Base lang={lang} path={`projects/${p.id}/`} ld={[workLd, faqLd].filter(Boolean)} title={seoTitle} description={seoDesc(tr(p.desc, lang), T(`A ${p.year} project by Ondrej "iairu" Špánik.`, `Projekt Ondreja „iairu“ Špánika z roku ${p.year}.`))} image={p.image} modified={p.updated || undefined}
   crumbs={[{ label: ui[lang].nav.projects, href: lhref(lang, 'projects/') }, { label: title }]}>
   {appLd && <script slot="head" type="application/ld+json" set:html={JSON.stringify(appLd)} />}
   <article class={`block c-${color}`}>
@@ -91,6 +95,15 @@ const workLd = !p.app && {
         </section>
       )}
 
+      {fq && (
+        <section class="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">{T('Questions and answers', 'Otázky a odpovede')}</h2>
+          <dl>
+            {fq.items.map((i) => <div><dt>{tr(i.q, lang)}</dt><dd>{tr(i.a, lang)}</dd></div>)}
+          </dl>
+        </section>
+      )}
+
       {gallery.length > 0 && (
         <section aria-label={T('Gallery', 'Galéria')}>
           <h2>{p.galleryTitle ? tr(p.galleryTitle, lang) : T('Gallery', 'Galéria')}</h2>
@@ -127,6 +140,7 @@ const workLd = !p.app && {
   </section>
 </Base>
 <style>
+  .faq dl { display: grid; gap: 1rem; margin: 0; max-width: 78ch; } .faq dt { font-weight: 600; } .faq dd { margin: .25rem 0 0; color: var(--soft); }
   .top { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: center; }
   h1 { margin-bottom: .2em; } .sub { color: var(--c); font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem); font-weight: 500; margin-bottom: 1.2rem; }
   .long { color: var(--ink); max-width: 60ch; }
