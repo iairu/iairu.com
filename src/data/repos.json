@@ -43,7 +43,7 @@
   {
    "name": "dolisty",
    "url": "https://github.com/iairu/dolisty",
-   "stars": 5,
+   "stars": 6,
    "language": "Rust",
    "fork": false,
    "archived": false,
@@ -199,7 +199,7 @@
   {
    "name": "TPFanCtrl3",
    "url": "https://github.com/iairu/TPFanCtrl3",
-   "stars": 1,
+   "stars": 2,
    "language": "Rust",
    "fork": true,
    "archived": false,
