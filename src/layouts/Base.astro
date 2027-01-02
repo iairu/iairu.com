@@ -99,7 +99,7 @@ const ld = {
       })();
     </script>
   </head>
-  <body>
+  <body id="top">{/* target of the footer's "back to top"; the header is sticky, so it is always in view and cannot be the target */}
     <div class="sky" aria-hidden="true"></div>
     <a class="skip" href="#main">{T.skip}</a>
     <Header lang={lang} path={path} />

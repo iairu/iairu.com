@@ -10,7 +10,7 @@ const here = Astro.url.pathname;
 const active = (p) => here.startsWith(lhref(lang, p));
 const isHome = here === lhref(lang);
 ---
-<header class="hdr" id="top">
+<header class="hdr">
   <div class="wrap bar">
     <a class="brand" href={lhref(lang)} aria-label={`iairu, ${T.nav.home}`}>
       <Logo height={26} label="" />
